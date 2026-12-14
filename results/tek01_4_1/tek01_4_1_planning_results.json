@@ -1,0 +1,154 @@
+{
+  "name": "tek01_4_1_planning",
+  "question": "آیا برنامه‌ریزی با بازبه‌کارگیری دانش رویه‌ای اعتبارسنجی‌شده، تصمیم‌های بهتری از برنامه‌ریزیِ بی‌حافظه می‌دهد؟",
+  "criteria": {
+    "question": "آیا برنامه‌ریزی با بازبه‌کارگیری دانش رویه‌ای اعتبارسنجی‌شده، تصمیم‌های بهتری از برنامه‌ریزیِ بی‌حافظه می‌دهد؟",
+    "memory_assisted_median_return_ge_plain": true,
+    "memory_assisted_beats_seed_share": 0.6,
+    "routine_plan_share_min": 0.1,
+    "min_seeds_passing": 6,
+    "budgets": {
+      "episodes": 80,
+      "warmup": 30,
+      "calibration": 10
+    }
+  },
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71,
+    89,
+    107,
+    131
+  ],
+  "measurements": [
+    {
+      "seed": 11,
+      "plain": {
+        "mean_return": -1.369000000000001,
+        "final20_return": -1.020000000000001,
+        "routine_plan_share": 0.0
+      },
+      "memory_assisted": {
+        "mean_return": -1.273000000000001,
+        "final20_return": -0.45200000000000057,
+        "routine_plan_share": 0.925
+      }
+    },
+    {
+      "seed": 23,
+      "plain": {
+        "mean_return": -1.5780000000000016,
+        "final20_return": -1.0480000000000012,
+        "routine_plan_share": 0.0
+      },
+      "memory_assisted": {
+        "mean_return": -1.3850000000000011,
+        "final20_return": -0.8760000000000009,
+        "routine_plan_share": 0.0
+      }
+    },
+    {
+      "seed": 37,
+      "plain": {
+        "mean_return": -1.3780000000000012,
+        "final20_return": -0.7400000000000009,
+        "routine_plan_share": 0.0
+      },
+      "memory_assisted": {
+        "mean_return": -1.4520000000000013,
+        "final20_return": -0.6980000000000007,
+        "routine_plan_share": 0.825
+      }
+    },
+    {
+      "seed": 53,
+      "plain": {
+        "mean_return": -1.0370000000000008,
+        "final20_return": -0.6440000000000008,
+        "routine_plan_share": 0.0
+      },
+      "memory_assisted": {
+        "mean_return": -1.5860000000000014,
+        "final20_return": -0.6860000000000008,
+        "routine_plan_share": 0.95
+      }
+    },
+    {
+      "seed": 71,
+      "plain": {
+        "mean_return": -1.5000000000000013,
+        "final20_return": -0.8100000000000008,
+        "routine_plan_share": 0.0
+      },
+      "memory_assisted": {
+        "mean_return": -1.4740000000000013,
+        "final20_return": -0.5640000000000007,
+        "routine_plan_share": 0.0
+      }
+    },
+    {
+      "seed": 89,
+      "plain": {
+        "mean_return": -0.9980000000000009,
+        "final20_return": -0.45200000000000057,
+        "routine_plan_share": 0.0
+      },
+      "memory_assisted": {
+        "mean_return": -0.8250000000000007,
+        "final20_return": -0.4540000000000006,
+        "routine_plan_share": 0.0
+      }
+    },
+    {
+      "seed": 107,
+      "plain": {
+        "mean_return": -1.353000000000001,
+        "final20_return": -0.734000000000001,
+        "routine_plan_share": 0.0
+      },
+      "memory_assisted": {
+        "mean_return": -1.3310000000000013,
+        "final20_return": -0.7500000000000009,
+        "routine_plan_share": 0.425
+      }
+    },
+    {
+      "seed": 131,
+      "plain": {
+        "mean_return": -1.3430000000000013,
+        "final20_return": -0.954000000000001,
+        "routine_plan_share": 0.0
+      },
+      "memory_assisted": {
+        "mean_return": -1.0030000000000008,
+        "final20_return": -0.8060000000000009,
+        "routine_plan_share": 0.0
+      }
+    }
+  ],
+  "summary": {},
+  "verdict": {
+    "plain_final20_return": -0.8003,
+    "memory_assisted_final20_return": -0.6608,
+    "not_worse_share": 0.625,
+    "routine_plan_share_mean": 0.391,
+    "c1_memory_not_worse": true,
+    "c2_share_pass": true,
+    "c3_memory_actually_used": true,
+    "PASS": true
+  },
+  "resources": {
+    "peak_ram_mb": 41.4,
+    "cpu_sec": 4.5,
+    "wall_sec": 4.5
+  },
+  "started_at": 1797272776.0318468,
+  "duration_sec": 4.5,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41"
+  }
+}

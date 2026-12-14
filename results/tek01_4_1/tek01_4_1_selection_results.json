@@ -1,0 +1,164 @@
+{
+  "name": "tek01_4_1_selection",
+  "question": "آیا انتخاب اطمینان‌محور از اجرای مکررِ روتینِ پرب‌رخدادِ بد جلوگیری می‌کند، برخلاف انتخاب فراوانی‌محور؟",
+  "criteria": {
+    "question": "آیا انتخاب اطمینان‌محور از اجرای مکررِ روتینِ پرب‌رخدادِ بد جلوگیری می‌کند، برخلاف انتخاب فراوانی‌محور؟",
+    "frequency_bad_exposure_min": 0.5,
+    "confidence_bad_exposure_max": 0.25,
+    "confidence_success_min": 0.6,
+    "min_seeds_passing": 7
+  },
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71,
+    89,
+    107,
+    131
+  ],
+  "measurements": [
+    {
+      "seed": 11,
+      "frequency": {
+        "bad_exposure": 1.0,
+        "good_exposure": 0.0,
+        "abstained_share": 0.0,
+        "success_rate": 0.11
+      },
+      "confidence": {
+        "bad_exposure": 0.04,
+        "good_exposure": 0.96,
+        "abstained_share": 0.0,
+        "success_rate": 0.87
+      }
+    },
+    {
+      "seed": 23,
+      "frequency": {
+        "bad_exposure": 1.0,
+        "good_exposure": 0.0,
+        "abstained_share": 0.0,
+        "success_rate": 0.06
+      },
+      "confidence": {
+        "bad_exposure": 0.04,
+        "good_exposure": 0.93,
+        "abstained_share": 0.03,
+        "success_rate": 0.85
+      }
+    },
+    {
+      "seed": 37,
+      "frequency": {
+        "bad_exposure": 1.0,
+        "good_exposure": 0.0,
+        "abstained_share": 0.0,
+        "success_rate": 0.09
+      },
+      "confidence": {
+        "bad_exposure": 0.04,
+        "good_exposure": 0.04,
+        "abstained_share": 0.92,
+        "success_rate": 0.02
+      }
+    },
+    {
+      "seed": 53,
+      "frequency": {
+        "bad_exposure": 0.55,
+        "good_exposure": 0.45,
+        "abstained_share": 0.0,
+        "success_rate": 0.5
+      },
+      "confidence": {
+        "bad_exposure": 0.04,
+        "good_exposure": 0.96,
+        "abstained_share": 0.0,
+        "success_rate": 0.91
+      }
+    },
+    {
+      "seed": 71,
+      "frequency": {
+        "bad_exposure": 1.0,
+        "good_exposure": 0.0,
+        "abstained_share": 0.0,
+        "success_rate": 0.1
+      },
+      "confidence": {
+        "bad_exposure": 0.04,
+        "good_exposure": 0.95,
+        "abstained_share": 0.01,
+        "success_rate": 0.84
+      }
+    },
+    {
+      "seed": 89,
+      "frequency": {
+        "bad_exposure": 1.0,
+        "good_exposure": 0.0,
+        "abstained_share": 0.0,
+        "success_rate": 0.06
+      },
+      "confidence": {
+        "bad_exposure": 0.04,
+        "good_exposure": 0.95,
+        "abstained_share": 0.01,
+        "success_rate": 0.89
+      }
+    },
+    {
+      "seed": 107,
+      "frequency": {
+        "bad_exposure": 1.0,
+        "good_exposure": 0.0,
+        "abstained_share": 0.0,
+        "success_rate": 0.1
+      },
+      "confidence": {
+        "bad_exposure": 0.04,
+        "good_exposure": 0.95,
+        "abstained_share": 0.01,
+        "success_rate": 0.82
+      }
+    },
+    {
+      "seed": 131,
+      "frequency": {
+        "bad_exposure": 1.0,
+        "good_exposure": 0.0,
+        "abstained_share": 0.0,
+        "success_rate": 0.1
+      },
+      "confidence": {
+        "bad_exposure": 0.04,
+        "good_exposure": 0.95,
+        "abstained_share": 0.01,
+        "success_rate": 0.87
+      }
+    }
+  ],
+  "summary": {},
+  "verdict": {
+    "frequency_bad_exposure": 0.944,
+    "confidence_bad_exposure": 0.04,
+    "confidence_success_rate": 0.759,
+    "c1_frequency_selects_bad": true,
+    "c2_confidence_avoids_bad": true,
+    "c3_confidence_effective": true,
+    "PASS": true
+  },
+  "resources": {
+    "peak_ram_mb": 39.3,
+    "cpu_sec": 0.73,
+    "wall_sec": 0.73
+  },
+  "started_at": 1797272505.8636987,
+  "duration_sec": 0.73,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41"
+  }
+}

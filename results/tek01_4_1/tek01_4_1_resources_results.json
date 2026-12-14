@@ -1,0 +1,79 @@
+{
+ "name": "tek01_4_1_resources",
+ "criteria": {
+  "ram_limit_mb": 150.0,
+  "cpu_limit_sec": 60.0
+ },
+ "measurements": {
+  "episodes_14stage": 40,
+  "structural_episodes": 30,
+  "routines_registered": 3,
+  "routine_outcomes": 12,
+  "orchestrator_provenance": 21,
+  "orchestrator_quarantined": 21,
+  "metacog_predictions": 40,
+  "stage_stats": {
+   "perceive": {
+    "calls": 6566,
+    "mean_ms": 0.0095
+   },
+   "identify_context": {
+    "calls": 6566,
+    "mean_ms": 0.0011
+   },
+   "wm_retrieve": {
+    "calls": 6566,
+    "mean_ms": 0.033
+   },
+   "associative_retrieve": {
+    "calls": 6566,
+    "mean_ms": 0.0175
+   },
+   "routine_select": {
+    "calls": 6566,
+    "mean_ms": 0.1429
+   },
+   "knowledge_retrieve": {
+    "calls": 6566,
+    "mean_ms": 0.0008
+   },
+   "plan": {
+    "calls": 6566,
+    "mean_ms": 0.1553
+   },
+   "act": {
+    "calls": 6566,
+    "mean_ms": 0.0258
+   },
+   "execute": {
+    "calls": 6566,
+    "mean_ms": 0.0039
+   },
+   "observe": {
+    "calls": 6566,
+    "mean_ms": 0.0012
+   },
+   "store_experience": {
+    "calls": 6566,
+    "mean_ms": 0.1088
+   },
+   "learn_evaluate": {
+    "calls": 6566,
+    "mean_ms": 0.0189
+   },
+   "consolidate": {
+    "calls": 40,
+    "mean_ms": 0.0014
+   },
+   "metacognition": {
+    "calls": 40,
+    "mean_ms": 0.0316
+   }
+  }
+ },
+ "verdict": {
+  "PASS": true
+ },
+ "peak_ram_mb": 42.3,
+ "cpu_sec": 2.81
+}

@@ -1,0 +1,159 @@
+{
+  "name": "tek01_4_1_routine_integration",
+  "question": "آیا روتین‌های کشف‌شده از تجربه، هنگام اتصال به حلقهٔ عملیاتی (انتخاب زمینه‌آگاه + اجرای کنترل‌شده + تغذیهٔ نتیجه)، سرعت یادگیری را بهتر می‌کنند و بدون مضرشدن امن می‌مانند؟",
+  "criteria": {
+    "question": "آیا روتین‌های کشف‌شده از تجربه، هنگام اتصال به حلقهٔ عملیاتی (انتخاب زمینه‌آگاه + اجرای کنترل‌شده + تغذیهٔ نتیجه)، سرعت یادگیری را بهتر می‌کنند و بدون مضرشدن امن می‌مانند؟",
+    "routine_median_ep90_le_scratch_median": true,
+    "routine_never_worse_seed_share": 0.6,
+    "min_seeds_passing": 6,
+    "budgets": {
+      "total": 200,
+      "warmup": 40
+    }
+  },
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71,
+    89,
+    107,
+    131
+  ],
+  "measurements": [
+    {
+      "seed": 11,
+      "scratch": {
+        "episodes_to_90": 100,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 6
+      },
+      "routine_enabled": {
+        "episodes_to_90": 100,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 6,
+        "routines_registered": 561
+      }
+    },
+    {
+      "seed": 23,
+      "scratch": {
+        "episodes_to_90": 80,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 2
+      },
+      "routine_enabled": {
+        "episodes_to_90": 80,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 2,
+        "routines_registered": 600
+      }
+    },
+    {
+      "seed": 37,
+      "scratch": {
+        "episodes_to_90": 80,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 3
+      },
+      "routine_enabled": {
+        "episodes_to_90": 80,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 3,
+        "routines_registered": 537
+      }
+    },
+    {
+      "seed": 53,
+      "scratch": {
+        "episodes_to_90": 70,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 3
+      },
+      "routine_enabled": {
+        "episodes_to_90": 70,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 3,
+        "routines_registered": 550
+      }
+    },
+    {
+      "seed": 71,
+      "scratch": {
+        "episodes_to_90": 100,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 3
+      },
+      "routine_enabled": {
+        "episodes_to_90": 100,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 3,
+        "routines_registered": 592
+      }
+    },
+    {
+      "seed": 89,
+      "scratch": {
+        "episodes_to_90": 100,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 4
+      },
+      "routine_enabled": {
+        "episodes_to_90": 100,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 4,
+        "routines_registered": 521
+      }
+    },
+    {
+      "seed": 107,
+      "scratch": {
+        "episodes_to_90": 110,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 2
+      },
+      "routine_enabled": {
+        "episodes_to_90": 110,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 2,
+        "routines_registered": 526
+      }
+    },
+    {
+      "seed": 131,
+      "scratch": {
+        "episodes_to_90": 100,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 4
+      },
+      "routine_enabled": {
+        "episodes_to_90": 100,
+        "final_success": 1.0,
+        "probe_bumps_30ep": 4,
+        "routines_registered": 568
+      }
+    }
+  ],
+  "summary": {},
+  "verdict": {
+    "median_ep90_scratch": 100.0,
+    "median_ep90_routine": 100.0,
+    "c1_routine_not_slower": true,
+    "not_worse_share": 1.0,
+    "c2_share_pass": true,
+    "bump_ratio_routine_over_scratch": 1.0,
+    "PASS": true
+  },
+  "resources": {
+    "peak_ram_mb": 41.2,
+    "cpu_sec": 36.64,
+    "wall_sec": 36.64
+  },
+  "started_at": 1797273103.433854,
+  "duration_sec": 36.64,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41"
+  }
+}

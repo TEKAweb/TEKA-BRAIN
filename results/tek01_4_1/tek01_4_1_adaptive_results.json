@@ -1,0 +1,133 @@
+{
+  "name": "tek01_4_1_adaptive",
+  "question": "آیا مدیریت تطبیقی در شیفت توزیع، مواجههٔ مضر با روتینِ شکسته را کاهش می‌دهد و موفقیت فاز ۲ را بهبود می‌بخشد؟",
+  "criteria": {
+    "question": "آیا مدیریت تطبیقی در شیفت توزیع، مواجههٔ مضر با روتینِ شکسته را کاهش می‌دهد و موفقیت فاز ۲ را بهبود می‌بخشد؟",
+    "static_bad_exposure_min": 0.7,
+    "adaptive_bad_exposure_max": 0.3,
+    "adaptive_success_ge_static": true,
+    "min_seeds_passing": 7
+  },
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71,
+    89,
+    107,
+    131
+  ],
+  "measurements": [
+    {
+      "seed": 11,
+      "static": {
+        "bad_exposure_phase2": 1.0,
+        "success_phase2": 0.46
+      },
+      "adaptive": {
+        "bad_exposure_phase2": 0.11666666666666667,
+        "success_phase2": 0.69
+      }
+    },
+    {
+      "seed": 23,
+      "static": {
+        "bad_exposure_phase2": 1.0,
+        "success_phase2": 0.38
+      },
+      "adaptive": {
+        "bad_exposure_phase2": 0.08333333333333333,
+        "success_phase2": 0.63
+      }
+    },
+    {
+      "seed": 37,
+      "static": {
+        "bad_exposure_phase2": 1.0,
+        "success_phase2": 0.4
+      },
+      "adaptive": {
+        "bad_exposure_phase2": 0.08333333333333333,
+        "success_phase2": 0.6
+      }
+    },
+    {
+      "seed": 53,
+      "static": {
+        "bad_exposure_phase2": 1.0,
+        "success_phase2": 0.44
+      },
+      "adaptive": {
+        "bad_exposure_phase2": 0.08333333333333333,
+        "success_phase2": 0.67
+      }
+    },
+    {
+      "seed": 71,
+      "static": {
+        "bad_exposure_phase2": 1.0,
+        "success_phase2": 0.43
+      },
+      "adaptive": {
+        "bad_exposure_phase2": 0.25,
+        "success_phase2": 0.61
+      }
+    },
+    {
+      "seed": 89,
+      "static": {
+        "bad_exposure_phase2": 1.0,
+        "success_phase2": 0.38
+      },
+      "adaptive": {
+        "bad_exposure_phase2": 0.08333333333333333,
+        "success_phase2": 0.58
+      }
+    },
+    {
+      "seed": 107,
+      "static": {
+        "bad_exposure_phase2": 1.0,
+        "success_phase2": 0.45
+      },
+      "adaptive": {
+        "bad_exposure_phase2": 0.08333333333333333,
+        "success_phase2": 0.68
+      }
+    },
+    {
+      "seed": 131,
+      "static": {
+        "bad_exposure_phase2": 1.0,
+        "success_phase2": 0.42
+      },
+      "adaptive": {
+        "bad_exposure_phase2": 0.13333333333333333,
+        "success_phase2": 0.62
+      }
+    }
+  ],
+  "summary": {},
+  "verdict": {
+    "static_bad_exposure_phase2": 1.0,
+    "adaptive_bad_exposure_phase2": 0.115,
+    "static_success": 0.42,
+    "adaptive_success": 0.635,
+    "c1_static_keeps_executing_broken": true,
+    "c2_adaptive_limits_exposure": true,
+    "c3_adaptive_not_worse": true,
+    "PASS": true
+  },
+  "resources": {
+    "peak_ram_mb": 37.5,
+    "cpu_sec": 0.18,
+    "wall_sec": 0.18
+  },
+  "started_at": 1797272689.3412914,
+  "duration_sec": 0.18,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41"
+  }
+}
