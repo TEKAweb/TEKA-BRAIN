@@ -280,12 +280,12 @@
     }
   },
   "resources": {
-    "peak_ram_mb": 40.4,
-    "cpu_sec": 3.96,
-    "wall_sec": 3.96
+    "peak_ram_mb": 74.4,
+    "cpu_sec": 3.83,
+    "wall_sec": 3.84
   },
-  "started_at": 1797260127.1831691,
-  "duration_sec": 3.96,
+  "started_at": 1797265974.0641997,
+  "duration_sec": 3.84,
   "environment": {
     "python": "3.12.16",
     "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41"
