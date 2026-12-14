@@ -234,6 +234,13 @@ class WatkinsQLambdaAgent(QLearningAgent):
         return {**super().snapshot(), "lam": self.lam, "e": self.e.tolist()}
 
     def restore(self, snap: Dict[str, Any]) -> None:
+        # TEK01.4: اسنپ‌شات ActiveListWatkinsAgent نیز پذیرفته می‌شود؛ معناشناسی
+        # learn() دو پیاده‌سازی bit-exact هم‌ارز است (فقط نمای trace فرق دارد).
+        cls = snap.get("class")
+        if cls not in (type(self).__name__, "ActiveListWatkinsAgent"):
+            raise AgentError(f"ناسازگاری نوع عامل: انتظار {type(self).__name__}، دریافت {cls}")
+        snap = dict(snap)
+        snap["class"] = type(self).__name__   # چکِ پایه هم بگذرد
         super().restore(snap)
         self.lam = float(snap["lam"])
         e = np.asarray(snap.get("e", np.zeros_like(self.e)), dtype=np.float64)
@@ -243,12 +250,22 @@ class WatkinsQLambdaAgent(QLearningAgent):
 
 
 def agent_from_snapshot(snap: Dict[str, Any], seed: int = 0) -> BaseAgent:
-    """بازسازی عامل از اسنپ‌شات (کارخانهٔ بارگذاری حافظهٔ رویه‌ای)."""
+    """بازسازی عامل از اسنپ‌شات (کارخانهٔ بارگذاری حافظهٔ رویه‌ای).
+
+    TEK01.4: کلاس ActiveListWatkinsAgent نیز پشتیبانی می‌شود (هم‌ارز عددی با
+    مرجع تضمین‌شده است؛ بارگذاری متقابل در هر دو جهت مجاز است).
+    """
     from teka_brain.learning.rl.agents import (QLearningAgent, RandomAgent,   # noqa: F401
                                                WatkinsQLambdaAgent)
     cls_name = snap["class"]
-    cls = {"QLearningAgent": QLearningAgent, "WatkinsQLambdaAgent": WatkinsQLambdaAgent,
-           "RandomAgent": RandomAgent}.get(cls_name)
+    if cls_name == "ActiveListWatkinsAgent":
+        from teka_brain.learning.rl.active_list import ActiveListWatkinsAgent
+        cls = ActiveListWatkinsAgent
+        fallback_cls = WatkinsQLambdaAgent
+    else:
+        cls = {"QLearningAgent": QLearningAgent, "WatkinsQLambdaAgent": WatkinsQLambdaAgent,
+               "RandomAgent": RandomAgent}.get(cls_name)
+        fallback_cls = None
     if cls is None:
         raise AgentError(f"کلاس عامل ناشناخته در اسنپ‌شات: {cls_name}")
     n_states = len(snap["Q"]) if "Q" in snap else 1
@@ -256,16 +273,16 @@ def agent_from_snapshot(snap: Dict[str, Any], seed: int = 0) -> BaseAgent:
     agent: BaseAgent
     if cls is RandomAgent:
         agent = RandomAgent(n_states, n_actions, seed=seed)
-    elif cls is WatkinsQLambdaAgent:
-        agent = WatkinsQLambdaAgent(n_states, n_actions, seed=seed, lam=snap["lam"],
-                                    alpha=snap["alpha"], gamma=snap["gamma"],
-                                    epsilon_start=snap.get("epsilon", 1.0),
-                                    epsilon_min=snap.get("epsilon_min", 0.05),
-                                    epsilon_decay=snap.get("epsilon_decay", 0.99))
+    elif cls in (WatkinsQLambdaAgent, fallback_cls):
+        agent = cls(n_states, n_actions, seed=seed, lam=snap["lam"],
+                    alpha=snap["alpha"], gamma=snap["gamma"],
+                    epsilon_start=snap.get("epsilon", 1.0),
+                    epsilon_min=snap.get("epsilon_min", 0.05),
+                    epsilon_decay=snap.get("epsilon_decay", 0.99))
     else:
-        agent = QLearningAgent(n_states, n_actions, seed=seed, alpha=snap["alpha"],
-                               gamma=snap["gamma"], epsilon_start=snap.get("epsilon", 1.0),
-                               epsilon_min=snap.get("epsilon_min", 0.05),
-                               epsilon_decay=snap.get("epsilon_decay", 0.99))
+        agent = cls(n_states, n_actions, seed=seed, alpha=snap["alpha"],
+                    gamma=snap["gamma"], epsilon_start=snap.get("epsilon", 1.0),
+                    epsilon_min=snap.get("epsilon_min", 0.05),
+                    epsilon_decay=snap.get("epsilon_decay", 0.99))
     agent.restore(snap)
     return agent
