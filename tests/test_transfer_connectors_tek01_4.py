@@ -148,7 +148,7 @@ def test_semantic_agent_reduces_wall_bumps():
 
     def bump_frac(agent, n_eps=20):
         env = GridWorld(GridWorldConfig(wall_layout="shifted"),
-                        seed=derive_seed(seed, "bump"))
+                        seed=derive_seed(seed, "env:train:bump-probe"))
         blocked = total = 0
         for _ in range(n_eps):
             agent.start_episode()
