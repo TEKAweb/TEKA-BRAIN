@@ -186,15 +186,27 @@ class RoutineRegistry:
     def ingest_discovery(self, discovery: RoutineDiscovery, *,
                          run_label: str = "unlabeled",
                          config_snapshot: Optional[Dict[str, Any]] = None) -> List[str]:
-        """خروجی کشف روتین را به رکوردهای نسخه‌دار تبدیل می‌کند (منشأ ثبت می‌شود)."""
+        """خروجی کشف روتین را به رکوردهای نسخه‌دار تبدیل می‌کند (منشأ ثبت می‌شود).
+
+        توجه طراحی (درسِ E14/seed53): وضعیتِ کشف (stale/invalid) «قضاوتِ نسبیِ
+        پنجرهٔ کشف» است، نه حکمِ عملیاتی؛ اگر به رجیستری منتقل شود، روتینِ
+        سالم هرگز به `active()` نمی‌رسد و اعتبارسنجی عملیاتی قفل می‌شود.
+        بنابراین همهٔ روتین‌های کشف‌شده به‌صورت active وارد می‌شوند؛ وضعیتِ
+        کشف در provenance حفظ می‌شود و چرخهٔ عمر عملیاتی (کهنه‌شماری/فروپاشی/
+        تناقض) توسط AdaptiveRoutineManager از نتایجِ واقعی بازساخته می‌شود.
+        """
         ids = []
         prov = {"source": "routine_discovery", "run_label": run_label,
                 "config": config_snapshot or {}, "registered_at": time.time()}
         for r in discovery.discover():
+            prov_r = dict(prov)
+            prov_r["discovery_status"] = r.status
+            if r.status_reason:
+                prov_r["discovery_status_reason"] = r.status_reason
             rec = self.register(r.sequence, r.wildcard, contexts=r.contexts,
-                                provenance=prov)
-            rec.status = STATUS_ACTIVE if r.status == "active" else r.status
-            rec.status_reason = r.status_reason
+                                provenance=prov_r)
+            rec.status = STATUS_ACTIVE
+            rec.status_reason = ""
             self._save(rec)
             ids.append(rec.routine_id)
         return ids

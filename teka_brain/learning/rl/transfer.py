@@ -57,6 +57,17 @@ class EpisodicGuidedAgent(QLearningAgent):
             return None
         return max(recs.items(), key=lambda kv: kv[1])[0]
 
+    def restore(self, snap: Dict[str, Any]) -> None:
+        # پذیرش اسنپ‌شات QLearningAgent (پیش‌آموزش‌شده در محیط پایه)؛
+        # حافظهٔ اپیزودیک جدا از جدول Q نگه داشته می‌شود - همان معناشناسی
+        # restore در SemanticProceduralAgent.
+        cls = snap.get("class")
+        if cls not in (type(self).__name__, "QLearningAgent"):
+            raise AgentError(f"ناسازگاری نوع عامل: انتظار {type(self).__name__}، دریافت {cls}")
+        snap = dict(snap)
+        snap["class"] = type(self).__name__
+        super().restore(snap)
+
     def act(self, state: int, greedy: bool = False) -> int:
         if not (0 <= state < self.n_states):
             raise AgentError(f"حالت خارج از بازه: {state}")
