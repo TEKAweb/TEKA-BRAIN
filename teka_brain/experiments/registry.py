@@ -60,6 +60,36 @@ def _run_tek01_4_resources() -> bool:
     return run_experiment()
 
 
+def _run_tek01_4_1_structural() -> bool:
+    from teka_brain.experiments.tek01_4_1_structural.run import run_experiment
+    return run_experiment()
+
+
+def _run_tek01_4_1_routines() -> bool:
+    from teka_brain.experiments.tek01_4_1_routines.run import run_experiment
+    return run_experiment()
+
+
+def _run_tek01_4_1_selection() -> bool:
+    from teka_brain.experiments.tek01_4_1_selection.run import run_experiment
+    return run_experiment()
+
+
+def _run_tek01_4_1_adaptive() -> bool:
+    from teka_brain.experiments.tek01_4_1_adaptive.run import run_experiment
+    return run_experiment()
+
+
+def _run_tek01_4_1_planning() -> bool:
+    from teka_brain.experiments.tek01_4_1_planning.run import run_experiment
+    return run_experiment()
+
+
+def _run_tek01_4_1_resources() -> bool:
+    from teka_brain.experiments.tek01_4_1_resources.run import run_experiment
+    return run_experiment()
+
+
 EXPERIMENTS: Dict[str, Dict[str, Any]] = {
     "tek01_2_first_learning": {
         "description": "نخستین یادگیری واقعی: Q-learning/Q(λ) در برابر خط پایه تصادفی",
@@ -104,5 +134,29 @@ EXPERIMENTS: Dict[str, Dict[str, Any]] = {
     "tek01_4_resources": {
         "description": "اندازه‌گیری RAM اوج و CPU روی بار کاری قابلیت‌های تازه",
         "run": _run_tek01_4_resources,
+    },
+    "tek01_4_1_structural": {
+        "description": "E12: تعمیم ساختاری (ویژگی/شباهت) در برابر انتقال جدولی - صفر-شات/کم-شات/تنظیم‌مجدد جدا",
+        "run": _run_tek01_4_1_structural,
+    },
+    "tek01_4_1_routines": {
+        "description": "E13: عملکرد بدون‌روتین در برابر روتین‌فعال با بودجهٔ برابر",
+        "run": _run_tek01_4_1_routines,
+    },
+    "tek01_4_1_selection": {
+        "description": "E14: انتخاب فراوانی‌محور در برابر اطمینان‌محور با روتینِ فریبنده",
+        "run": _run_tek01_4_1_selection,
+    },
+    "tek01_4_1_adaptive": {
+        "description": "E15: مدیریت ایستا در برابر تطبیقی در شیفت توزیع",
+        "run": _run_tek01_4_1_adaptive,
+    },
+    "tek01_4_1_planning": {
+        "description": "E16: برنامه‌ریزی معمولی در برابر کمک‌حافظه‌ای",
+        "run": _run_tek01_4_1_planning,
+    },
+    "tek01_4_1_resources": {
+        "description": "سنجش منابع بار ترکیبی قابلیت‌های TEK01.4.1",
+        "run": _run_tek01_4_1_resources,
     },
 }

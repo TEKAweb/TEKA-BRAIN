@@ -1,0 +1,1095 @@
+{
+  "name": "tek01_4_1_structural",
+  "question": "آیا بازنمایی ساختاری (ویژگی‌محور / شباهت‌محور) تعمیمی فراتر از انتقال جدولی می‌دهد؟ صفر-شات، کم-شات و تنظیم‌مجدد جداگانه گزارش می‌شوند.",
+  "criteria": {
+    "question": "آیا بازنمایی ساختاری (ویژگی‌محور / شباهت‌محور) تعمیمی فراتر از انتقال جدولی می‌دهد؟ صفر-شات، کم-شات و تنظیم‌مجدد جداگانه گزارش می‌شوند.",
+    "zero_shot_structural_min_mean_shifted": 0.3,
+    "fewshot_structural_ge_tabular_seed_share": 0.6,
+    "finetune_structural_not_worse_than_scratch_seed_share": 0.6,
+    "min_seeds_passing": 6,
+    "evaluations": [
+      "shifted",
+      "mirror",
+      "goalflip"
+    ],
+    "budgets": {
+      "pretrain": 250,
+      "fewshot": 15,
+      "finetune": 120,
+      "eval_episodes": 30
+    }
+  },
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71,
+    89,
+    107,
+    131
+  ],
+  "measurements": [
+    {
+      "seed": 11,
+      "layout": "shifted",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 70
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 60
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 30
+      },
+      "structural_feature": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 0.0,
+        "episodes_to_90": null
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 0.03333333333333333,
+        "episodes_to_90": null
+      }
+    },
+    {
+      "seed": 11,
+      "layout": "mirror",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 80
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 70
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 70
+      },
+      "structural_feature": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.1,
+        "fewshot_success": 0.6666666666666666,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      }
+    },
+    {
+      "seed": 11,
+      "layout": "goalflip",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 20
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 50
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 40
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 20
+      },
+      "structural_feature": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.26666666666666666,
+        "fewshot_success": 0.9333333333333333,
+        "finetune_final_success": 0.9666666666666667,
+        "episodes_to_90": 10
+      }
+    },
+    {
+      "seed": 23,
+      "layout": "shifted",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 70
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 40
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 40
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 20
+      },
+      "structural_feature": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 0.0,
+        "episodes_to_90": null
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.03333333333333333,
+        "fewshot_success": 0.6,
+        "finetune_final_success": 0.6333333333333333,
+        "episodes_to_90": null
+      }
+    },
+    {
+      "seed": 23,
+      "layout": "mirror",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 80
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 80
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 80
+      },
+      "structural_feature": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 0.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      }
+    },
+    {
+      "seed": 23,
+      "layout": "goalflip",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 20
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 50
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 60
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 40
+      },
+      "structural_feature": {
+        "zero_shot_success": 1.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.2,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      }
+    },
+    {
+      "seed": 37,
+      "layout": "shifted",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 30
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 40
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_feature": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 0.0,
+        "episodes_to_90": null
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.5,
+        "finetune_final_success": 0.3333333333333333,
+        "episodes_to_90": null
+      }
+    },
+    {
+      "seed": 37,
+      "layout": "mirror",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 70
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 70
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 70
+      },
+      "structural_feature": {
+        "zero_shot_success": 1.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.06666666666666667,
+        "fewshot_success": 0.9,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      }
+    },
+    {
+      "seed": 37,
+      "layout": "goalflip",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 40
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 50
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 50
+      },
+      "structural_feature": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.23333333333333334,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 0.9666666666666667,
+        "episodes_to_90": 10
+      }
+    },
+    {
+      "seed": 53,
+      "layout": "shifted",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 60
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 60
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 20
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 70
+      },
+      "structural_feature": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 0.0,
+        "episodes_to_90": null
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.03333333333333333,
+        "fewshot_success": 0.4666666666666667,
+        "finetune_final_success": 0.6,
+        "episodes_to_90": null
+      }
+    },
+    {
+      "seed": 53,
+      "layout": "mirror",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 80
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 80
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 80
+      },
+      "structural_feature": {
+        "zero_shot_success": 1.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.06666666666666667,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 0.8333333333333334,
+        "episodes_to_90": 10
+      }
+    },
+    {
+      "seed": 53,
+      "layout": "goalflip",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 50
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 60
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 50
+      },
+      "structural_feature": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.16666666666666666,
+        "fewshot_success": 0.9666666666666667,
+        "finetune_final_success": 0.9666666666666667,
+        "episodes_to_90": 10
+      }
+    },
+    {
+      "seed": 71,
+      "layout": "shifted",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 70
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 20
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 20
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 40
+      },
+      "structural_feature": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 0.0,
+        "episodes_to_90": null
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.43333333333333335,
+        "finetune_final_success": 0.5666666666666667,
+        "episodes_to_90": null
+      }
+    },
+    {
+      "seed": 71,
+      "layout": "mirror",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 80
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 70
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 70
+      },
+      "structural_feature": {
+        "zero_shot_success": 1.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.9666666666666667,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      }
+    },
+    {
+      "seed": 71,
+      "layout": "goalflip",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 50
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 60
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 50
+      },
+      "structural_feature": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.3,
+        "fewshot_success": 0.9666666666666667,
+        "finetune_final_success": 0.9333333333333333,
+        "episodes_to_90": 10
+      }
+    },
+    {
+      "seed": 89,
+      "layout": "shifted",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 80
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 30
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 40
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_feature": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 0.0,
+        "episodes_to_90": null
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.03333333333333333,
+        "fewshot_success": 0.3333333333333333,
+        "finetune_final_success": 0.26666666666666666,
+        "episodes_to_90": null
+      }
+    },
+    {
+      "seed": 89,
+      "layout": "mirror",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 20
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 90
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 80
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 90
+      },
+      "structural_feature": {
+        "zero_shot_success": 1.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.06666666666666667,
+        "fewshot_success": 0.43333333333333335,
+        "finetune_final_success": 0.9666666666666667,
+        "episodes_to_90": 10
+      }
+    },
+    {
+      "seed": 89,
+      "layout": "goalflip",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 20
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 50
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 30
+      },
+      "structural_feature": {
+        "zero_shot_success": 1.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.9666666666666667,
+        "finetune_final_success": 0.9666666666666667,
+        "episodes_to_90": 10
+      }
+    },
+    {
+      "seed": 107,
+      "layout": "shifted",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 50
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 20
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_feature": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 0.0,
+        "episodes_to_90": null
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.43333333333333335,
+        "finetune_final_success": 0.6,
+        "episodes_to_90": null
+      }
+    },
+    {
+      "seed": 107,
+      "layout": "mirror",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 20
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 80
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 70
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 60
+      },
+      "structural_feature": {
+        "zero_shot_success": 1.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 0.9666666666666667,
+        "episodes_to_90": 10
+      }
+    },
+    {
+      "seed": 107,
+      "layout": "goalflip",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 20
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 60
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 60
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 70
+      },
+      "structural_feature": {
+        "zero_shot_success": 1.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.2,
+        "fewshot_success": 0.9333333333333333,
+        "finetune_final_success": 0.9333333333333333,
+        "episodes_to_90": 30
+      }
+    },
+    {
+      "seed": 131,
+      "layout": "shifted",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 60
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 40
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 40
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 50
+      },
+      "structural_feature": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 0.0,
+        "episodes_to_90": null
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.4,
+        "finetune_final_success": 0.5333333333333333,
+        "episodes_to_90": null
+      }
+    },
+    {
+      "seed": 131,
+      "layout": "mirror",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 20
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 70
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 70
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 60
+      },
+      "structural_feature": {
+        "zero_shot_success": 1.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.13333333333333333,
+        "fewshot_success": 0.9,
+        "finetune_final_success": 0.9333333333333333,
+        "episodes_to_90": 10
+      }
+    },
+    {
+      "seed": 131,
+      "layout": "goalflip",
+      "scratch": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "tabular": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 30
+      },
+      "episodic": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 50
+      },
+      "semantic_procedural": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 0.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 20
+      },
+      "structural_feature": {
+        "zero_shot_success": 0.0,
+        "fewshot_success": 1.0,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      },
+      "structural_similarity": {
+        "zero_shot_success": 0.23333333333333334,
+        "fewshot_success": 0.9666666666666667,
+        "finetune_final_success": 1.0,
+        "episodes_to_90": 10
+      }
+    }
+  ],
+  "summary": {
+    "zero_shot_mean": {
+      "shifted": {
+        "scratch": 0.0,
+        "tabular": 0.0,
+        "episodic": 0.0,
+        "semantic_procedural": 0.0,
+        "structural_feature": 0.0,
+        "structural_similarity": 0.0125
+      },
+      "mirror": {
+        "scratch": 0.0,
+        "tabular": 0.0,
+        "episodic": 0.0,
+        "semantic_procedural": 0.0,
+        "structural_feature": 0.75,
+        "structural_similarity": 0.0542
+      },
+      "goalflip": {
+        "scratch": 0.0,
+        "tabular": 0.0,
+        "episodic": 0.0,
+        "semantic_procedural": 0.0,
+        "structural_feature": 0.375,
+        "structural_similarity": 0.2
+      }
+    },
+    "fewshot_mean": {
+      "shifted": {
+        "scratch": 0.0,
+        "tabular": 0.125,
+        "episodic": 0.0,
+        "semantic_procedural": 0.0,
+        "structural_feature": 0.0,
+        "structural_similarity": 0.3958
+      },
+      "mirror": {
+        "scratch": 0.25,
+        "tabular": 0.0,
+        "episodic": 0.0,
+        "semantic_procedural": 0.0,
+        "structural_feature": 1.0,
+        "structural_similarity": 0.8583
+      },
+      "goalflip": {
+        "scratch": 0.125,
+        "tabular": 0.0,
+        "episodic": 0.0,
+        "semantic_procedural": 0.0,
+        "structural_feature": 1.0,
+        "structural_similarity": 0.9667
+      }
+    },
+    "finetune_ep90_median": {
+      "shifted": {
+        "scratch": 65.0,
+        "tabular": 25.0,
+        "episodic": 40.0,
+        "semantic_procedural": 25.0,
+        "structural_feature": 121.0,
+        "structural_similarity": 121.0
+      },
+      "mirror": {
+        "scratch": 10.0,
+        "tabular": 80.0,
+        "episodic": 70.0,
+        "semantic_procedural": 70.0,
+        "structural_feature": 10.0,
+        "structural_similarity": 10.0
+      },
+      "goalflip": {
+        "scratch": 10.0,
+        "tabular": 50.0,
+        "episodic": 55.0,
+        "semantic_procedural": 45.0,
+        "structural_feature": 10.0,
+        "structural_similarity": 10.0
+      }
+    }
+  },
+  "verdict": {
+    "zero_shot_structural_shifted": 0.0125,
+    "c1_zero_shot_pass": false,
+    "fewshot_structural_ge_tabular_share": 0.958,
+    "c2_fewshot_pass": true,
+    "finetune_not_worse_than_scratch_share": 0.667,
+    "c3_finetune_pass": true,
+    "PASS": false,
+    "honest_note": "صفر-شاتِ زیر آستانه به‌معنای «تعمیم ساختاری ناکافی» است؛ این یافتهٔ منفی مستند می‌شود و هرگز به‌عنوان موفقیتِ بازآموزی گزارش نمی‌شود."
+  },
+  "resources": {
+    "peak_ram_mb": 37.9,
+    "cpu_sec": 267.8,
+    "wall_sec": 267.82
+  },
+  "started_at": 1797270904.6908026,
+  "duration_sec": 267.82,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41"
+  }
+}
