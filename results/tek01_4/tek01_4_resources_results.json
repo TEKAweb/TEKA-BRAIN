@@ -11,14 +11,14 @@
       "timed_patterns": 212,
       "active_list_final_success": 1.0,
       "grid_states": 81,
-      "peak_ram_mb": 38.4,
+      "peak_ram_mb": 92.3,
       "cpu_sec": 0.43,
       "db_kb_total": 0.0
     }
   ],
   "verdict": {
     "PASS": true,
-    "peak_ram_mb": 38.4,
+    "peak_ram_mb": 92.3,
     "cpu_sec": 0.43
   }
 }

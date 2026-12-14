@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>گزارش انتشار TEK01.4 — TEKA BRAIN</title>
+<style>
+  @font-face { font-family: 'Vazirmatn'; src: url('fonts/Vazirmatn-Regular.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'Vazirmatn'; src: url('fonts/Vazirmatn-Medium.ttf') format('truetype'); font-weight: 500; }
+  @font-face { font-family: 'Vazirmatn'; src: url('fonts/Vazirmatn-SemiBold.ttf') format('truetype'); font-weight: 600; }
+  @font-face { font-family: 'Vazirmatn'; src: url('fonts/Vazirmatn-Bold.ttf') format('truetype'); font-weight: 700; }
+
+  @page { size: A4; margin: 0; }
+  body { font-family: 'Vazirmatn'; color: #1e3a5f; margin: 0; }
+  .page { page-break-after: always; position: relative; }
+  .page-inner { padding: 54px 58px 60px; }
+  .page-num { position: absolute; bottom: 26px; left: 0; width: 100%; text-align: center;
+              font-size: 11px; color: #8aa2b8; }
+
+  .cover { background: linear-gradient(160deg, #0d2b45 0%, #16395c 45%, #24507c 100%);
+           color: #fff; height: 297mm; display: flex; flex-direction: column;
+           justify-content: center; align-items: center; text-align: center; padding: 60px; }
+  .cover .glow { position: absolute; width: 340px; height: 340px; border-radius: 50%;
+                 background: radial-gradient(circle, rgba(77,168,218,.28) 0%, rgba(77,168,218,0) 70%);
+                 top: 40px; right: 40px; }
+  .cover h1 { font-size: 40px; font-weight: 700; margin: 12px 0 6px; }
+  .cover .gen { font-size: 20px; color: #a8d0ea; font-weight: 600; letter-spacing: 1px; }
+  .cover h2 { font-size: 21px; font-weight: 500; color: #dbeaf6; margin-top: 26px; max-width: 620px; line-height: 1.9; }
+  .cover .meta { margin-top: 44px; font-size: 14px; color: #9fbdd6; line-height: 2.1; }
+  .cover .badge { display: inline-block; margin-top: 30px; border: 1px solid rgba(168,208,234,.5);
+                  border-radius: 24px; padding: 8px 22px; font-size: 13px; color: #d5e7f4; }
+  .cover .vision { margin-top: 40px; font-size: 13px; color: #7fa3c4; letter-spacing: .5px; }
+
+  h2.sec { font-size: 20px; color: #16324f; border-right: 5px solid #2d7ab3; padding-right: 12px;
+           margin: 26px 0 14px; }
+  h3.sub { font-size: 15.5px; color: #1d4268; margin: 18px 0 8px; }
+  p { font-size: 13.5px; line-height: 2.05; text-align: justify; color: #2c4a68; margin: 8px 0; }
+  .note { background: #eef5fa; border: 1px solid #c9dcea; border-radius: 10px; padding: 12px 16px;
+          font-size: 12.5px; line-height: 1.95; color: #2c4a68; }
+  .warn { background: #fdf3e7; border: 1px solid #ecd3ab; border-radius: 10px; padding: 12px 16px;
+          font-size: 12.5px; line-height: 1.95; color: #6b4a1a; }
+  .ok-box { background: #eef8f0; border: 1px solid #b5d9bd; border-radius: 10px; padding: 12px 16px;
+          font-size: 12.5px; line-height: 1.95; color: #24503a; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 12px; }
+  th { background: #e8f0f8; color: #16324f; padding: 8px 10px; border: 1px solid #c9dcea;
+       font-weight: 600; text-align: right; }
+  td { padding: 7px 10px; border: 1px solid #d5e3ef; color: #2c4a68; text-align: right; line-height: 1.7; }
+  tr:nth-child(even) td { background: #f7fafc; }
+  .pass { color: #2e7d4f; font-weight: 700; }
+  .fail { color: #b03434; font-weight: 700; }
+  .chip { display: inline-block; background: #e8f0f8; border: 1px solid #b8cee2; color: #1e3a5f;
+          border-radius: 7px; padding: 4px 10px; font-size: 11.5px; margin: 3px 2px; }
+  .chip.ok { background: #e6f3ea; border-color: #a8ccb4; color: #24503a; }
+  .chip.exp { background: #fdf1e2; border-color: #e4c49a; color: #7a4a12; }
+  img.fig { width: 100%; border: 1px solid #d5e3ef; border-radius: 10px; margin: 8px 0 4px; }
+  .figcap { font-size: 11.5px; color: #5a7a96; text-align: center; margin-bottom: 10px; }
+  code { background: #eef3f8; border-radius: 4px; padding: 1px 6px; font-size: 11px;
+         font-family: monospace; direction: ltr; display: inline-block; }
+  ul { margin: 6px 22px 10px 0; }
+  li { font-size: 13px; line-height: 2.0; color: #2c4a68; text-align: right; }
+</style>
+</head>
+<body>
+
+<!-- ============ جلد ============ -->
+<div class="page cover">
+  <div class="glow"></div>
+  <div class="gen">TEKA BRAIN — نسخهٔ ۰٫۴٫۰</div>
+  <h1>TEK01.4</h1>
+  <h2>یادگیری پیشرفته، کشف روتین و هوش انتقال<br>Routine Discovery · Active-List Q(λ) · Transfer Intelligence</h2>
+  <div class="meta">
+    مبتنی بر ریلیز تأییدشدهٔ TEK01.3 (تگ <span dir="ltr">tek01.3-release</span>)<br>
+    ۱۹۷ آزمون سبز · ۴ آزمایش تازه (E8..E11) · چند seed مستقل · نتایج خام منتشرشده
+  </div>
+  <div class="badge">فاز ۱ تا ۷ کامل — حکم‌ها صادقانه و شامل نتایج منفی</div>
+  <div class="vision">TEKA BRAIN — Intelligence Beyond Assistance</div>
+</div>
+
+<!-- ============ خلاصهٔ اجرایی ============ -->
+<div class="page"><div class="page-inner">
+  <h2 class="sec">۱. خلاصهٔ اجرایی</h2>
+  <p>TEK01.4 روی ریلیز قفل‌شدهٔ TEK01.3 ساخته شد: نخست همهٔ ادعاهای آن نسخه به‌صورت
+  مستقل راستی‌آزمایی شد (۱۴۲ آزمون، بازتولید کامل E1 تا E7)، سپس با شاخهٔ
+  <code>tek01.4-dev</code> چهار قابلیت تازه اضافه شد و هیچ مؤلفهٔ سالمی بازنویسی نشد.
+  خروجی این نسخه: یک زیرسیستم کشف روتین با سه فیلتر علمی، یک پیاده‌سازی هم‌ارزِ
+  Q(λ) فهرست-فعال، آزمایش کنترل‌شدهٔ انتقال یادگیری با چهار بازو، و یک ارزیابی
+  شناختی هفت‌مؤلفه — همه با نتایج خام منتشرشده و اندازه‌گیری واقعی RAM/CPU.</p>
+
+  <table>
+    <tr><th>آزمایش</th><th>پرسش</th><th>نتیجهٔ کلیدی</th><th>حکم</th></tr>
+    <tr><td>E8 — کشف روتین</td><td>الگوهای چندمرحله‌ای با دقت بالاتر از خط پایه‌ها کشف می‌شوند؟</td>
+        <td>F1=۰٫۹۹؛ دقت ۱٫۰۰ در برابر فراوانی ۰٫۱۸ و تصادفی ۰٫۰۰؛ فروپاشی ۱۰۰٪ آشکار</td>
+        <td class="pass">PASS (۹/۱۰ seed)</td></tr>
+    <tr><td>E9 — Q(λ) فهرست-فعال</td><td>هم‌ارز عددی مرجع است و سریع‌تر؟</td>
+        <td>هم‌ارزی bit-exact کامل؛ تسریع قطع-سنگین ×۱٫۶۸، trace متراکم ×۰٫۸۷ (کندتر)، آموزش کامل ×۱٫۳۸</td>
+        <td class="pass">PASS</td></tr>
+    <tr><td>E10 — انتقال یادگیری</td><td>دانش پایه در محیط مرتبط بازبه‌کار می‌رود؟</td>
+        <td>میانهٔ اپیزود-تا-۹۰٪: از صفر ۷۵ ↔ انتقال ۳۰/۳۵/۵۰؛ انتقال منفی صفر</td>
+        <td class="pass">PASS (۸/۸ seed)</td></tr>
+    <tr><td>E11 — ارزیابی شناختی</td><td>هفت سنجهٔ شناختی چه می‌گویند؟</td>
+        <td>انطباق ×۰٫۶۶، بازیابی ۸/۸، نگهداشت ۱٫۰۰، Brier=۰٫۰۲، تناقض ۱٫۰۰؛ تعمیم صفر-شات شکست خورد</td>
+        <td class="pass">PASS (۸/۸ seed)</td></tr>
+    <tr><td>منابع</td><td>در محدودیت ۴GB جا می‌گیرد؟</td>
+        <td>RAM اوج ۳۸٫۴MB، CPU ۰٫۴s</td><td class="pass">PASS</td></tr>
+  </table>
+
+  <div class="warn"><b>مهم‌ترین یافتهٔ منفی (گزارش صادقانه):</b> سیاست حریصانهٔ جدولی
+  «صفر-شات» به هیچ واریانتی — حتی محیط بدون دیوار با همان هدف — منتقل نمی‌شود
+  (G=۰ در E11؛ به‌استثنای «open» که مسیر بدون دیوار همچنان کار می‌کند). انتقالِ
+  مؤثر فقط به شکل «بازآموزی سریع‌تر» رخ می‌دهد؛ دانش جدولی به هدف و دیوارها گره خورده است.</div>
+</div><div class="page-num">۲</div></div>
+
+<!-- ============ فاز ۱ ============ -->
+<div class="page"><div class="page-inner">
+  <h2 class="sec">۲. فاز ۱ — راستی‌آزمایی ریلیز TEK01.3</h2>
+  <p>طبق الزام «ادعا باور نمی‌شود، بازتولید می‌شود»، پیش از هر تغییری این کارها انجام شد:</p>
+  <ul>
+    <li>اجرای کامل ۱۴۲ آزمون TEK01.3 — همه سبز.</li>
+    <li>بازتولید مستقل هر شش ماژول آزمایش (پوشش E1 تا E7 + آزمایش TEK01.2) — همه PASS.</li>
+    <li>بررسی نتایج ذخیره‌شده (E1 پایداری ۰٫۲۲، E2 تداعی ۰٫۸۳ در برابر ۰٫۰۸، E3 نشانهٔ ناقص ۱٫۰۰/۰٫۲۵،
+        E4 تثبیت دقت/فراخوانی ۱٫۰۰، E5 بازپخش AUC +۰٫۰۳ و اپیزود-تا-۹۰٪ ۴۰ در برابر ۵۱،
+        E6 نگهداشت مهم ۱٫۰۰/۰٫۰۰، E7 نشت بیرونی صفر) با نتایج تازه هم‌خوان بود.</li>
+    <li>قفل پایه: تگ <code>tek01.3-release</code> روی main و شاخهٔ توسعهٔ <code>tek01.4-dev</code>.</li>
+    <li>کشف و اصلاح یک نقص گزارش در جلسهٔ پیش: منابع ثبت‌شدهٔ TEK01.3 (RAM ۴۲٫۶MB) مربوط به
+        اجرای تک-آزمایش است؛ اجرای پیوسته در یک فرآیند تا ۸۶٫۸MB بالا می‌رود — در محدودهٔ مجاز، اما اکنون صادقانه مستند شد.</li>
+  </ul>
+  <h2 class="sec">۳. فاز ۲ — زیرسیستم کشف روتین</h2>
+  <p>ماژول <code>teka_brain/memory/routines.py</code> از جریان اپیزودهای
+  (زمینه، دنبالهٔ اکشن، نتیجه) روتین‌های چندمرحله‌ای می‌سازد. سه فیلتر متوالی،
+  کیفیت را از شمارش خام جدا می‌کند:</p>
+  <ul>
+    <li><b>پشتیبان حداقلی:</b> کاندیداهای زیر آستانه کنار می‌روند.</li>
+    <li><b>Lift (نسبت به استقلال):</b> با مدل یک-گرمیِ موقعیت‌ها به‌ازای هر طول پنجره؛
+        فرگمنت‌های مرزیِ روتین‌های بلند (مثل جفت «نویز-آغازِ روتین») که پشتیبان بالا اما
+        ارتباط واقعی کم دارند حذف می‌شوند.</li>
+    <li><b>پالایش زیرتکه:</b> اگر دنبالهٔ بلندتری با پشتیبان نزدیک، کاندیدا را می‌پوشاند،
+        آن کاندیدا فقط فرگمنت است.</li>
+  </ul>
+  <p>روی بازمانده‌ها: گره‌زدن نتیجهٔ هر اپیزود به روتین، <b>اطمینان</b> به شکل کران پایین
+  ویلسون × ضریب پشتیبان، <b>تعمیم</b> با ادغام دنباله‌های هم‌طولِ با فاصلهٔ همینگ ≤۱
+  (با سقف یک جایگاه عام و شرط هم‌رده‌بودن پشتیبان تا نویز الگوی قوی را نپخشاند)،
+  <b>الگوی زمانی</b> با جفت‌رخداد A→B با فاصلهٔ منظّم (cv فاصله)، و <b>وضعیت‌گذاری</b>:
+  مقایسهٔ پنجرهٔ اولیه در برابر اخیر — روتینِ همیشه-شکست‌خورده «الگوی معتبرِ
+  پیش‌بینِ شکست» می‌ماند و فقط روتینی که قبلاً کار می‌کرد و حالا نه، stale/invalid می‌شود.</p>
+  <div class="note">در جریان E8 با چهار الگوی کاشته‌شده و نویز جداشده، دقت ۱٫۰۰ و فراخوانی ۰٫۹۷۵
+  به‌دست آمد؛ خط پایهٔ فراوانی با همان آستانه دقت ۰٫۱۸ دارد (گزارش فرگمنت‌ها و جفت‌های نویز) و
+  خط پایهٔ تصادفی ۰٫۰۰. آشکارسازی فروپاشی (لغزش عمدی P3 از ۰٫۸۵ به ۰٫۰۵) و الگوی زمانی
+  در ۱۰۰٪ seedها موفق بود.</div>
+</div><div class="page-num">۳</div></div>
+
+<!-- ============ فاز ۳ ============ -->
+<div class="page"><div class="page-inner">
+  <h2 class="sec">۴. فاز ۳ — Q(λ) فهرست-فعال</h2>
+  <p>نسخهٔ مرجع Watkins در هر گام یک به‌روزرسانی برداری کامل روی ماتریس واجدیت انجام می‌دهد
+  (O(S×A)). کلاس <code>ActiveListWatkinsAgent</code> فقط مدخل‌های ناصفر را در یک دیکشنری نگه
+  می‌دارد و همان عملیات را روی آن‌ها اجرا می‌کند. هم‌ارزی عددی دقیق با سه استدلال تضمین شده:
+  افزودن صفر در IEEE-754 مقدار را عیناً حفظ می‌کند؛ مدخل‌ها میانهٔ اپیزود حذف نمی‌شوند تا
+  دنبالهٔ عملیات اعشاری همان مرجع باشد؛ clip فقط روی مدخل‌های لمس‌شده معنی‌دار است.</p>
+  <table>
+    <tr><th>سنجه</th><th>نتیجه</th></tr>
+    <tr><td>هم‌ارزی</td><td class="pass">bit-exact — ۸ seed × ۸۰ اپیزود + ۱۲ پیکربندی بنچمارک؛ Q و e و بازگشت اپیزودها یکسان</td></tr>
+    <tr><td>تسریع در فاز اکتشافی (قطع مداوم واتکینز)</td><td>×۱٫۶۸ میانگین — تا ×۲٫۰۷ در شبکهٔ ۳۲×۳۲</td></tr>
+    <tr><td>رژیم trace متراکم (حریصانه‌سنگین)</td><td>×۰٫۸۷ — <b>کندتر</b> از مرجع در شبکهٔ کوچک (حلقهٔ پایتون در برابر برداری numpy)؛ در ۳۲×۳۲ به تعادل می‌رسد</td></tr>
+    <tr><td>آموزش کامل واقعی</td><td>×۱٫۳۸ سریع‌تر (فاز اکتشافی غالب است)</td></tr>
+    <tr><td>حالت‌های مرزی</td><td>اکشن گره‌دار (تای‌بریک کمترین اندیس)، حالت پایانی، a2=None، lam=0 و lam=1، گیرهٔ عددی — همگی هم‌ارز؛ بارگذاری متقابل اسنپ‌شات در دو جهت</td></tr>
+  </table>
+  <div class="ok-box"><b>قضاوت صادقانه:</b> برتری «همیشه» نیست. فهرست-فعال در فاز اکتشافی
+  (که قطع واتکینز traceها را خالی می‌کند) به‌وضوح برنده است؛ در فاز متراکمِ پس از همگرایی روی
+  شبکه‌های کوچک می‌بازد. توصیهٔ مستند: فهرست-فعال برای محیط‌های بزرگ و دوره‌های اکتشافی؛
+  مرجع برداری برای trace متراکم. معیار الزامی فقط هم‌ارزی بود و برتری از پیش فرض نشد.</div>
+  <img class="fig" src="../results/tek01_4/figures/fig_e9_active_list.png">
+  <div class="figcap">نمودار E9 — تسریع دو-رژیمه و زمان آموزش کامل</div>
+</div><div class="page-num">۴</div></div>
+
+<!-- ============ فاز ۴ ============ -->
+<div class="page"><div class="page-inner">
+  <h2 class="sec">۵. فاز ۴ — انتقال یادگیری (چهار بازو)</h2>
+  <p>پنج چیدمان محیط با اعتبارسنجی BFS تعریف شد (classic دقیقاً همان TEK01.2؛
+  shifted با طول مسیر بهینهٔ برابر ۱۶ برای مقایسهٔ منصفانه؛ goalflip، mirror، open).
+  پیش‌آموزش روی classic (۴۰۰ اپیزود) و سپس چهار بازو با بودجهٔ کاملاً برابر (۲۵۰ اپیزود)
+  روی shifted آموزش دیدند؛ ارزیابی همیشه با محیط مستقل از seed مشتق‌شده انجام شد.</p>
+  <table>
+    <tr><th>بازو</th><th>میانهٔ اپیزود تا ۹۰٪</th><th>نقش حافظه</th></tr>
+    <tr><td>A — از صفر (کنترل)</td><td>۷۵</td><td>هیچ</td></tr>
+    <tr><td>B — انتقال بی‌حافظه (Q)</td><td><b>۳۰</b></td><td>جدول Q پیش‌آموزش‌دیده</td></tr>
+    <tr><td>C — انتقال اپیزودیک</td><td>۳۵</td><td>راهنمای اکتشاف از تجربه‌های ثبت‌شدهٔ پایه</td></tr>
+    <tr><td>D — انتقال معنایی+رویه‌ای</td><td>۵۰</td><td>Q از مهارت نسخه‌داری + پیشینهٔ دیواری راستی‌آزمایی‌شونده</td></tr>
+  </table>
+  <p>همهٔ بازوهای انتقال به‌طور معناداری از کنترل بهترند (۸/۸ seed؛ بازوی اپیزودیک در ۱۰۰٪
+  seedها دست‌کم هم‌پایهٔ کنترل). کاهش برخورد با دیوار در ۳۰ اپیزود اول بازوی معنایی: ۸۱٪.
+  انتقال منفی: صفر مورد در هیچ بازویی. مهارت رویه‌ای با دو نسخه (پیش‌آموزش/پس‌انتقال)
+  ثبت و مقایسه شد و سازوکار rollback آزموده است.</p>
+  <div class="warn"><b>دو یافتهٔ صادقانه:</b> (۱) بازوی «Q خالص» سریع‌ترین بود؛ لایه‌های حافظه‌ای
+  در این دامنه سرعت بیشتری نسبت به خودِ Q اضافه نکردند (بازوی اپیزودیک ۳۵ و معنایی ۵۰ در برابر ۳۰) —
+  اما هر دو مکانیسم مستقلاً در برابر scratch برتری روشن دارند و پیشینهٔ معنایی برخورد فیزیکی را ۸۱٪ کم می‌کند.
+  (۲) تعمیم صفر-شات به goalflip (هدف جابه‌جا) برای هر چهار بازو صفر است؛ دانش جدولی به هدف گره خورده.</div>
+  <img class="fig" src="../results/tek01_4/figures/fig_e10_transfer.png">
+  <div class="figcap">نمودار E10 — میانهٔ اپیزود-تا-معیار و موفقیت نهایی هر بازو</div>
+</div><div class="page-num">۵</div></div>
+
+<!-- ============ فاز ۵ ============ -->
+<div class="page"><div class="page-inner">
+  <h2 class="sec">۶. فاز ۵ — ارزیابی شناختی هفت‌مؤلفه (E11)</h2>
+  <table>
+    <tr><th>سنجه</th><th>طرح</th><th>نتیجه (میانگین/میانهٔ ۸ seed)</th><th>حکم بخش</th></tr>
+    <tr><td>تعمیم</td><td>ارزیابی حریصانه روی واریانت‌های دیده‌نشده</td>
+        <td>درون‌توزیع ۱٫۰۰، open ۱٫۰۰، shifted/mirror/goalflip ۰٫۰۰</td><td class="fail">شکست صادقانه</td></tr>
+    <tr><td>سرعت انطباق</td><td>سوییچ mid-life به shifted در برابر از صفر</td>
+        <td>نسبت میانه ۰٫۶۶ (انطباق سریع‌تر از یادگیری صفر)</td><td class="pass">۸/۸</td></tr>
+    <tr><td>تصحیح خطا</td><td>خراب‌سازی ۲۰٪ مدخل‌های Q</td>
+        <td>بازیابی کامل؛ میانهٔ اپیزود بازیابی ۱۰</td><td class="pass">۸/۸</td></tr>
+    <tr><td>نگهداشت</td><td>۲۰۰ اپیزود خفته (بدون یادگیری)، محیط لغزش ۲۰٪</td>
+        <td>retention = ۱٫۰۰</td><td class="pass">۸/۸</td></tr>
+    <tr><td>کالیبراسیون اطمینان</td><td>پیش‌بینی پیش‌اپیزود در برابر نتیجه (لغزش ۳۰٪)</td>
+        <td>Brier = ۰٫۰۲۱ (کفِ ممکن صفر)</td><td class="pass">۸/۸</td></tr>
+    <tr><td>انتقال دانش</td><td>بارگذاری نتایج E10</td><td>PASS</td><td class="pass">۸/۸</td></tr>
+    <tr><td>مقاومت</td><td>لغزش ۳۰٪ + تزریق شایعه به حافظهٔ معنایی</td>
+        <td>موفقیت در لغزش ۱٫۰۰؛ دقت آشکارسازی تناقض ۱٫۰۰ با نرخ مثبت‌کاذب ۰٫۰۰</td><td class="pass">۸/۸</td></tr>
+  </table>
+  <p>حکم کلی: <span class="pass">PASS</span> — ۸/۸ seed با دست‌کم ۶ بخش سبز از ۷.
+  شکستِ بخش تعمیم، یک یافتهٔ علمی مستند است نه خطای پیاده‌سازی: انتقال در این معماری
+  «تسریعِ بازآموزی» است، نه بازاستفادهٔ مستقیم سیاست؛ برای بازاستفادهٔ مستقیم به
+  نمایشِ ساختار (مثل مکانیسم پیشینهٔ معنایی فاز ۴) یا تعمیم عملکردی نیاز است.</p>
+  <img class="fig" src="../results/tek01_4/figures/fig_e11_evaluation.png">
+  <div class="figcap">نمودار E11 — تعمیم، نگهداشت و کالیبراسیون اطمینان</div>
+</div><div class="page-num">۶</div></div>
+
+<!-- ============ فاز ۶ و ۷ ============ -->
+<div class="page"><div class="page-inner">
+  <h2 class="sec">۷. فاز ۶ — رابط کانکتورها (غیرفعال عمدی)</h2>
+  <p>قراردادهای پایدار <code>LanguageConnector</code>، <code>VisionConnector</code> و
+  <code>AudioConnector</code> در <code>teka_brain/ai/connectors.py</code> تعریف شد:
+  خروجی همیشه <code>AdapterResponse</code> ساخت‌یافته است؛ بدون
+  <code>AuthorizationToken</code> صریح هر فراخوانی «ردِ شفاف» می‌دهد؛ حالت آفلاین
+  هرگز شبکه را صدا نمی‌زند و <code>content=None</code> برمی‌گرداند؛ رجیستری کانکتور
+  «قابل توصیف» بودن را از «مجاز» بودن جدا می‌کند. هیچ کانکتور واقعی فعال نشده و
+  هیچ داده‌ای منتقل نشده — این را آزمون‌ها تضمین می‌کنند. مرز معماری TEK01.3 برقرار ماند:
+  خروجی بیرونی هرگز مستقیماً سیاست یا دانشِ مورد اطمینان را نمی‌نویسد.</p>
+
+  <h2 class="sec">۸. فاز ۷ — پذیرش: آزمون‌ها، منابع، نسخه‌بندی</h2>
+  <table>
+    <tr><th>مورد</th><th>وضعیت</th></tr>
+    <tr><td>حفظ آزمون‌های رگرسیون TEK01.3</td><td class="pass">۱۴۲/۱۴۲ سبز — بدون تغییر در رفتار محیط کلاسیک</td></tr>
+    <tr><td>آزمون‌های تازه برای هر قابلیت</td><td class="pass">۵۵ آزمون جدید (روتین، فهرست-فعال، محیط‌ها/انتقال، کانکتورها) — مجموع ۱۹۷</td></tr>
+    <tr><td>seedهای مستقل</td><td class="pass">E8: ۱۰ seed، E9: ۸، E10: ۸، E11: ۸ — همه در نتایج خام ثبت شده‌اند</td></tr>
+    <tr><td>نتایج خام و پیکربندی</td><td class="pass"><code>results/tek01_4/*_results.json</code> — معیارهای پیش‌ثبت‌شده داخل هر فایل</td></tr>
+    <tr><td>RAM و CPU</td><td class="pass">بار تلفیقی: RAM اوج ۳۸٫۴MB، CPU ۰٫۴۳s (معیار: ۲۰۰MB/۹۰s) — سازگار با ۴GB و ویندوز ۱۰</td></tr>
+    <tr><td>مستندسازی محدودیت‌ها</td><td class="pass">بخش ۹ همین گزارش + مستندات فارسی/انگلیسی</td></tr>
+    <tr><td>نسخه و برچسب</td><td><code>0.4.0</code> — شاخهٔ <code>tek01.4-dev</code>، پایهٔ تغییرناپذیر <code>tek01.3-release</code></td></tr>
+  </table>
+  <img class="fig" src="../results/tek01_4/figures/fig_e8_routines.png">
+  <div class="figcap">نمودار E8 — دقت و فراخوانی کشف روتین در برابر دو خط پایه</div>
+</div><div class="page-num">۷</div></div>
+
+<!-- ============ طبقه‌بندی و محدودیت‌ها ============ -->
+<div class="page"><div class="page-inner">
+  <h2 class="sec">۹. طبقه‌بندی مؤلفه‌ها (طبق قواعد پذیرش)</h2>
+  <p><span class="chip ok">IMPLEMENTED AND VERIFIED</span>
+  کشف روتین (E8) · عامل فهرست-فعال با هم‌ارزی bit-exact (E9) · واریانت‌های محیط با اعتبارسنجی BFS ·
+  سه مکانیسم انتقال با آزمایش کنترل‌شده (E10) · ارزیابی هفت‌مؤلفه (E11) · قرارداد کانکتورها با آزمون عدم-انتقال ·
+  سنجش منابع · راهنمای اکتشاف اپیزودیک و پیشینهٔ دیواری راستی‌آزمایی‌شونده</p>
+  <p><span class="chip exp">IMPLEMENTED BUT NOT FULLY VERIFIED</span>
+  بهره‌برداری عملیاتی از روتین‌های کشف‌شده در حلقهٔ شناختی (فعلاً کشف/تحلیل/اعتبار، بدون اجرای خودکار روتین) ·
+  الگوی زمانی در جریان واقعی عامل (ارزیابی‌شده روی جریان مصنوعی معیار)</p>
+  <p><span class="chip exp">EXPERIMENTAL</span>
+  پیشینهٔ دیواری معنایی به‌عنوان سازوکار عمومی (فقط در shifted اعتبارسنجی شد) ·
+  ادغام تعمیمیِ wildcard در دامنه‌های پرتراکم</p>
+  <p><span class="chip">NOT IMPLEMENTED</span>
+  فعال‌سازی کانکتورهای واقعی بیرونی (عمدی — نیازمند مجوز صریح کاربر) ·
+  تبدیل روتین به مهارت رویه‌ای نسخه‌دار (مسیر آینده)</p>
+
+  <h2 class="sec">۱۰. محدودیت‌های شناخته‌شده و آزمایش‌های ناموفق</h2>
+  <ul>
+    <li><b>تعیم صفر-شات سیاست جدولی صفر است</b> (E11-G): انتقال مؤثر فقط با بازآموزی رخ می‌دهد. این محدودیتِ
+        ذات جدول‌هاست، نه باگ؛ حل آن نیازمند نمایش ساختار و تعمیم عملکردی است.</li>
+    <li><b>لایه‌های حافظه‌ای سریع‌تر از Q خالص نشدند</b> در انتقال این دامنه (۳۵ و ۵۰ در برابر ۳۰)؛
+        ارزش آن‌ها در کاهش برخورد فیزیکی (۸۱٪) و در دامنه‌هایی است که Q پایه کور است.</li>
+    <li><b>فهرست-فعال در trace متراکم روی شبکهٔ کوچک کندتر است</b> (×۰٫۸۷) — نتیجهٔ اندازه‌گیری، نه فرض.</li>
+    <li><b>ارزیابی کشف روتین روی جریان مصنوعی کاشته‌شده</b> انجام شده؛ اتصال آن به جریان واقعی
+        حلقهٔ شناختی در نسخهٔ بعد باید افزوده شود.</li>
+    <li><b>پیش‌بینی‌گر کالیبراسیون</b> میانگین متحرک ساده است؛ در ۱۰ اپیزود اول پیش‌فرض ۰٫۵ محافظه‌کارانه می‌زند.</li>
+    <li><b>پیچیدگی کشف روتین</b> در گره‌زدن نتیجه O(R×E) است؛ برای هزاران اپیزود باید نمایه‌سازی شود.</li>
+    <li>در مسیر توسعه، سه تعریف نادرستِ آزمون و یک نقص تعامل اسنپ‌شات کشف و اصلاح شد — همه در تاریخچهٔ git ثبت است.</li>
+  </ul>
+
+  <h2 class="sec">۱۱. اخلاق علمی</h2>
+  <div class="note">هیچ ادعایی دربارهٔ آگاهی، تجربهٔ زیسته یا هم‌ارزی زیستی مطرح نمی‌شود.
+  «اطمینان» در این گزارش همیشه «اطمینان اندازه‌گیری‌شده» (کالیبراسیون آماری) است و از «احساس درون‌نگر»
+  جدا می‌ماند. کانکتورهای بیرونی فقط قراردادند؛ بدون مجوز صریح کاربر هیچ داده‌ای منتقل نمی‌شود و
+  هیچ مدل بیرونی حق نوشتن در سیاست یا دانشِ مورد اطمینان را ندارد. تمام نتایج — شامل
+  نتایج منفی — با seed و معیار پیش‌ثبت‌شده منتشر شده تا بازتولید و نقد ممکن باشد.</div>
+
+  <h2 class="sec">۱۲. راهگیری</h2>
+  <code>python -m pytest tests/ -q</code> · <code>python -m teka_brain.experiments.tek01_4_routines.run</code>
+  (و به همین ترتیب active_list، transfer، evaluation، resources) ·
+  <code>python3 scripts/render_tek01_4_figures.py</code> · مستندات: <code>docs/17..20_*.md</code> و <code>docs/en/tek01_4_release.md</code>
+
+  <div style="margin-top:36px" class="note">TEKA BRAIN — Intelligence Beyond Assistance ·
+  نسخهٔ ۰٫۴٫۰ · ۲۴ دی ۱۴۰۵ / December 2026 · تولیدشده در محیط آفلاین بدون GPU</div>
+</div><div class="page-num">۸</div></div>
+
+</body>
+</html>

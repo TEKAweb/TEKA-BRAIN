@@ -43,3 +43,18 @@
 2026-12-14 16:32:52,366 | INFO | tek01.2 | حکم نهایی TEK01.2: PASS | جزئیات: {'success_rate_ge_threshold': True, 'mean_return_ge_threshold': True, 'random_below_threshold': True, 'effect_size_ge_threshold': True, 'reproducible': True, 'PASS': True}
 2026-12-14 16:32:52,369 | INFO | tek01.2 | نتایج در /home/z/my-project/download/tek01/results/tek01_2/results.json ذخیره شد
 2026-12-14 16:32:54,043 | WARNING | tek01.2 | ماژول plots در دسترس نیست؛ فقط JSON ذخیره شد.
+2026-12-14 17:25:16,419 | INFO | tek01.2 | GridWorld 9x9 | کوتاه‌ترین مسیر بهینه = 16 گام
+2026-12-14 17:25:16,419 | INFO | tek01.2 | == عامل random ==
+2026-12-14 17:25:17,387 | INFO | tek01.2 | random             | return=-7.547±1.307 | success=12.5% | steps=191.9 | n=200
+2026-12-14 17:25:17,387 | INFO | tek01.2 | == عامل q_learning ==
+2026-12-14 17:25:17,908 | INFO | tek01.2 | q_learning         | return=+0.400±0.000 | success=100.0% | steps=16.0 | n=200
+2026-12-14 17:25:17,908 | INFO | tek01.2 | == عامل q_lambda ==
+2026-12-14 17:25:18,417 | INFO | tek01.2 | q_lambda           | return=+0.400±0.000 | success=100.0% | steps=16.0 | n=200
+2026-12-14 17:25:18,418 | INFO | tek01.2 | Cohen's d = 8.60 | Welch t = 85.98 (p ~= 0.00e+00)
+2026-12-14 17:25:18,418 | INFO | tek01.2 | == آزمون بازتولیدپذیری (اجرای دوم مستقل، همان seed) ==
+2026-12-14 17:25:18,931 | INFO | tek01.2 | اجرای دوم: mean_return=0.400000 | یکسان با اجرای اول: True
+2026-12-14 17:25:18,931 | INFO | tek01.2 | حکم نهایی TEK01.2: PASS | جزئیات: {'success_rate_ge_threshold': True, 'mean_return_ge_threshold': True, 'random_below_threshold': True, 'effect_size_ge_threshold': True, 'reproducible': True, 'PASS': True}
+2026-12-14 17:25:18,934 | INFO | tek01.2 | نتایج در /home/z/my-project/download/tek01/results/tek01_2/results.json ذخیره شد
+2026-12-14 17:25:20,119 | INFO | tek01.2 | شکل ۱ ذخیره شد: fig_learning_curves.png
+2026-12-14 17:25:20,402 | INFO | tek01.2 | شکل ۲ ذخیره شد: fig_policy_map.png
+2026-12-14 17:25:20,551 | INFO | tek01.2 | شکل ۳ ذخیره شد: fig_final_comparison.png

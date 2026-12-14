@@ -391,12 +391,12 @@
     "PASS": true
   },
   "resources": {
-    "peak_ram_mb": 40.2,
-    "cpu_sec": 13.04,
-    "wall_sec": 13.04
+    "peak_ram_mb": 92.3,
+    "cpu_sec": 13.37,
+    "wall_sec": 13.37
   },
-  "started_at": 1797268306.648939,
-  "duration_sec": 13.04,
+  "started_at": 1797269201.3870733,
+  "duration_sec": 13.37,
   "environment": {
     "python": "3.12.16",
     "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41"
