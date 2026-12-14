@@ -1,0 +1,32 @@
+2026-12-14 13:15:13,953 | INFO | tek01.2 | GridWorld 9x9 | کوتاه‌ترین مسیر بهینه = 16 گام
+2026-12-14 13:15:13,954 | INFO | tek01.2 | == عامل random ==
+2026-12-14 13:16:07,459 | INFO | tek01.2 | GridWorld 9x9 | کوتاه‌ترین مسیر بهینه = 16 گام
+2026-12-14 13:16:07,460 | INFO | tek01.2 | == عامل random ==
+2026-12-14 13:16:08,380 | INFO | tek01.2 | random             | return=-7.547±1.307 | success=12.5% | steps=191.9 | n=200
+2026-12-14 13:16:08,380 | INFO | tek01.2 | == عامل q_learning ==
+2026-12-14 13:16:09,662 | INFO | tek01.2 | q_learning         | return=+0.400±0.000 | success=100.0% | steps=16.0 | n=200
+2026-12-14 13:16:09,662 | INFO | tek01.2 | == عامل q_lambda ==
+2026-12-14 13:16:10,618 | INFO | tek01.2 | q_lambda           | return=+0.400±0.000 | success=100.0% | steps=16.0 | n=200
+2026-12-14 13:16:10,618 | INFO | tek01.2 | Cohen's d = 8.60 | Welch t = 85.98 (p ~= 0.00e+00)
+2026-12-14 13:16:10,618 | INFO | tek01.2 | == آزمون بازتولیدپذیری (اجرای دوم مستقل، همان seed) ==
+2026-12-14 13:16:11,917 | INFO | tek01.2 | اجرای دوم: mean_return=0.400000 | یکسان با اجرای اول: True
+2026-12-14 13:16:11,917 | INFO | tek01.2 | حکم نهایی TEK01.2: FAIL | جزئیات: {'success_rate_ge_threshold': True, 'mean_return_ge_threshold': False, 'random_below_threshold': True, 'effect_size_ge_threshold': True, 'reproducible': True, 'PASS': False}
+2026-12-14 13:16:11,920 | INFO | tek01.2 | نتایج در /home/z/my-project/download/tek01/results/tek01_2/results.json ذخیره شد
+2026-12-14 13:16:13,597 | INFO | tek01.2 | شکل ۱ ذخیره شد: fig_learning_curves.png
+2026-12-14 13:16:13,885 | INFO | tek01.2 | شکل ۲ ذخیره شد: fig_policy_map.png
+2026-12-14 13:16:14,038 | INFO | tek01.2 | شکل ۳ ذخیره شد: fig_final_comparison.png
+2026-12-14 13:16:36,741 | INFO | tek01.2 | GridWorld 9x9 | کوتاه‌ترین مسیر بهینه = 16 گام
+2026-12-14 13:16:36,741 | INFO | tek01.2 | == عامل random ==
+2026-12-14 13:16:37,694 | INFO | tek01.2 | random             | return=-7.547±1.307 | success=12.5% | steps=191.9 | n=200
+2026-12-14 13:16:37,695 | INFO | tek01.2 | == عامل q_learning ==
+2026-12-14 13:16:39,030 | INFO | tek01.2 | q_learning         | return=+0.400±0.000 | success=100.0% | steps=16.0 | n=200
+2026-12-14 13:16:39,030 | INFO | tek01.2 | == عامل q_lambda ==
+2026-12-14 13:16:40,024 | INFO | tek01.2 | q_lambda           | return=+0.400±0.000 | success=100.0% | steps=16.0 | n=200
+2026-12-14 13:16:40,025 | INFO | tek01.2 | Cohen's d = 8.60 | Welch t = 85.98 (p ~= 0.00e+00)
+2026-12-14 13:16:40,025 | INFO | tek01.2 | == آزمون بازتولیدپذیری (اجرای دوم مستقل، همان seed) ==
+2026-12-14 13:16:41,338 | INFO | tek01.2 | اجرای دوم: mean_return=0.400000 | یکسان با اجرای اول: True
+2026-12-14 13:16:41,338 | INFO | tek01.2 | حکم نهایی TEK01.2: PASS | جزئیات: {'success_rate_ge_threshold': True, 'mean_return_ge_threshold': True, 'random_below_threshold': True, 'effect_size_ge_threshold': True, 'reproducible': True, 'PASS': True}
+2026-12-14 13:16:41,341 | INFO | tek01.2 | نتایج در /home/z/my-project/download/tek01/results/tek01_2/results.json ذخیره شد
+2026-12-14 13:16:42,560 | INFO | tek01.2 | شکل ۱ ذخیره شد: fig_learning_curves.png
+2026-12-14 13:16:42,847 | INFO | tek01.2 | شکل ۲ ذخیره شد: fig_policy_map.png
+2026-12-14 13:16:43,011 | INFO | tek01.2 | شکل ۳ ذخیره شد: fig_final_comparison.png

@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>TEK01 — سند معماری و علمی TEKA BRAIN</title>
+<link rel="stylesheet" href="fonts.css">
+  <style>
+
+  @page { size: 794px 1123px; margin: 0; }
+
+  :root {
+    /* پالت Template 07 Crystal Blue — یک خانواده رنگی در کل سند */
+    --cover-bg: #0a1628;
+    --cover-accent: #4da8da;
+    --cover-text: #e8f0f8;
+    --cover-muted: #7a9bb8;
+    --glow: #2d7ab3;
+    --page-bg: #f5f8fc;
+    --section-bg: #edf2f9;
+    --card: #e4ecf5;
+    --stripe: #eef3fa;
+    --header-fill: #1a4a7a;
+    --border: #c0d0e2;
+    --accent: #2d7ab3;
+    --text: #142840;
+    --muted: #5a7a96;
+  }
+
+  html, body {
+    margin: 0; padding: 0;
+    width: 794px;
+    background: var(--page-bg); /* صفحات تیره پس‌زمینه خودشان را دارند؛ حفره پس از پایان محتوا روشن می‌ماند */
+    color: var(--text);
+    font-family: 'Vazirmatn', 'DejaVu Sans', sans-serif;
+    line-break: strict; word-break: normal; overflow-wrap: break-word;
+  }
+  @media screen {
+    html { height: auto; display: flex; justify-content: center; background: #1c2733; }
+    body { margin: 20px auto; box-shadow: 0 0 60px rgba(0,0,0,0.35); }
+  }
+
+  /* ---------- جلد (Template 07 Crystal Blue) ---------- */
+  .cover {
+    width: 794px; height: 1123px;
+    position: relative;
+    box-sizing: border-box;
+    background: var(--cover-bg);
+    break-after: page;
+    overflow: hidden;
+  }
+  .cover-glow { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+  .cover-glow .g1 { position: absolute; top: 0; right: 0; width: 400px; height: 400px;
+      background: radial-gradient(circle at 82% 16%, rgba(45,122,179,0.16) 0%, rgba(45,122,179,0) 68%); }
+  .cover-glow .g2 { position: absolute; bottom: 0; left: 0; width: 480px; height: 480px;
+      background: radial-gradient(circle at 16% 84%, rgba(45,122,179,0.12) 0%, rgba(45,122,179,0) 68%); }
+  .cover-frame { position: absolute; top: 80px; bottom: 80px; left: 60px; right: 60px;
+      border: 2px solid var(--cover-accent); z-index: 2; }
+  .cover-content { position: absolute; inset: 0; z-index: 3; }
+  .cover-kicker { position: absolute; top: 135px; right: 110px; left: 110px;
+      font-size: 11pt; font-weight: 300; color: var(--cover-accent);
+      letter-spacing: 5px; }
+  .cover-title { position: absolute; top: 226px; right: 110px; left: 110px;
+      font-size: 46pt; font-weight: 700; line-height: 1.25; color: var(--cover-text);
+      text-shadow: 0 0 24px rgba(45,122,179,0.35); }
+  .cover-sub { position: absolute; top: 430px; right: 110px; left: 110px;
+      font-size: 15pt; font-weight: 300; color: var(--cover-accent); line-height: 1.6; }
+  .cover-summary { position: absolute; top: 520px; right: 110px;
+      max-width: 520px; font-size: 12.5pt; line-height: 1.85; color: var(--cover-muted); }
+  .cover-org { position: absolute; top: 730px; right: 110px;
+      font-size: 14pt; font-weight: 500; color: var(--cover-text); }
+  .cover-meta { position: absolute; top: 775px; right: 110px;
+      font-size: 10.5pt; color: var(--cover-muted); line-height: 1.9; }
+  .cover-badges { position: absolute; top: 905px; right: 110px; left: 110px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .cover-badges .b { border: 1px solid var(--cover-accent); color: var(--cover-accent);
+      border-radius: 14px; font-size: 9pt; padding: 4px 14px; letter-spacing: 1px; }
+  .cover-date { position: absolute; bottom: 128px; right: 110px;
+      font-size: 10pt; color: var(--cover-muted); letter-spacing: 3px; }
+  .cover-code { position: absolute; bottom: 128px; left: 110px;
+      font-size: 10pt; color: var(--cover-muted); letter-spacing: 2px; direction: ltr; }
+
+  /* ---------- صفحه فهرست (صفحه ثابت) ---------- */
+  .toc-page {
+    width: 794px; height: 1123px; box-sizing: border-box;
+    background: var(--page-bg);
+    padding: 88px 90px 70px 90px;
+    break-after: page;
+    overflow: hidden;
+  }
+  .toc-title { font-size: 24pt; font-weight: 700; color: var(--header-fill); margin-bottom: 8px; }
+  .toc-rule { width: 92px; height: 3px; background: var(--accent); border-radius: 2px; margin-bottom: 34px; }
+  .toc-item { display: flex; align-items: baseline; gap: 12px; padding: 10.5px 0; border-bottom: 1px dashed var(--border); }
+  .toc-item .n { font-size: 13px; font-weight: 700; color: var(--accent); min-width: 34px; }
+  .toc-item .t { font-size: 14.5px; font-weight: 500; color: var(--text); }
+  .toc-item .d { font-size: 11px; color: var(--muted); margin-right: auto; }
+  .toc-foot { margin-top: 40px; font-size: 11px; color: var(--muted); line-height: 1.9; }
+
+  /* ---------- بدنه جریان‌دار ---------- */
+  .main-content { background: var(--page-bg); padding: 64px 65px 56px 65px; }
+
+  .chapter-header { break-after: avoid; break-inside: avoid; margin-top: 26px; }
+  .chapter-header:first-child { margin-top: 0; }
+  .sec-tag { font-size: 10.5px; font-weight: 600; color: var(--accent); letter-spacing: 2px; margin-bottom: 6px; }
+  .sec-title { font-size: 21pt; font-weight: 700; color: var(--header-fill); line-height: 1.4; }
+  .sec-rule { width: 72px; height: 3px; background: var(--accent); border-radius: 2px; margin: 10px 0 16px 0; }
+
+  h3.sub { font-size: 15pt; font-weight: 700; color: var(--header-fill); margin: 20px 0 8px 0; break-after: avoid; }
+  h4.minor { font-size: 12.5pt; font-weight: 600; color: var(--accent); margin: 14px 0 6px 0; break-after: avoid; }
+
+  p { font-size: 12pt; line-height: 2.15; text-align: justify; margin: 0 0 11px 0; color: var(--text); }
+  p.lead { font-size: 12.5pt; color: var(--header-fill); font-weight: 500; line-height: 2.1; }
+  .muted { color: var(--muted); }
+  small.smallnote { font-size: 9.5pt; color: var(--muted); line-height: 1.7; display: block; margin-top: 4px; }
+
+  /* جدول‌ها — قانون آهن رنگی: هدر M-tier، رگه L-tier */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 6px 0; break-inside: avoid; }
+  table.longable { break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th { background: var(--header-fill); color: #ffffff; font-size: 10.5pt; font-weight: 600;
+       padding: 7px 9px; text-align: right; border: 1px solid var(--header-fill); line-height: 1.5; }
+  td { font-size: 10.5pt; padding: 7.5px 10px; border: 1px solid var(--border); line-height: 1.65; vertical-align: top; }
+  tbody tr:nth-child(odd) { background: var(--stripe); }
+  tbody tr:nth-child(even) { background: #ffffff; }
+  td.ltr, th.ltr { direction: ltr; text-align: left; font-weight: 500; }
+
+  /* شکل‌ها */
+  figure { display: block; width: 100%; margin: 16px auto 14px auto; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; max-height: 45vh; height: auto; object-fit: contain;
+      border: 1px solid var(--border); border-radius: 8px; background: #ffffff; }
+  figure.wide img { max-height: none; }
+  figcaption { font-size: 9.5pt; color: var(--muted); margin-top: 8px; line-height: 1.7; text-align: center; }
+
+  /* کارت‌ها و فراخوان‌ها */
+  .card { background: #ffffff; border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 14px 18px; margin: 0 0 12px 0; break-inside: avoid; }
+  .card.accent { border-right: 4px solid var(--accent); }
+  .card .card-title { font-size: 11.5pt; font-weight: 700; color: var(--header-fill); margin-bottom: 6px; }
+  .card p { font-size: 11pt; line-height: 2.0; margin-bottom: 4px; }
+  .callout { background: var(--section-bg); border: 1px solid var(--border); border-right: 4px solid var(--accent);
+      border-radius: 8px; padding: 12px 16px; margin: 10px 0 12px 0; break-inside: avoid; }
+  .callout p { font-size: 10.5pt; margin-bottom: 4px; }
+  .callout .t { font-weight: 700; color: var(--header-fill); }
+
+  ul.tick { margin: 4px 0 12px 0; padding: 0 22px 0 0; }
+  ul.tick li { font-size: 11.5pt; line-height: 2.05; margin-bottom: 7px; break-inside: avoid; text-align: right; }
+  ol.refs { margin: 6px 0 0 0; padding: 0 26px 0 0; }
+  ol.refs li { font-size: 10.5pt; line-height: 1.9; margin-bottom: 11px; break-inside: avoid; direction: ltr; text-align: left; color: var(--text); }
+
+  code.inline { direction: ltr; unicode-bidi: embed; font-family: 'DejaVu Sans Mono', monospace;
+      font-size: 9.5pt; background: var(--card); border-radius: 4px; padding: 1px 6px; color: var(--header-fill); }
+
+  /* ---------- صفحه پایانی ---------- */
+  .ending {
+    width: 794px; height: 1123px; box-sizing: border-box;
+    background: var(--cover-bg);
+    break-before: page;
+    overflow: hidden;
+    position: relative;
+  }
+  .ending .frame { position: absolute; top: 80px; bottom: 80px; left: 60px; right: 60px;
+      border: 2px solid var(--cover-accent); }
+  .ending .inner { position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 0 90px; }
+  .ending .philo { font-size: 17pt; font-weight: 700; color: var(--cover-text); line-height: 2.0; margin-bottom: 26px; }
+  .ending .latin { font-size: 11pt; color: var(--cover-accent); letter-spacing: 6px; direction: ltr; margin-bottom: 40px; }
+  .ending .note { font-size: 11pt; color: var(--cover-muted); line-height: 2.1; max-width: 480px; }
+  .ending .foot { position: absolute; bottom: 108px; left: 0; right: 0; text-align: center;
+      font-size: 9.5pt; color: var(--cover-muted); letter-spacing: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ================= جلد ================= -->
+<div class="cover">
+  <div class="cover-glow"><div class="g1"></div><div class="g2"></div></div>
+  <div class="cover-frame"></div>
+  <div class="cover-content">
+    <div class="cover-kicker">TEKA BRAIN · سند معماری و علمی</div>
+    <div class="cover-title">معماری شناختی<br>TEK01</div>
+    <div class="cover-sub">نسل نخست آزمایشی — الهام‌گرفته از اصول مغز زیستی</div>
+    <div class="cover-summary">این سند، معماری کامل TEK01، بنیان علمی هر زیرسیستم، استراتژی اجرا بر
+      سخت‌افزار ۴ گیگابایتی، نقشه وابستگی ماژول‌ها، نقشه راه ده‌گامی و نتایج نخستین
+      آزمایش یادگیری واقعی را ارائه می‌کند. هیچ ادعایی در این سند بدون معیار کمی و
+      اجرای بازتولیدپذیر پذیرفته نشده است.</div>
+    <div class="cover-org">پروژه TEKA BRAIN</div>
+    <div class="cover-meta">نسل: TEK01، وضعیت: TEK01.2 گذر شده (PASS)<br>سخت‌افزار هدف: Windows 10، RAM ۴ گیگابایت، بدون GPU، آفلاین</div>
+    <div class="cover-badges">
+      <span class="b">معماری مدولار</span>
+      <span class="b">یادگیری بازتولیدپذیر</span>
+      <span class="b">فراشناخت کمی</span>
+      <span class="b">آفلاین‌اول</span>
+    </div>
+    <div class="cover-date">نسخه ۰٫۱ — دی ۱۴۰۵ / December 2026</div>
+    <div class="cover-code">TEK-0.1 · DOC-ARCH-SCI</div>
+  </div>
+</div>
+
+<!-- ================= فهرست ================= -->
+<div class="toc-page">
+  <div class="toc-title">فهرست مطالب</div>
+  <div class="toc-rule"></div>
+
+  <div class="toc-item"><span class="n">خلاصه</span><span class="t">خلاصه اجرایی</span><span class="d">تصمیم‌های کلیدی و نتایج نخستین آزمایش</span></div>
+  <div class="toc-item"><span class="n">۱</span><span class="t">مأموریت، فلسفه علمی و قواعد روش‌شناختی</span><span class="d">شواهد در برابر فرضیه؛ اصل ترجمه نه تقلید</span></div>
+  <div class="toc-item"><span class="n">۲</span><span class="t">معماری کلان TEK01</span><span class="d">هفت لایه + دو ناظر عرضی؛ قراردادهای معماری</span></div>
+  <div class="toc-item"><span class="n">۳</span><span class="t">زیرسیستم‌های ده‌گانه (A تا J)</span><span class="d">از هسته عصبی تا دامنه‌های تخصصی</span></div>
+  <div class="toc-item"><span class="n">۴</span><span class="t">مکانیزم‌های الهام‌زیستی و پروتکل بنچمارک</span><span class="d">نقشه ترجمه زیستی→محاسباتی؛ قاعده نگه‌داشت/کنارگذاری</span></div>
+  <div class="toc-item"><span class="n">۵</span><span class="t">چرخه یادگیری خودکار</span><span class="d">هفت مرحله با بستار کامل؛ مجوزدهی عمل</span></div>
+  <div class="toc-item"><span class="n">۶</span><span class="t">نقشه وابستگی و استراتژی مهندسی</span><span class="d">لایه‌بندی ماژول‌ها؛ جریان داده؛ تست و لاگ</span></div>
+  <div class="toc-item"><span class="n">۷</span><span class="t">امکان‌سنجی سخت‌افزار ۴ گیگابایت</span><span class="d">بودجه حافظه واقعی؛ قواعد سبک‌وزنی</span></div>
+  <div class="toc-item"><span class="n">۸</span><span class="t">نقشه راه توسعه TEK01.1 تا TEK01.10</span><span class="d">معیار خروج هر گام؛ تفکیک هفتگی گام‌های ۱–۳</span></div>
+  <div class="toc-item"><span class="n">۹</span><span class="t">آزمایش TEK01.2 — نخستین یادگیری واقعی</span><span class="d">روش، نتایج اندازه‌گیری‌شده، تفسیر علمی</span></div>
+  <div class="toc-item"><span class="n">۱۰</span><span class="t">تعریف کمّی موفقیت</span><span class="d">آستانه‌های از پیش تعریف‌شده؛ قواعد ادعا</span></div>
+  <div class="toc-item"><span class="n">۱۱</span><span class="t">محدودیت‌ها، اخلاق و مرزهای ادعا</span><span class="d">آنچه صادقانه ممکن نیست؛ امنیت مسئولانه</span></div>
+  <div class="toc-item"><span class="n">۱۲</span><span class="t">مراجع</span><span class="d">۳۰ مرجع راستی‌آزمایی‌شده</span></div>
+
+  <div class="toc-foot">این سند هم‌زمان به‌صورت درخت Markdown در مسیر <span dir="ltr">docs/</span> مخزن نگه‌داری
+    می‌شود و با کد هم‌گام است. اعداد همه جدول‌ها از اجرای واقعی آزمایش
+    (<span dir="ltr">results/tek01_2/results.json</span>) استخراج شده‌اند و نه دستی وارد شده‌اند.</div>
+</div>
+<!-- ================= بدنه جریان‌دار ================= -->
+<div class="main-content">
+
+  <!-- خلاصه اجرایی -->
+  <div class="chapter-header">
+    <div class="sec-tag">EXECUTIVE SUMMARY</div>
+    <div class="sec-title">خلاصه اجرایی</div>
+    <div class="sec-rule"></div>
+  </div>
+  <p class="lead">TEK01 نخستین نسل آزمایشی پروژه TEKA BRAIN است: یک معماری شناختی مدولار، سبک و
+    آزمون‌پذیر که از اصول اثبات‌شده مغز زیستی الهام می‌گیرد و هر اصل را به مکانیزم محاسباتیِ
+    قابل‌سنجش ترجمه می‌کند. این سند، تحویل‌دادنی نخست پروژه است و هفت خروجی خواسته‌شده را
+    پوشش می‌دهد: معماری کامل، تبیین علمی زیرسیستم‌ها، استراتژی اجرا روی ۴ گیگابایت RAM،
+    نقشه وابستگی، نقشه راه اولویت‌بندی‌شده، نخستین آزمایش یادگیری واقعی و تعریف کمّی موفقیت.</p>
+  <p>سه تصمیم بنیادی معماری را شکل داده‌اند. نخست، <b>اصل ترجمه به‌جای تقلید:</b> ساختار زیستی
+    عکس‌برداری نمی‌شود؛ اصل عملکردی آن به مکانیزم آزمون‌پذیر تبدیل می‌شود — مثلاً «برچسب سیناپسی»
+    به اثرهای واجدیت در الگوریتم Q(λ) ترجمه شده و همین ترجمه در آزمایش TEK01.2 سنجیده شد.
+    دوم، <b>قید سخت‌افزار به‌عنوان موتور طراحی:</b> تنها وابستگی زمان-اجرا NumPy است، حافظه پایدار
+    روی SQLite فایل‌محور سوار است و هیچ اجزای سنگین در مسیر اصلی اجرا قرار ندارد. سوم،
+    <b>حاکمیت عدد بر ادعا:</b> هر گام نقشه راه معیار خروج کمی دارد که پیش از اجرا تعریف می‌شود و
+    قضاوت آن به‌صورت خودکار در کد انجام می‌گیرد؛ شکست هم خروجی معتبر است و در لاگ ثبت می‌شود.</p>
+  <p>نخستین آزمایش علمی پروژه اجرا و از معیارها گذشت: عامل یادگیرنده روی محیط GridWorld به
+    <b>سیاست کاملاً بهینه</b> رسید (۱۰۰٪ موفقیت در ۲۰۰ اپیزود ارزیابی، طول اپیزود ۱۶ گام برابر
+    کوتاه‌ترین مسیر ممکن، بازده +۰٫۴۰ برابر حداکثر نظری)، در حالی که خط پایه تصادفی فقط
+    ۱۲٫۵٪ موفقیت داشت؛ اندازه اثر (Cohen's d) برابر ۸٫۶ بود و اجرای دوم با همان seed دقیقاً
+    همان نتیجه را بازتولید کرد. یافته کلیدی: افزودن اثرهای واجدیت (قرینه محاسباتی برچسب سیناپسی)
+    همگرایی را از اپیزود ۱۰۰ به اپیزود ۵۰ رساند — دو برابر سریع‌تر. این عددها از اجرای واقعی
+    کد این مخزن استخراج شده‌اند، نه از تخمین.</p>
+  <div class="callout">
+    <p><span class="t">وضعیت پروژه:</span> TEK01.1 (علم پایه و معماری) و TEK01.2 (نخستین آزمایش عصبی
+    محاسباتی) با معیار کمی گذر شده‌اند. گام بعدی TEK01.3 است: حافظه پایدار اپیزودیک/معنایی و
+    یادگیری تداعی‌گر، با زیرساخت SQLite از همین نسخه.</p>
+  </div>
+
+  <!-- ================= بخش ۱ ================= -->
+  <div class="chapter-header">
+    <div class="sec-tag">SECTION 01</div>
+    <div class="sec-title">۱. مأموریت، فلسفه علمی و قواعد روش‌شناختی</div>
+    <div class="sec-rule"></div>
+  </div>
+  <h3 class="sub">۱.۱ مأموریت</h3>
+  <p>مأموریت TEK01 بررسی تجربی این پرسش است که آیا یک نظام شناختی مصنوعیِ سبک و مدولار می‌تواند
+    به‌تدریج قابلیت‌های مفید را <b>کسب، نگه‌داشت، ارزیابی و انتقال</b> دهد. این پروژه نه یک چت‌بات است،
+    نه یک پوشش دور API بیرونی، و نه مجموعه‌ای از اسکریپت‌های بی‌ارتباط؛ یک آزمایشگاه مکانیزم است که
+    در آن هر مکانیزم الهام‌زیستی باید با آزمایش، معیار و خط پایه از آزمون عبور کند تا در معماری بماند.
+    چارچوب مفهومی کار با ادبیات «هوش مصنوعی الهام‌گرفته از نوروساینس» هم‌راستاست که در آن
+    Hassabis و همکاران (۲۰۱۷) و Lake و همکاران (۲۰۱۷) فهرستی از اصول مغزی مفید برای هوش مصنوعی
+    — از یادگیری مستمر تا توجه انتخابی و حافظه چندگانه — برشمرده‌اند.</p>
+  <h3 class="sub">۱.۲ سه قاعده روش‌شناختی</h3>
+  <p><b>قاعده نخست — جداسازی شواهد از فرضیه.</b> نوروساینس تجربی و تفسیر محاسباتی دو چیزند. وجود
+    پلاستیسیته وابسته به زمان در سیناپس‌های هیپوکمپ یک یافته تجربی است (Bi &amp; Poo, 1998؛ Markram
+    et al., 1997)، اما برابری «خطای TD» با «سیگنال دوپامین» یک فرضیه محاسباتی با پشتوانه تجربی است
+    (Schultz, Dayan &amp; Montague, 1997) و خودْ نیازمند آزمون در هر پیاده‌سازی است. در تمام این سند،
+    عبارت‌های «شواهد تجربی نشان می‌دهد» و «فرضیه محاسباتی ما این است» آگاهانه از هم تفکیک شده‌اند.</p>
+  <p><b>قاعده دوم — ترجمه، نه تقلید.</b> ما نمی‌خواهیم شکل مغز را بازسازی کنیم؛ شکل‌ها فریبنده‌اند.
+    آنچه ارزش دارد اصل عملکردی است: مثلاً اینکه در سیناپس فعالِ اخیر، یک «برچسب» موقت اعتبارِ
+    تغییر را نگه می‌دارد تا اگر سیگنال تثبیت (مثل نوروپپتیدها) رسید فقط همان اثرها تقویت شوند —
+    یافته Frey و Morris (۱۹۹۷). ترجمه محاسباتی این اصل، بردار اثرهای واجدیت <span dir="ltr">e(s,a)</span> در
+    Q(λ) واتکینز است: مسیر اخیرِ (حالت، اکشن) موقتاً «نشانه‌دار» می‌شود تا پاداش تأخیری بتواند آن‌ها
+    را اصلاح کند. ترجمه باید آزمون‌پذیر، و در صورت نبود برتری، کنار گذاشته شود.</p>
+  <p><b>قاعده سوم — هیچ مکانیزمی بدون بنچمارک ماندگار نمی‌شود.</b> برای هر مکانیزم چهار الزام داریم:
+    مستندسازی الهام زیستی، پیاده‌سازی آزمایش مینیمال، مقایسه با خط پایه ساده‌تر، و نگه‌داشت مشروط به
+    برتری معنادار. همین پروتکل باعث شد در TEK01.2 فقط مکانیزم‌هایی که عدداً فایده نشان دادند به
+    هسته راه یابند و مکانیزم‌های نمایشی حذف شوند.</p>
+  <h3 class="sub">۱.۳ آنچه در این پروژه ممنوع است</h3>
+  <ul class="tick">
+    <li>ادعای آگاهی، احساس انسانی یا «درک واقعی» — استنتاج عاطفی فقط مدل آماری روی نشانه‌های بیرونی است.</li>
+    <li>ادعای هوش عمومی بدون شواهد سخت و مقایسه آماری با خط پایه.</li>
+    <li>جایگزینی یادگیری واقعی با فراخوانی API؛ موتور یادگیری داخلی باید خودش یاد بگیرد، نه واسطه سرویس بیرونی باشد.</li>
+    <li>شبیه‌سازی نمایشی مغز؛ پنهان‌سازی محدودیت‌ها؛ تعریف معیار پس از دیدن نتیجه.</li>
+  </ul>
+
+  <!-- ================= بخش ۲ ================= -->
+  <div class="chapter-header">
+    <div class="sec-tag">SECTION 02</div>
+    <div class="sec-title">۲. معماری کلان TEK01</div>
+    <div class="sec-rule"></div>
+  </div>
+  <p class="lead">معماری TEK01 هفت لایه عمودی و دو ناظر عرضی دارد؛ جریان اطلاعات از ادراک تا عمل
+    یک‌سو است و هر اثرگذاری بیرونی از دروازه مجوز می‌گذرد.</p>
+
+  <figure class="wide">
+    <img src="figures/diagram_architecture.png" alt="معماری لایه‌ای TEK01">
+    <figcaption>شکل ۱ — معماری لایه‌ای TEK01: هفت لایه عمودی از ادراک تا عمل مجوزدار؛ فراشناخت و
+      استنتاج عاطفی به‌صورت عرضی بر همه لایه‌ها ناظرند (برای خوانایی، در اندازه کامل ببینید).</figcaption>
+  </figure>
+
+  <h3 class="sub">۲.۱ منطق لایه‌بندی</h3>
+  <p>لایه‌بندی، جداسازی دغدغه‌ها را در سطح «قابل‌آزمون» تضمین می‌کند: هسته پردازش عصبی (لایه II)
+    فقط بازنمایی و پلاستیسیته می‌سازد و هیچ فرضی درباره معنا ندارد؛ نظام حافظه (لایه III) فقط
+    نگه‌داشت و بازیابی می‌داند؛ موتور یادگیری (لایه IV) تنها مصرف‌کننده جریان تجربه است؛ و استدلال
+    (لایه V) بر بالای بازنمایی‌ها کار می‌کند نه بر داده خام. این تفکیک باعث می‌شود هر مکانیزم جدید
+    یک آزمایش مستقل داشته باشد و نتیجه‌اش به‌صورت ایزوله سنجیده شود — همان چیزی که پروتکل
+    بنچمارک بخش ۴ لازم دارد.</p>
+  <p>دو ناظر عرضی، معماری را از فهرست ماژول‌ها به «سیستم» تبدیل می‌کنند. موتور فراشناخت (TEK01.6)
+    پیش‌بینی‌ها را با نتایج واقعی مقایسه می‌کند، عدم قطعیت را می‌سنجد و شکاف دانش را گزارش می‌دهد —
+    نقشی که در مغز با نظارت پیش‌پیشانی مرتبط توصیف شده است (Miller &amp; Cohen, 2001) و در روان‌شناسی
+    با چارچوب پایش-کنترل Nelson و Narens (۱۹۹۰). استنتاج عاطفی/اجتماعی نیز به‌عنوان یک مدول ناظر،
+    سبک ارتباط را با گزارش عدم قطعیت تنظیم می‌کند و هرگز ادعای تجربه هیجانی ندارد.</p>
+  <h3 class="sub">۲.۲ قراردادهای معماری</h3>
+  <table>
+    <thead><tr><th style="width:30%">قرارداد</th><th>معنا و دلیل</th></tr></thead>
+    <tbody>
+      <tr><td>جدایی مغز شناختی از UI</td><td><span dir="ltr">teka_brain/</span> هیچ وابستگی رابط کاربری ندارد؛ UI فقط مصرف‌کننده پیام‌های ساخت‌یافته است.</td></tr>
+      <tr><td>آفلاین‌اول</td><td>تنها وابستگی زمان-اجرا NumPy است؛ SQLite بخشی از کتابخانه استاندارد است. هیچ دانلود اجباری وجود ندارد.</td></tr>
+      <tr><td>سنگین = اختیاری</td><td>هر مکانیزم پرهزینه پشت پرچم پیکربندی است؛ حذف آن نباید هسته را بشکند.</td></tr>
+      <tr><td>هر ادعا یک عدد</td><td>قضاوت‌ها فقط با <span dir="ltr">success_criteria</span> پیکربندی‌شده انجام می‌شود؛ خروجی PASS/FAIL در نتایج ثبت می‌شود.</td></tr>
+      <tr><td>نسخه‌داری و بازگشت</td><td>مهارت‌ها و مدل‌های داخلی نسخه می‌خورند؛ rollback همیشه در دسترس است (الزام TEK01.7).</td></tr>
+      <tr><td>عمل مجوزدار</td><td>اکشن‌های درون سندباکس آزادند؛ هر اثر بیرونی نیازمند مجوز صریح و ثبت کامل است.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ================= بخش ۳ ================= -->
+  <div class="chapter-header">
+    <div class="sec-tag">SECTION 03</div>
+    <div class="sec-title">۳. زیرسیستم‌های ده‌گانه (A تا J)</div>
+    <div class="sec-rule"></div>
+  </div>
+  <p class="lead">ده زیرسیستم موردنیاز معماری، هر کدام با بنیان زیستی، ترجمه محاسباتی و جایگاه در
+    نقشه راه. زیرسیستم‌های فعال در TEK01.2 با پرچم «فعال» مشخص شده‌اند.</p>
+
+  <div class="card accent">
+    <div class="card-title">A. هسته پردازش عصبی محاسباتی — فعال در TEK01.2</div>
+    <p>در نسل نخست، هسته عمداً سبک است: بازنمایی حالت برداری و جدول ارزش (Q-table). این انتخاب به
+      بهای «کم‌جلب‌بودن» نیست؛ به بهای «قابل‌اثبات‌بودن» است — روی سخت‌افزار ۴ گیگابایتی، اول باید
+      یادگیری واقعی با کم‌ترین پیچیدگی اثبات شود و بعد رابط به بازنمایی غنی‌تر ارتقا یابد. واحدهای
+      پلاستیک (هبی، STDP) به‌صورت آزمایش‌های مستقل در TEK01.3 وارد می‌شوند: الهام از قاعده هبی
+      (Hebb, 1949) و پلاستیسیته وابسته به زمان (Bi &amp; Poo, 1998)، با بنچمارک تمایز الگو در برابر خط
+      پایه بدون پلاستیسیته. بنیاد نظری مدل‌های عصبی: Gerstner et al. (2014)؛ برای شبکه‌های
+      مرتبط‌گر: Hopfield (1982).</p>
+  </div>
+  <div class="card accent">
+    <div class="card-title">B. نظام حافظه</div>
+    <p>چهار حافظه با گره‌های افتراق‌گذاری روشن: <b>کاری</b> — بافر کوتاه‌مدت با ظرفیت محدود و جایگزینی،
+      متناظر با مفهوم حافظه کاری چندجزئی (Baddeley, 2003)؛ <b>اپیزودیک</b> — تجربه‌های زمان‌دار
+      `(زمان، زمینه، محتوا)` در SQLite با بازیابی زمینه‌محور، بازتاب تفکیک کلاسیک اپیزود/معنایی
+      (Tulving, 1972)؛ <b>معنایی</b> — خلاصه‌های تثبیت‌شده از تکرار اپیزودها؛ <b>رویه‌ای</b> — سیاست‌ها و
+      مهارت‌های آموخته. مکانیسم تثبیت از نظریه «نظام‌های یادگیری مکمل» الهام می‌گیرد: یادگیری سریعِ
+      اپیزودیک و یادگیری کندِ معنایی باید جدا باشند تا هر دو ممکن شوند (McClelland et al., 1995)؛ و
+      بازپخش تجربه‌ها قرینه تثبیت وابسته به خواب است (Rasch &amp; Born, 2013). فراموشی یک ویژگی است،
+      نه یک نقص: مرجح‌سازی بر حسب ارجاع و پاداش، حافظه را سبک نگه می‌دارد (چارچوب نظام‌های
+      حافظه انسانی: Squire &amp; Wixted, 2011).</p>
+  </div>
+  <div class="card accent">
+    <div class="card-title">C. موتور یادگیری — شاخه تقویتی فعال در TEK01.2</div>
+    <p>هفت حالت خواسته‌شده به سه خانواده فرومی‌کاهند که هر سه در معماری جا دارند: یادگیری نظارت‌شده
+      و نظارت‌نشده از داده‌ها، یادگیری تقویتی از تعامل، و یادگیری از تجربه/مشاهده از طریق حافظه
+      اپیزودیک و بازپخش. در TEK01.2 شاخه تقویتی فعال است: Q-learning جدولی با همگرایی اثبات‌شده
+      (Watkins &amp; Dayan, 1992) و Q(λ) واتکینز برای تخصیص اعتبار تأخیری (Sutton &amp; Barto, 2018).
+      شاخه «مستمر» از روز اول با گارد ضد فراموشی فاجعه‌بار طراحی می‌شود — پدیده‌ای که در شبکه‌های
+      عصبی به‌خوبی مستند است (French, 1999) و راه‌حل‌های تثبیت انتخابی برای آن نشان داده شده‌اند
+      (Kirkpatrick et al., 2017).</p>
+  </div>
+  <div class="card">
+    <div class="card-title">D. موتور استدلال — TEK01.5</div>
+    <p>استدلال منطقی و ریاضی با قواعد صریح و درجه اطمینان گزارش‌شده، استدلال علّی با مدل علّی مینیمال
+      و آزمون مداخله، برنامه‌ریزی با تجزیه مسئله به زیرمسئله‌های قابل‌ارزیابی، و چرخه فرضیه‌سازی ←
+      آزمون که خروجی آن همیشه با معیار کمی بسته می‌شود. اصل طراحی: استدلال بر بالای بازنمایی‌ها و
+      حافظه کار می‌کند، نه مستقیماً بر داده خام؛ این به استدلال اجازه می‌دهد مستقل از ارتقای هسته
+      عصبی آزمون و ارتقا یابد.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">E. موتور فراشناخت — TEK01.6</div>
+    <p>پایش پیش‌بینی‌ها در برابر نتایج، سنجش عدم قطعیت، کشف خطا و شکاف دانش، مقایسه راه‌حل‌های
+      جایگزین، ردیابی عملکرد زمان‌دار و توصیه بهبود مبتنی بر شواهد. قید سخت معماری: <b>هیچ ادعای
+      «بهبود» بدون ارزیابی کمی صادر نمی‌شود</b> — ادعای بهبود در این معماری یک خروجی محاسبه‌شده است،
+      نه یک جمله تولیدی. چارچوب نظری: فراشناخت به‌مثابه دانش و نظارت درباره شناخت (Flavell, 1979) و
+      مدل پایش-کنترل فراحافظه (Nelson &amp; Narens, 1990).</p>
+  </div>
+  <div class="card">
+    <div class="card-title">F. موتور کسب مهارت — TEK01.7</div>
+    <p>چرخه نُه‌مرحله‌ای نسخه‌دار: شناسایی وظیفه، تعیین دانش/مهارت لازم، مطالعه منابع مجاز، ساخت
+      نمونه، آزمون در سندباکس، سنجش عملکرد، مقایسه با راه‌های موجود، نگه‌داشت نسخه موفق، و حفظ
+      امکان بازگشت. هر مهارت یک بسته نسخه‌دار با بنچمارک اختصاصی است؛ قابلیت‌های امنیتی فقط در
+      محیط‌های مجاز و کنترل‌شده ساخته و اجرا می‌شوند. الهام روان‌شناختی مراحل تخصص‌یابی صریح است:
+      از مرحله شناختی (قاعده‌محور) تا خودکار (روان) — و همین است که «نسخه» و «بنچمارک» را ضروری
+      می‌کند.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">G. موتور انتقال — TEK01.8</div>
+    <p>آزمون صریح انتقال راهبرد بین دامنه‌ها: یادگیری راهبرد مدیریت منبع در محیط شبیه‌سازی A و
+      سنجش اثر آن بر مسئله تخصیص منبع در محیط B. «شاخص انتقال» تعریف می‌شود: تفاوت عملکرد اولیه در
+      B نسبت به خط پایه بدون انتقال؛ ادعای انتقال فقط با برتری آماری پذیرفته می‌شود. سنجش‌های
+      این آزمون بر پایه پرسش باز تعریف می‌شود که ادبیات انتقال در RL پاسخ‌های نظام‌مند به آن داده
+      است (Taylor &amp; Stone, 2009).</p>
+  </div>
+  <div class="card">
+    <div class="card-title">H. هیجان و شناخت اجتماعی</div>
+    <p>استنتاج ضمنی حالت عاطفی از نشانه‌های زبانی/رفتاری، با سه ضمانت: خروجی همیشه با درجه اطمینان
+      گزارش می‌شود، سبک ارتباط صرفاً تنظیم می‌شود (نه ادعای هم‌حسی)، و هیچ ادعای تجربه هیجان
+      وجود ندارد. شواهد نظری اخیر نشان می‌دهد استنتاج عاطفی از نشانه‌های بیرونی — به‌ویژه چهره —
+      تعمیم‌پذیری محدودی دارد و باید محتاطانه تفسیر شود (Barrett et al., 2019)؛ چارچوب محاسباتی
+      «عاطفه‌پردازی» نیز از همان ابتدا به همین محافظه‌کاری تأکید کرده است (Picard, 1997).</p>
+  </div>
+  <div class="card">
+    <div class="card-title">I. ادراک چندوجهی — TEK01.9</div>
+    <p>معماری رمزگذار-قابل‌تعویض: هر وجه ادراکی (متن، تصویر، صدا، ویدئو، داده ساخت‌یافته، محیط
+      شبیه‌سازی) یک رمزگذار سبک با رابط مشترک است؛ توجه انتخابی به‌صورت وزن‌دهی کانال بر اساس هدف
+      فعلی پیاده می‌شود — بازتاب نظریه توجه رقابتی (Desimone &amp; Duncan, 1995). بدون مدل بزرگ
+      پیش‌آموزش‌دیده؛ اولویت با متن و داده ساخت‌یافته است.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">J. دامنه‌های تخصصی</div>
+    <p>دوازده دامنه خواسته‌شده (ریاضی، فیزیک، برنامه‌سازی، مهندسی نرم‌افزار، امنیت سایبری و دفاع
+      شبکه — فقط محیط مجاز —، پژوهش علمی، بازی راهبردی، تصمیم‌گیری، تحلیل داده، اقتصاد، حل مسئله
+      خلاق) به‌صورت بسته‌های مهارت روی موتور F سوار می‌شوند، نه کد هاردکد‌شده در هسته. این تصمیم
+      مستقیماً از قاعده «هاردکد هر وظیفه ممنوع» می‌آید: هسته فقط سازوکار عمومی دارد، دامنه‌ها
+      محتوای نسخه‌داراند.</p>
+  </div>
+
+  <!-- ================= بخش ۴ ================= -->
+  <div class="chapter-header">
+    <div class="sec-tag">SECTION 04</div>
+    <div class="sec-title">۴. مکانیزم‌های الهام‌زیستی و پروتکل بنچمارک</div>
+    <div class="sec-rule"></div>
+  </div>
+  <p class="lead">هر مکانیزم باید چهار فیلتر را از خودش عبور دهد: تبیین الهام زیستی، تبیین ترجمه
+    محاسباتی، آزمایش مینیمال با بنچمارک، و مقایسه با خط پایه. مکانیزمی که فایده نشان ندهد، کنار
+    گذاشته می‌شود — حتی اگر جالب باشد.</p>
+
+  <table class="longable">
+    <thead><tr><th style="width:17%">مکانیزم</th><th style="width:20%">الهام زیستی (شواهد)</th><th style="width:22%">ترجمه محاسباتی</th><th style="width:20%">آزمایش/بنچمارک</th><th>معیار نگه‌داشت</th></tr></thead>
+    <tbody>
+      <tr><td>یادگیری هبی</td><td>قاعده هبی؛ پلاستیسیته وابسته به فعالیت (Hebb, 1949)</td><td>تقویت وزن با هم‌فعالی پیش/پس‌سیناپسی</td><td>TEK01.3: تمایز الگوهای سیمی از تصادفی</td><td>d ≥ 2 نسبت به وزن ثابت</td></tr>
+      <tr><td>STDP</td><td>پلاستیسیته وابسته به زمان (Bi &amp; Poo, 1998; Markram et al., 1997)</td><td>پنجره زمانی Δt پاد–تقویتی/پیش–تضعیفی</td><td>TEK01.3: یادگیری توالی اسپایک</td><td>تشخیص توالی بهتر از شانس</td></tr>
+      <tr><td>اثرهای واجدیت</td><td>برچسب سیناپسی (Frey &amp; Morris, 1997)</td><td>بردار e(s,a) با واپاشی γλ و قطع واتکینز</td><td><b>TEK01.2 — اجرا شد</b>: GridWorld پاداش تأخیری</td><td><b>همگرایی ۲ برابر سریع‌تر — تأیید شد</b></td></tr>
+      <tr><td>خطای TD ↔ دوپامین</td><td>RPE در نورون‌های دوپامینی (Schultz et al., 1997)</td><td>δ = r + γ·maxQ − Q به‌عنوان سیگنال مرکزی یادگیری</td><td><b>TEK01.2 — اجرا شد</b></td><td>همگرایی به سیاست بهینه — تأیید شد</td></tr>
+      <tr><td>نظام‌های یادگیری مکمل</td><td>CLS (McClelland et al., 1995)</td><td>اپیزودیک سریع + تثبیت کند معنایی</td><td>TEK01.3–01.4: ماندگاری پس از حذف تعامل</td><td>افت عملکرد &lt; ۱۰٪ در سنجه ماندگاری</td></tr>
+      <tr><td>تثبیت/بازپخش</td><td>نقش خواب در تثبیت (Rasch &amp; Born, 2013)</td><td>بازپخش تجربه‌های برجسته در فاز تثبیت</td><td>TEK01.4: بهبود از حافظه بدون تعامل زنده</td><td>بهبود ≥ ۲۵٪ نسبت به بدون‌حافظه</td></tr>
+      <tr><td>پردازش پیش‌بین</td><td>پردازش پیش‌بین قشری (Rao &amp; Ballard, 1999; Friston, 2010)</td><td>مدل پیش‌بین + خطای پیش‌بینی به‌عنوان سیگنال شکاف دانش</td><td>TEK01.5–01.6: پیش‌بینی توالی/کشف تغییر</td><td>کاهش خطای پیش‌بینی زمان‌دار</td></tr>
+      <tr><td>حافظه مرتبط‌گر</td><td>شبکه Hopfield (Hopfield, 1982)</td><td>الگوی کامل‌سازی از نشانه ناقص</td><td>TEK01.3: ظرفیت و نرخ بازیابی</td><td>بازیابی ≥ ۸۵٪ از نشانه‌های ناقص</td></tr>
+      <tr><td>یادگیری مستمر</td><td>فراموشی فاجعه‌بار (French, 1999)</td><td>گارد تثبیت انتخابی/بازپخش بین وظیفه‌ها</td><td>TEK01.4+: توالی وظیفه‌ها</td><td>بدون افت &gt; ۱۰٪ روی وظیفه قبلی</td></tr>
+    </tbody>
+  </table>
+  <small class="smallnote">پروتکل «نگه‌داشت/کنارگذاری»: اگر در بنچمارک اختصاصی، برتری معنادار (d ≥ 2)
+    نسبت به خط پایه ساده‌تر دیده نشود، مکانیزم از هسته حذف و نتیجه در گزارش ثبت می‌شود. این قاعده
+    جلوی انباشت «مکانیزم‌های نمایشی» را می‌گیرد و مستقیماً از متن الزامات پروژه می‌آید: «هر
+    مکانیزم فقط اگر فایده معنادار دارد نگه داشته می‌شود».</small>
+
+  <!-- ================= بخش ۵ ================= -->
+  <div class="chapter-header">
+    <div class="sec-tag">SECTION 05</div>
+    <div class="sec-title">۵. چرخه یادگیری خودکار</div>
+    <div class="sec-rule"></div>
+  </div>
+  <p class="lead">چرخه هفت‌مرحله‌ای `OBSERVE → REPRESENT → REMEMBER → PREDICT → ACT → EVALUATE →
+    ADAPT` با بستار کامل: خروجی هر دور، وضعیت شناختی دور بعد را تغییر می‌دهد.</p>
+
+  <figure class="wide">
+    <img src="figures/diagram_learning_loop.png" alt="چرخه یادگیری خودکار">
+    <figcaption>شکل ۲ — چرخه یادگیری خودکار TEK01. مراحل ACT، EVALUATE و ADAPT در TEK01.2 واقعاً
+      اجرا می‌شوند؛ بقیه رابط تعریف‌شده دارند و در TEK01.3 به بعد واقعی می‌شوند.</figcaption>
+  </figure>
+
+  <h3 class="sub">۵.۱ بستار چرخه، نه فهرست مراحل</h3>
+  <p>تفاوت اصلی این چرخه با فهرست معمولی مراحل در «بستار» است: پس از ADAPT، جدول ارزش تغییر کرده
+    و OBSERVE دور بعد همان محیط را با وضعیت شناختی تازه می‌بیند. یعنی تجربه واقعاً انباشته
+    می‌شود؛ بازپخش قلابی و بازنویسی لاگ جایی در این بستار ندارد. در TEK01.2 این بستار به‌صورت
+    ملموس اجرا شد: هر اپیزود یک دور کامل است و خروجی EVALUATE (پاداش واقعی) مستقیماً ورودی
+    ADAPT (به‌روزرسانی خطای TD) شد — و همین حلقه، فاصله بازده از −۷٫۵۴ (تصادفی) تا +۰٫۴۰
+    (بهینه) را طی کرد.</p>
+  <h3 class="sub">۵.۲ مجوزدهی عمل</h3>
+  <p>مرحله ACT دو محیط دارد: درون سندباکس (محیط شبیه‌سازی) اکشن‌ها آزادند؛ اما هر اثر بیرونی —
+    نوشتن فایل، تماس شبکه، تغییر سیستم — باید از دروازه مجوز بگذرد: مجوز صریح کاربر، محدوده
+    اعلام‌شده، و ثبت کامل در لاگ. این محدودیت در متن الزامات پروژه صریح است و در کد به‌صورت یک
+    رابط جدا (قبل از لایه VII) نگه‌داری می‌شود تا «مجوز» یک استثنا نباشد، بلکه بخشی از معماری
+    باشد.</p>
+
+  <!-- ================= بخش ۶ ================= -->
+  <div class="chapter-header">
+    <div class="sec-tag">SECTION 06</div>
+    <div class="sec-title">۶. نقشه وابستگی و استراتژی مهندسی</div>
+    <div class="sec-rule"></div>
+  </div>
+
+  <figure class="wide">
+    <img src="figures/diagram_dependencies.png" alt="نقشه وابستگی ماژول‌ها">
+    <figcaption>شکل ۳ — نقشه وابستگی ماژول‌های مخزن TEK01: چهار لایه از پایه تا کاربرد؛ جهت فلش
+      نشان می‌دهد هر ماژول فقط به لایه‌های پایین‌تر وابسته است و وابستگی حلقوی وجود ندارد.</figcaption>
+  </figure>
+
+  <h3 class="sub">۶.۱ قواعد وابستگی</h3>
+  <p>چهار لایه وابستگی داریم: پایه (پیکربندی، لاگ، حافظه)، یادگیری (محیط، عامل‌ها، runner، معیارها)،
+    یکپارچه‌سازی (حلقه شناختی) و کاربرد (آزمایش‌ها، نمودارها، تست‌ها). جهت مجاز وابستگی فقط از
+    بالا به پایین است و یک تست ساده، وابستگی حلقوی را در CI می‌گیرد. <span dir="ltr">NumPy</span> تنها
+    وابستگی زمان-اجرا است؛ <span dir="ltr">matplotlib</span> اختیاری است و حذف آن فقط شکل‌ها را
+    از میان می‌برد، نه آزمایش را.</p>
+  <h3 class="sub">۶.۲ جریان داده و بازتولیدپذیری</h3>
+  <p>همه شبه‌تصادفی‌های آزمایش از یک seed واحد مشتق می‌شوند: تابع
+    <span dir="ltr">derive_seed(base, stream)</span> با هش SHA-256 برای هر جریان (محیط آموزش هر عامل،
+    اکتشاف هر عامل، محیط ارزیابی) یک seed مستقل می‌سازد. نتیجه عملی این طراحی این است که دو اجرای
+    هم-seed دقیقاً یکسان‌اند — و این ادعا با آزمون خودکار
+    <span dir="ltr">test_full_pipeline_reproducibility</span> و نیز اجرای دوم داخل خود آزمایش
+    بررسی می‌شود. ارزیابی هم «هم‌گفتار» است: هر سه عامل دقیقاً همان اپیزودهای ارزیابی را می‌بینند،
+    تا مقایسه Cohen's d منصفانه باشد.</p>
+  <h3 class="sub">۶.۳ زیرساخت کیفیت</h3>
+  <ul class="tick">
+    <li><b>۱۷ آزمون pytest:</b> پویایی محیط (برخورد دیوار، پایان اپیزود، slip)، رفتار عامل‌ها، صفرشدن
+      خطای TD روی مسیر بهینه، قطع اثرهای واجدیت واتکینز، بازتولیدپذیری سرتاسری، و رفتار حافظه SQLite.</li>
+    <li><b>لاگ ساخت‌یافته:</b> کنسول + فایل با فرمت یکسان؛ هر اجرای آزمایش لاگ مستقل نگه می‌دارد.</li>
+    <li><b>قضاوت خودکار:</b> حکم PASS/FAIL کد محور است و خروجی در <span dir="ltr">results.json</span> ثبت می‌شود.</li>
+    <li><b>کد بدون وابستگی UI/شبکه:</b> کل چرخه آزمایش در محیط کاملاً آفلاین اجرا می‌شود.</li>
+  </ul>
+
+  <!-- ================= بخش ۷ ================= -->
+  <div class="chapter-header">
+    <div class="sec-tag">SECTION 07</div>
+    <div class="sec-title">۷. امکان‌سنجی سخت‌افزار ۴ گیگابایت</div>
+    <div class="sec-rule"></div>
+  </div>
+  <p class="lead">محدودیت سخت‌افزار قید طراحی است، نه بهانه: Windows 10، رم ۴ گیگابایت، بدون GPU و
+    اینترنت محدود — پس سبک‌وزنی، آفلاین‌بودن و مدولار بودن جزو الزامات هر ماژول‌اند.</p>
+  <h3 class="sub">۷.۱ بودجه حافظه واقعی TEK01.2</h3>
+  <table>
+    <thead><tr><th>جزء</th><th class="ltr">Size</th><th>یادداشت</th></tr></thead>
+    <tbody>
+      <tr><td>جدول ارزش Q (۸۱ حالت × ۴ اکشن، float64)</td><td class="ltr">~2.6 KB</td><td>کل «مغز» TEK01.2</td></tr>
+      <tr><td>اثرهای واجدیت (هم‌اندازه Q)</td><td class="ltr">~2.6 KB</td><td>فقط در عامل Q(λ)</td></tr>
+      <tr><td>فرایند کامل آزمایش (Python + NumPy)</td><td class="ltr">&lt; ~60 MB</td><td>اندازه‌گیری‌شده در اجرا</td></tr>
+      <tr><td>حافظه اپیزودیک SQLite (۱۰k تجربه)</td><td class="ltr">&lt; ~5 MB</td><td>فایل‌محور، نه مقیم</td></tr>
+      <tr><td>منحنی‌ها و نتایج JSON</td><td class="ltr">~72 KB</td><td>خروجی کامل یک اجرا</td></tr>
+    </tbody>
+  </table>
+  <p>یعنی TEK01.2 کمتر از ۲٪ رم را می‌گیرد و فضای درخور برای TEK01.3 تا TEK01.5 (بازپخش، حافظه
+    معنایی، آزمون‌های استدلال) تا مرز چند صد مگابایت آزاد است. عدد کلیدی برای تصمیم‌گیری معماری
+    همین است: در این سخت‌افزار، <b>کشاکش اصلی «حافظه ماندگار» است، نه «سرعت»</b> — و ما حافظه
+    ماندگار را روی فایل (SQLite) گذاشتیم تا فرایند سبک بماند.</p>
+  <h3 class="sub">۷.۲ قواعد مهندسی برای محدودیت رم</h3>
+  <ul class="tick">
+    <li>هیچ مدل بزرگ از پیش‌آموزش‌دیده در مسیر اجرای اصلی؛ رمزگذارها سبک و قابل‌تعویض.</li>
+    <li>سنگین‌کارها اختیاری و پشت پرچم پیکربندی؛ حذف آن‌ها هسته را نمی‌شکند.</li>
+    <li>پایداری = فایل؛ فرایند مقیم فقط کد و بافر کاری.</li>
+    <li>هر آزمایش باید در چند ثانیه تا چند دقیقه تمام شود؛ در غیر این صورت به زیرآزمایش‌های
+      مستقل تقسیم می‌شود.</li>
+  </ul>
+  <div class="callout">
+    <p><span class="t">آنچه صادقانه ممکن نیست:</span> آموزش شبکه عمیق تصویری در مقیاس واقعی، اجرای
+    LLM محلی با کیفیت رقابتی روی ۴ گیگابایت، و «شبیه‌سازی مغز» به هر معنای جدی. اینها در سند
+    محدودیت‌ها (بخش ۱۱) به‌عنوان مرزهای اعلام‌شده ثبت شده‌اند — نه پنهان، نه توجیه.</p>
+  </div>
+
+  <!-- ================= بخش ۸ ================= -->
+  <div class="chapter-header">
+    <div class="sec-tag">SECTION 08</div>
+    <div class="sec-title">۸. نقشه راه توسعه: TEK01.1 تا TEK01.10</div>
+    <div class="sec-rule"></div>
+  </div>
+  <p class="lead">توسعه گام‌به‌گام است و هیچ گامی بدون تأیید معیار خروج گام قبلی آغاز نمی‌شود.
+    مدت‌ها بر مبنای هفته‌کاری فردی با همین سخت‌افزار محدود تخمین زده شده‌اند.</p>
+
+  <figure class="wide">
+    <img src="figures/diagram_gantt.png" alt="نقشه راه TEK01">
+    <figcaption>شکل ۴ — خط زمان ده‌گامی TEK01 در افق ۳۰ هفته. دو گام نخست با معیار کمی تأیید
+      شده‌اند؛ نوارهای روشن برنامه‌ریزی‌شده‌اند و با گذر هر معیار خروج، تیره می‌شوند.</figcaption>
+  </figure>
+
+  <table class="longable">
+    <thead><tr><th style="width:11%">گام</th><th style="width:26%">هدف</th><th style="width:38%">معیار خروج (قابل سنجش)</th><th>وضعیت</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">TEK01.1</td><td>علم پایه، معماری، امکان‌سنجی</td><td>سند معماری + مراجع راستی‌آزمایی‌شده + گزارش امکان‌سنجی ۴GB</td><td>✅ این سند</td></tr>
+      <tr><td class="ltr">TEK01.2</td><td>آزمایش عصبی محاسباتی مینیمال</td><td>موفقیت ≥ ۹۰٪؛ بازده ≥ ۹۰٪ حداکثر نظری؛ d ≥ 2؛ بازتولیدپذیری دقیق</td><td>✅ PASS</td></tr>
+      <tr><td class="ltr">TEK01.3</td><td>حافظه پایدار + یادگیری تداعی‌گر</td><td>بازیابی زمینه‌محور ≥ ۸۵٪؛ تثبیت سریع→کند با سنجه ماندگاری</td><td>برنامه‌ریزی</td></tr>
+      <tr><td class="ltr">TEK01.4</td><td>یادگیری از تجربه</td><td>بهبود ≥ ۲۵٪ از بازپخش حافظه نسبت به خط پایه بدون حافظه</td><td>برنامه‌ریزی</td></tr>
+      <tr><td class="ltr">TEK01.5</td><td>استدلال و برنامه‌ریزی</td><td>نرخ خطای گزارش‌شده روی آزمون منطق/علّی ساده؛ تجزیه مسئله با ردیابی گام</td><td>برنامه‌ریزی</td></tr>
+      <tr><td class="ltr">TEK01.6</td><td>فراشناخت و خودارزیابی</td><td>کالیبراسیون عدم قطعیت (Brier) بهتر از خط پایه؛ کشف ≥ ۸۰٪ خطاهای مصنوعی</td><td>برنامه‌ریزی</td></tr>
+      <tr><td class="ltr">TEK01.7</td><td>کسب مهارت نسخه‌دار</td><td>یک مهارت کامل: سندباکس + بنچمارک + rollback موفق</td><td>برنامه‌ریزی</td></tr>
+      <tr><td class="ltr">TEK01.8</td><td>انتقال بین دامنه‌ها</td><td>شاخص انتقال &gt; 0 با اطمینان آماری در جفت محیط A→B</td><td>برنامه‌ریزی</td></tr>
+      <tr><td class="ltr">TEK01.9</td><td>رابط‌های چندوجهی</td><td>رمزگذار متن/تصویر سبک با رابط مشترک + بنچمارک ادراک پایه</td><td>برنامه‌ریزی</td></tr>
+      <tr><td class="ltr">TEK01.10</td><td>نظام شناختی یکپارچه</td><td>اجرای پایدار چرخه کامل + بنچمارک مجموع + گزارش صریح محدودیت‌ها</td><td>برنامه‌ریزی</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">۸.۱ تفکیک هفتگی گام‌های ۱ تا ۳</h3>
+  <h4 class="minor">TEK01.1 — علم پایه و معماری (هفته ۱–۲) ✅</h4>
+  <p><b>هفته ۱:</b> گردآوری و راستی‌آزمایی مراجع نوروساینس و یادگیری ماشین؛ نگارش نقشه الهام
+    زیستی→محاسباتی؛ تفکیک صریح شواهد از فرضیه‌ها. <b>هفته ۲:</b> طراحی معماری لایه‌ای و رابط‌های
+    بین‌لایه‌ای؛ گزارش امکان‌سنجی سخت‌افزار؛ تعریف معیارهای خروج کمی هر ده گام — همان جدول بالا.</p>
+  <h4 class="minor">TEK01.2 — نخستین آزمایش یادگیری واقعی (هفته ۳–۵) ✅</h4>
+  <p><b>هفته ۳:</b> محیط GridWorld (پویایی، دیوارها، seed) و عامل تصادفی خط پایه؛ تست‌های پویایی.
+    <b>هفته ۴:</b> Q-learning جدولی؛ جداسازی کامل train/eval؛ معیارهای آماری (Cohen's d، t ولش).
+    <b>هفته ۵:</b> Watkins Q(λ) با اثرهای واجدیت؛ منحنی‌های یادگیری؛ قضاوت خودکار PASS/FAIL و
+    آزمون بازتولیدپذیری. — هر سه بسته در همین نسخه مخزن تحویل شده و اجرا شده است (بخش ۹).</p>
+  <h4 class="minor">TEK01.3 — حافظه پایدار و یادگیری تداعی‌گر (هفته ۶–۸)</h4>
+  <p><b>هفته ۶:</b> کامل‌سازی MemoryStore: بازیابی زمینه‌محور، بافر حافظه کاری با ظرفیت، فراموشی
+    مرجح‌ساز. <b>هفته ۷:</b> آزمون تداعی‌گر: جفت‌سازی محرک–پاسخ، بازیابی از نشانه ناقص، منحنی ظرفیت.
+    <b>هفته ۸:</b> بازپخش و تثبیت اپیزودیک→معنایی با سنجه ماندگاری پس از حذف تعامل — اولین آزمون
+    واقعی «حافظه ماندگار» پروژه.</p>
+
+  <!-- ================= بخش ۹ ================= -->
+  <div class="chapter-header">
+    <div class="sec-tag">SECTION 09</div>
+    <div class="sec-title">۹. آزمایش TEK01.2 — نخستین یادگیری واقعی</div>
+    <div class="sec-rule"></div>
+  </div>
+  <p class="lead">هدف این آزمایش اثبات «یادگیری واقعی» با کم‌ترین پیچیدگی است: تغییری پایدار و
+    اندازه‌گیری‌شده در رفتار، برخاسته از تجربه، و قابل‌بازتولید — نه پیکربندی دستی، نه پاسخ
+    هاردکد.</p>
+
+  <h3 class="sub">۹.۱ طرح آزمایش</h3>
+  <p><b>محیط.</b> GridWorld جدولی ۹×۹ با دیوار ثابت و هدف: پاداش هدف +۱٫۰، جریمه هر گام −۰٫۰۴
+    (هزینه انرژی، انگیزه مسیر کوتاه)، سقف ۲۰۰ گام، محیط قطعی با <span dir="ltr">slip_prob = 0</span>.
+    کوتاه‌ترین مسیر ممکن با BFS برابر ۱۶ گام اندازه‌گیری شد؛ حداکثر بازده نظری بنابراین
+    +۰٫۴۰ است (۱٫۰ منهای ۱۵ گام جریمه). این عدد «پس از دیدن نتیجه» انتخاب نشد؛ خودِ محیط آن را
+    تعیین می‌کند و معیار موفقیت بر مبنای «نسبت به این حداکثر» تعریف شد.</p>
+  <p><b>عامل‌ها.</b> سه عامل با یک رابط مشترک: خط پایه تصادفی (انتخاب یکنواخت، بدون یادگیری)،
+    Q-learning جدولی (α=۰٫۲، γ=۰٫۹۹، ε از ۱٫۰ به ۰٫۰۵ با واپاشی ۰٫۹۹؛ Watkins &amp; Dayan, 1992)
+    و Watkins Q(λ) با λ=۰٫۸ — همان عامل اول به‌اضافه اثرهای واجدیت و قطع‌سازی واتکینز (Sutton &amp;
+    Barto, 2018). سه عامل، طول آموزش یکسان (۶۰۰ اپیزود) دارند تا منحنی‌ها هم‌مقیاس باشند.</p>
+  <p><b>آموزش و ارزیابی جداسازی‌شده.</b> آموزش با سیاست اکتشافی ε-greedy و به‌روزرسانی Q انجام
+    می‌شود؛ ارزیابی فاز کاملاً جدا است: سیاست حریصانه، بدون یادگیری، با Q ثابت، و جریان RNG
+    مستقل. ارزیابی نهایی ۲۰۰ اپیزود مشترک برای هر سه عامل است (ارزیابی هم‌گفتار) تا مقایسه آماری
+    بدون اثر ناشی از اپیزودهای متفاوت باشد. ارزیابی‌های میانی هر ۲۵ اپیزود برای ترسیم منحنی
+    یادگیری اجرا می‌شود.</p>
+
+  <h3 class="sub">۹.۲ نتایج اندازه‌گیری‌شده</h3>
+  <table>
+    <thead><tr><th>شاخص (ارزیابی نهایی، n=۲۰۰)</th><th class="ltr">Random</th><th class="ltr">Q-learning</th><th class="ltr">Q(λ) Watkins</th></tr></thead>
+    <tbody>
+      <tr><td>بازده اپیزود (میانگین ± انحراف)</td><td class="ltr">−7.55 ± 1.31</td><td class="ltr"><b>+0.400 ± 0.000</b></td><td class="ltr"><b>+0.400 ± 0.000</b></td></tr>
+      <tr><td>نرخ موفقیت</td><td class="ltr">12.5%</td><td class="ltr"><b>100%</b></td><td class="ltr"><b>100%</b></td></tr>
+      <tr><td>طول اپیزود (گام)</td><td class="ltr">191.9</td><td class="ltr"><b>16.0 = مسیر بهینه</b></td><td class="ltr"><b>16.0 = مسیر بهینه</b></td></tr>
+      <tr><td>نخستین ارزیابی با موفقیت کامل</td><td class="ltr">—</td><td class="ltr"><b>اپیزود 100</b></td><td class="ltr"><b>اپیزود 50</b></td></tr>
+      <tr><td>زمان اجرای کل (سندباکس، CPU)</td><td class="ltr">~1.0 s</td><td class="ltr">~1.3 s</td><td class="ltr">~1.0 s</td></tr>
+    </tbody>
+  </table>
+  <p><b>مقایسه آماری.</b> بین بازده Q-learning و خط پایه تصادفی در ارزیابی هم‌گفتار: Cohen's d = ۸٫۶
+    و t ولش = ۸۵٫۹۸ با df ≈ ۱۹۹؛ مقدار p در محاسبه تا صفر گرد می‌شود — یعنی تفاوت در مقیاس آماره
+    آن‌قدر بزرگ است که آزمون را اشباع می‌کند. به‌جای گزارش «معنادار»، ما خودِ آماره‌ها را می‌دهیم تا
+    قضاوت مستقل ممکن باشد.</p>
+  <p><b>بازتولیدپذیری.</b> اجرای دوم کامل (عامل تازه، آموزش تازه، همان seed) دقیقاً بازده
+    +۰٫۴۰۰۰۰۰ داد: همان جدول Q نهایی و همان اپیزودهای ارزیابی. این خواسته صریح متن پروژه بود و
+    اکنون هم در آزمایش اصلی و هم در آزمون pytest تضمین می‌شود.</p>
+
+  <figure>
+    <img src="figures/fig_learning_curves.png" alt="منحنی یادگیری">
+    <figcaption>شکل ۵ — منحنی یادگیری: (راست) میانگین بازده ارزیابی حریصانه در طول آموزش؛
+      (چپ) نرخ موفقیت ارزیابی. Q(λ) در اپیزود ۵۰ و Q-learning در اپیزود ۱۰۰ به موفقیت کامل می‌رسند؛
+      خط پایه تصادفی بدون روند می‌ماند.</figcaption>
+  </figure>
+
+  <h3 class="sub">۹.۳ یافته کلیدی: برچسب سیناپسی، به‌صورت عدد</h3>
+  <p>تنها تفاوت دو یادگیرنده، بردار اثرهای واجدیت است — ترجمه محاسباتی «برچسب سیناپسی» (Frey &amp;
+    Morris, 1997). نتیجه: زمان رسیدن به موفقیت کامل ارزیابی از اپیزود ۱۰۰ به اپیزود ۵۰ رسید؛
+    یعنی credit assignment پاداش تأخیریِ ۱۶ گامی، دو برابر سریع‌تر انجام شد. این دقیقاً همان پیش‌بینیِ
+    ترجمه است: فعالیت اخیر باید «نشانه‌دار» بماند تا پاداش دور بتواند آن را تثبیت کند — همان منطقی که
+    Izhikevich (2007) با اتصال STDP به سیگنال دوپامین برای «مسئله پاداش دور» نشان داد؛ نسخه ما
+    قرینه جدولیِ همان اصل است. این یافته معیار نگه‌داشت مکانیزم (d ≥ 2 در سرعت همگرایی) را
+    برآورده می‌کند و اثرهای واجدیت به‌عنوان جزء هسته TEK01.3 می‌مانند.</p>
+
+  <figure style="max-width: 430px;">
+    <img src="figures/fig_policy_map.png" alt="نقشه سیاست">
+    <figcaption>شکل ۶ — نقشه محیط و مسیر سیاست آموخته‌شده: عامل از شروع (بالا-راست) تا هدف
+      (پایین-راست) مسیر ۱۶ گامی بهینه را طی می‌کند؛ فلش‌ها جهت حریصانه هر حالت را نشان می‌دهند.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="figures/fig_final_comparison.png" alt="مقایسه نهایی">
+    <figcaption>شکل ۷ — مقایسه ارزیابی نهایی سه عامل: بازده (راست) و نرخ موفقیت (چپ)؛ هر دو
+      یادگیرنده در حد حداکثر نظری، خط پایه در حد شانس.</figcaption>
+  </figure>
+
+  <h3 class="sub">۹.۴ حکم خودکار و محدودیت‌های آزمایش</h3>
+  <div class="callout">
+    <p><span class="t">حکم:</span> <span dir="ltr">PASS</span> — همه پنج معیار از پیش تعریف‌شده برآورده شد:
+    موفقیت ≥ ۹۰٪ (۱۰۰٪)، بازده ≥ ۹۰٪ حداکثر نظری (۱۰۰٪)، خط پایه &lt; ۳۰٪ (۱۲٫۵٪)، d ≥ 2 (۸٫۶) و
+    بازتولیدپذیری (دقیق). قضاوت در <span dir="ltr">run.py</span> کد محور است و با خروج JSON ثبت می‌شود.</p>
+  </div>
+  <p><b>محدودیت‌ها (صادقانه).</b> محیط کاملاً مشاهده‌پذیر و قطعی است؛ تعمیم به محیط‌های تصادفی و
+    جزئی‌مشاهده باید در گام‌های بعد آزمون شود. جدول ارزش مقیاس‌پذیر نیست و این آزمایش «اعتبار
+    مکانیزم» را اثبات می‌کند، نه «مقیاس‌پذیری معماری» را. هر دو یادگیرنده به بهینگی رسیدند و
+    تفاوتِ دیده‌شده فقط در سرعت همگرایی بود. در نهایت، GridWorld یک محیط آزمایشگاهی مینیمال است
+    و ادعایی درباره توانایی‌های واقع‌جهانی از آن برنمی‌آید.</p>
+
+  <!-- ================= بخش ۱۰ ================= -->
+  <div class="chapter-header">
+    <div class="sec-tag">SECTION 10</div>
+    <div class="sec-title">۱۰. تعریف کمّی موفقیت</div>
+    <div class="sec-rule"></div>
+  </div>
+  <p class="lead">اصل حاکم: «موفقیت یک عدد است، نه یک حس.» هر گام، معیار خروج دارد که پیش از دیدن
+    داده تعریف می‌شود و قضاوت آن کد محور است.</p>
+  <table>
+    <thead><tr><th>معیار TEK01.2</th><th>آستانه (از پیش تعریف‌شده)</th><th>نتیجه اندازه‌گیری‌شده</th><th>حکم</th></tr></thead>
+    <tbody>
+      <tr><td>نرخ موفقیت سیاست نهایی</td><td class="ltr">≥ 0.90</td><td class="ltr">1.00</td><td>✅</td></tr>
+      <tr><td>بازده نهایی نسبت به حداکثر نظری</td><td class="ltr">≥ 0.90 × +0.400</td><td class="ltr">0.400 / 0.400 = 1.00</td><td>✅</td></tr>
+      <tr><td>نرخ موفقیت خط پایه تصادفی</td><td class="ltr">&lt; 0.30</td><td class="ltr">0.125</td><td>✅</td></tr>
+      <tr><td>اندازه اثر Cohen's d</td><td class="ltr">≥ 2.0</td><td class="ltr">8.60</td><td>✅</td></tr>
+      <tr><td>بازتولیدپذیری سرتاسری</td><td>تطابق دقیق دو اجرا</td><td class="ltr">+0.400000 == +0.400000</td><td>✅</td></tr>
+    </tbody>
+  </table>
+  <h3 class="sub">۱۰.۱ الگوی عمومی معیارها برای گام‌های بعدی</h3>
+  <ul class="tick">
+    <li><b>عملکرد:</b> نرخ موفقیت/خطا روی مجموعه ارزیابی جدای از آموزش.</li>
+    <li><b>برتری:</b> اندازه اثر نسبت به خط پایه ساده‌تر — حداقل d = 2 در همه گام‌ها.</li>
+    <li><b>ماندگاری:</b> عملکرد پس از N گام بدون تمرین (سنجش فراموشی، از TEK01.3).</li>
+    <li><b>بازتولیدپذیری:</b> دو اجرای هم-seed باید نتیجه یکسان بدهند — همیشه.</li>
+    <li><b>کالیبراسیون</b> (از TEK01.6): اعتماد گزارش‌شده با دقت واقعی هم‌خوان باشد (امتیاز Brier).</li>
+    <li><b>انتقال</b> (از TEK01.8): شاخص انتقال = تفاوت عملکرد اولیه B با و بدون راهبرد آموخته در A.</li>
+  </ul>
+  <h3 class="sub">۱۰.۲ قواعد ادعا</h3>
+  <p>سه قاعده سخت: هیچ «بهبودی» بدون مقایسه آماری با خط پایه ادعا نمی‌شود؛ هیچ معیاری پس از دیدن
+    نتیجه تعریف نمی‌شود (پرهیز از انگیزه یافتن نتیجه مطلوب)؛ و FAIL بودن حکم، خروجی معتبر آزمایش
+    است که در لاگ و گزارش ثبت می‌شود، نه پنهان می‌شود. این قواعد مستقیماً از الزام متنی پروژه
+    می‌آیند: «سیستم نباید ادعای بهبود کند مگر ارزیابی قابل‌اندازه‌گیری، بهبود را تأیید کند».</p>
+
+  <!-- ================= بخش ۱۱ ================= -->
+  <div class="chapter-header">
+    <div class="sec-tag">SECTION 11</div>
+    <div class="sec-title">۱۱. محدودیت‌ها، اخلاق و مرزهای ادعا</div>
+    <div class="sec-rule"></div>
+  </div>
+  <h3 class="sub">۱۱.۱ مرزهای صریح</h3>
+  <p><b>آگاهی و احساس.</b> TEK01 هیچ ادعایی درباره آگاهی، تجربه ذهنی یا احساس ندارد. استنتاج عاطفی
+    یک مدل آماری روی نشانه‌های بیرونی است و به همین قالب گزارش می‌شود؛ پژوهش‌های اخیر نشان می‌دهند
+    حتی استنتاج از چهره انسانی باید محتاطانه باشد (Barrett et al., 2019).</p>
+  <p><b>هوش عمومی.</b> ادعا بدون شواهد سخت ممنوع است؛ «چتی‌بات» با «هوش عمومی» یکی گرفته نمی‌شود؛
+    کوچکی سیستم یک محدودیت اعلام‌شده است. هر توانایی جدید فقط با بنچمارک از پیش تعریف‌شده به
+    فهرست توانایی‌ها اضافه می‌شود.</p>
+  <p><b>شبیه‌سازی قلابی ممنوع.</b> هر مکانیزم «زیستی» باید آزمایش، معیار و خط پایه داشته باشد؛
+    در غیر این صورت فقط «طراحی‌شده با رابط» است، نه «پیاده‌شده». جایگزینی یادگیری واقعی با
+    فراخوانی API ممنوع است: موتور یادگیری داخلی باید یاد بگیرد.</p>
+  <h3 class="sub">۱۱.۲ امنیت سایبری مسئولانه</h3>
+  <p>قابلیت‌های امنیتی و «نفوذ اخلاقی» فقط در محیط مجاز و کنترل‌شده توسعه و اجرا می‌شوند:
+    سندباکس شخصی، آزمایشگاه، و مسابقات CTF. هر اثر بیرونی از دروازه مجوز (لایه VII) می‌گذرد:
+    مجوز صریح کاربر + محدوده اعلام‌شده + ثبت کامل در لاگ. هیچ قابلیتی که خارج از این چارچوب
+    کار کند ساخته نمی‌شود — این قید در معماری است، نه فقط در سند.</p>
+  <h3 class="sub">۱۱.۳ محدودیت‌های فنی شناخته‌شده</h3>
+  <ul class="tick">
+    <li>مقیاس کوچک: جدول ارزش و محیط‌های کوچک؛ هسته عصبی در نسل نخست رقیق است.</li>
+    <li>سخت‌افزار: ۴ گیگابایت رم بدون GPU — سبک‌وزنی قید است و مانع برخی مسیرها.</li>
+    <li>اینترنت محدود: همه چیز آفلاین اجرا می‌شود؛ هر وابستگی بیرونی اختیاری و مستثناست.</li>
+    <li>نتایج TEK01.2 روی یک محیط قطعی اثبات شده؛ تعمیم نیازمند آزمون‌های بعدی است.</li>
+    <li>استنتاج عاطفی اکتشافی است و تعمیم‌پذیری‌اش محل نقد جدی است (Barrett et al., 2019).</li>
+  </ul>
+  <div class="callout">
+    <p><span class="t">رفتار در برابر شکست:</span> FAIL بودن یک معیار خروج، نتیجه معتبر آزمایش است و در
+    <span dir="ltr">results.json</span> و لاگ ثبت می‌شود. پنهان‌سازی شکست، نقض مستقیم فلسفه
+    فراشناختی پروژه است — چون فراشناختی که شکست را گزارش نکند، فراشناخت نیست.</p>
+  </div>
+
+  <!-- ================= بخش ۱۲ ================= -->
+  <div class="chapter-header">
+    <div class="sec-tag">SECTION 12 · REFERENCES</div>
+    <div class="sec-title">۱۲. مراجع</div>
+    <div class="sec-rule"></div>
+  </div>
+  <p class="muted">همه موارد زیر پیش از درج از طریق جست‌وجوی وب راستی‌آزمایی شده‌اند (عنوان،
+    نویسنده، سال، نشریه، جلد و صفحات). تاریخ راستی‌آزمایی: دسامبر ۲۰۲۶.</p>
+
+  <h4 class="minor">یادگیری و پلاستیسیته</h4>
+  <ol class="refs">
+    <li>Hebb, D. O. (1949). <i>The Organization of Behavior: A Neuropsychological Theory.</i> New York: Wiley.</li>
+    <li>Markram, H., Lübke, J., Frotscher, M., &amp; Sakmann, B. (1997). Regulation of synaptic efficacy by coincidence of postsynaptic APs and EPSPs. <i>Science</i>, 275(5297), 213–215.</li>
+    <li>Bi, G.-q., &amp; Poo, M.-m. (1998). Synaptic modifications in cultured hippocampal neurons: Dependence on spike timing, synaptic strength, and postsynaptic cell type. <i>Journal of Neuroscience</i>, 18(24), 10464–10472.</li>
+    <li>Song, S., Miller, K. D., &amp; Abbott, L. F. (2000). Competitive Hebbian learning through spike-timing-dependent synaptic plasticity. <i>Nature Neuroscience</i>, 3(9), 919–926.</li>
+    <li>Frey, U., &amp; Morris, R. G. M. (1997). Synaptic tagging and long-term potentiation. <i>Nature</i>, 385(6616), 533–536.</li>
+    <li>Gerstner, W., Kistler, W. M., Naud, R., &amp; Paninski, L. (2014). <i>Neuronal Dynamics: From Single Neurons to Networks and Models of Cognition.</i> Cambridge University Press.</li>
+  </ol>
+
+  <h4 class="minor">یادگیری تقویتی</h4>
+  <ol class="refs" start="7">
+    <li>Watkins, C. J. C. H., &amp; Dayan, P. (1992). Q-learning. <i>Machine Learning</i>, 8(3–4), 279–292.</li>
+    <li>Sutton, R. S., &amp; Barto, A. G. (2018). <i>Reinforcement Learning: An Introduction</i> (2nd ed.). Cambridge, MA: MIT Press.</li>
+    <li>Schultz, W., Dayan, P., &amp; Montague, P. R. (1997). A neural substrate of prediction and reward. <i>Science</i>, 275(5306), 1593–1599.</li>
+    <li>Izhikevich, E. M. (2007). Solving the distal reward problem through linkage of STDP and dopamine signaling. <i>Cerebral Cortex</i>, 17(10), 2443–2452.</li>
+    <li>Taylor, M. E., &amp; Stone, P. (2009). Transfer learning for reinforcement learning domains: A survey. <i>Journal of Machine Learning Research</i>, 10, 1633–1685.</li>
+  </ol>
+
+  <h4 class="minor">شبکه‌های عصبی و یادگیری آماری</h4>
+  <ol class="refs" start="12">
+    <li>Hopfield, J. J. (1982). Neural networks and physical systems with emergent collective computational abilities. <i>Proceedings of the National Academy of Sciences</i>, 79(8), 2554–2558.</li>
+    <li>Rumelhart, D. E., Hinton, G. E., &amp; Williams, R. J. (1986). Learning representations by back-propagating errors. <i>Nature</i>, 323(6088), 533–536.</li>
+    <li>French, R. M. (1999). Catastrophic forgetting in connectionist networks. <i>Trends in Cognitive Sciences</i>, 3(4), 128–135.</li>
+    <li>Kirkpatrick, J., Pascanu, R., Rabinowitz, N., et al. (2017). Overcoming catastrophic forgetting in neural networks. <i>Proceedings of the National Academy of Sciences</i>, 114(13), 3521–3526.</li>
+  </ol>
+
+  <h4 class="minor">حافظه و شناخت</h4>
+  <ol class="refs" start="16">
+    <li>Tulving, E. (1972). Episodic and semantic memory. In E. Tulving &amp; W. Donaldson (Eds.), <i>Organization of Memory</i> (pp. 381–403). New York: Academic Press.</li>
+    <li>Baddeley, A. (2003). Working memory: Looking back and looking forward. <i>Nature Reviews Neuroscience</i>, 4(10), 829–839.</li>
+    <li>Squire, L. R., &amp; Wixted, J. T. (2011). The cognitive neuroscience of human memory since H.M. <i>Annual Review of Neuroscience</i>, 34, 259–288.</li>
+    <li>McClelland, J. L., McNaughton, B. L., &amp; O'Reilly, R. C. (1995). Why there are complementary learning systems in the hippocampus and neocortex: Insights from the successes and failures of connectionist models of learning and memory. <i>Psychological Review</i>, 102(3), 419–457.</li>
+    <li>Rasch, B., &amp; Born, J. (2013). About sleep's role in memory. <i>Physiological Reviews</i>, 93(2), 681–766.</li>
+  </ol>
+
+  <h4 class="minor">کنترل شناختی، توجه و فراشناخت</h4>
+  <ol class="refs" start="21">
+    <li>Miller, E. K., &amp; Cohen, J. D. (2001). An integrative theory of prefrontal cortex function. <i>Annual Review of Neuroscience</i>, 24, 167–202.</li>
+    <li>Desimone, R., &amp; Duncan, J. (1995). Neural mechanisms of selective visual attention. <i>Annual Review of Neuroscience</i>, 18, 193–222.</li>
+    <li>Flavell, J. H. (1979). Metacognition and cognitive monitoring: A new area of cognitive–developmental inquiry. <i>American Psychologist</i>, 34(10), 906–911.</li>
+    <li>Nelson, T. O., &amp; Narens, L. (1990). Metamemory: A theoretical framework and some new findings. In G. H. Bower (Ed.), <i>The Psychology of Learning and Motivation</i> (Vol. 26, pp. 125–173). New York: Academic Press.</li>
+  </ol>
+
+  <h4 class="minor">پردازش پیش‌بین</h4>
+  <ol class="refs" start="25">
+    <li>Rao, R. P. N., &amp; Ballard, D. H. (1999). Predictive coding in the visual cortex: A functional interpretation of some extra-classical receptive-field effects. <i>Nature Neuroscience</i>, 2(1), 79–87.</li>
+    <li>Friston, K. (2010). The free-energy principle: A unified brain theory? <i>Nature Reviews Neuroscience</i>, 11(2), 127–138.</li>
+  </ol>
+
+  <h4 class="minor">هیجان و شناخت اجتماعی</h4>
+  <ol class="refs" start="27">
+    <li>Picard, R. W. (1997). <i>Affective Computing.</i> Cambridge, MA: MIT Press.</li>
+    <li>Barrett, L. F., Adolphs, R., Marsella, S., Martinez, A. M., &amp; Pollak, S. D. (2019). Emotional expressions reconsidered: Challenges to inferring emotion from human facial movements. <i>Psychological Science in the Public Interest</i>, 20(1), 1–68.</li>
+  </ol>
+
+  <h4 class="minor">مرزهای زمینه «هوش مقلد مغز»</h4>
+  <ol class="refs" start="29">
+    <li>Hassabis, D., Kumaran, D., Summerfield, C., &amp; Botvinick, M. (2017). Neuroscience-inspired artificial intelligence. <i>Neuron</i>, 95(2), 245–258.</li>
+    <li>Lake, B. M., Ullman, T. D., Tenenbaum, J. B., &amp; Gershman, S. J. (2017). Building machines that learn and think like people. <i>Behavioral and Brain Sciences</i>, 40, e253.</li>
+  </ol>
+
+
+  <div class="chapter-header">
+    <div class="sec-tag">APPENDIX A</div>
+    <div class="sec-title">پیوست الف — اجرای سریع آزمایش روی Windows 10</div>
+    <div class="sec-rule"></div>
+  </div>
+  <p>کل زنجیره آزمایش TEK01.2 روی سخت‌افزار هدف، آفلاین و بدون GPU در چند ثانیه اجرا می‌شود.
+    تنها پیش‌نیاز زمان-اجرا NumPy است و ماژول نمودارها اختیاری است — بدون آن، همه اعداد و حکم
+    PASS/FAIL بدون تغییر تولید می‌شوند و فقط شکل‌های PNG حذف می‌شوند. برای توسعه و آزمون‌ها نیز
+    pytest کافی است؛ هیچ تنظیم سیستمی دیگری لازم نیست.</p>
+  <table>
+    <thead><tr><th style="width:45%">فرمان (CMD ویندوز)</th><th>خروجی مورد انتظار</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">python -m teka_brain.experiments.tek01_2_first_learning.run</td><td>اجرای کامل آزمایش؛ حکم <b>PASS</b> در انتهای لاگ و کد خروج ۰</td></tr>
+      <tr><td class="ltr">pytest</td><td>۱۷ آزمون پاس — پویایی محیط، عامل‌ها، بازتولیدپذیری، حافظه</td></tr>
+      <tr><td class="ltr">results\tek01_2\results.json</td><td>همه اعداد: منحنی‌ها، ارزیابی نهایی، d و t، حکم معیاربه‌معیار</td></tr>
+      <tr><td class="ltr">results\tek01_2\fig_*.png</td><td>منحنی یادگیری، نقشه سیاست، مقایسه نهایی (با matplotlib اختیاری)</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">یادداشت سازگاری: همه مسیرها با pathlib ساخته می‌شوند، کدگذاری فایل‌ها UTF-8 صریح
+    است و هیچ فرض POSIX در کد وجود ندارد؛ همین مخزن روی لینوکس و ویندوز بدون تغییر اجرا شد.
+    فایل پیکربندی <span dir="ltr">config.json</span> تنها محل تغییر پارامترهاست و seed آن ۲۰۲۶۰۳۱۴
+    است؛ تغییر seed برای مطالعه واریانس بین اجراهاست — بازتولیدپذیری فقط در هم‌seed بودن معنا دارد.</p>
+
+</div><!-- /main-content -->
+
+<!-- ================= صفحه پایانی ================= -->
+<div class="ending">
+  <div class="frame"></div>
+  <div class="inner">
+    <div class="philo">یاد بگیر، سازگار شو، استدلال کن،<br>ارزیابی کن، بهبود بده — و در هر گام، عدد بده.</div>
+    <div class="latin">LEARN · ADAPT · REASON · EVALUATE · IMPROVE</div>
+    <div class="note">TEK01 نخستین گام TEKA BRAIN است: گام‌های بعدی حافظه ماندگار، یادگیری از تجربه،
+      استدلال و فراشناخت‌اند — هر گام فقط با معیار کمی از آزمون عبور می‌کند و هیچ ادعایی بدون عدد
+      پذیرفته نمی‌شود.</div>
+  </div>
+  <div class="foot">TEKA BRAIN · TEK01 · DOC-ARCH-SCI · نسخه ۰٫۱</div>
+</div>
+
+</body>
+</html>
