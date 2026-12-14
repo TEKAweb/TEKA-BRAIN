@@ -1,0 +1,293 @@
+{
+  "name": "tek01_3_memory",
+  "question": "حافظهٔ پایدار، تداعی، نشانهٔ ناقص، تثبیت",
+  "criteria": {
+    "E1": {
+      "question": "آیا حافظهٔ پایدار (مهارت ذخیره‌شده) یادگیری مجدد را تسریع می‌کند؟",
+      "warm_episodes_ratio_max": 0.5,
+      "warm_final_return_min": 0.36,
+      "min_seeds_passing": 4
+    },
+    "E2": {
+      "question": "آیا موتور تداعی، بازیابی تجربه‌های مرتبط را از بازیابی tag-محور بهتر می‌کند؟",
+      "assoc_precision_at_5_min": 0.6,
+      "improvement_over_tag_min": 0.15,
+      "min_seeds_passing": 4
+    },
+    "E3": {
+      "question": "آیا بازیابی با نشانهٔ ناقص، تجربهٔ موردنظر را بهتر از تطبیق دقیق می‌یابد؟",
+      "partial_top1_accuracy_min": 0.8,
+      "improvement_over_exact_min": 0.2,
+      "min_seeds_passing": 4
+    },
+    "E4": {
+      "question": "آیا تثبیت، دانش معنایی درست با تشخیص تناقض و بدون نشت بیرونی می‌سازد؟",
+      "fact_precision_min": 0.9,
+      "fact_recall_min": 0.8,
+      "contradiction_accuracy_min": 0.9,
+      "external_leakage_max": 0,
+      "min_seeds_passing": 5
+    }
+  },
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "measurements": {
+    "E1": [
+      {
+        "seed": 11,
+        "session1_return": 0.40000000000000013,
+        "cold_episodes_to_90": 100,
+        "warm_episodes_to_90": 20,
+        "warm_ratio_of_cold": 0.2,
+        "cold_final_return": 0.40000000000000013,
+        "warm_final_return": 0.40000000000000013,
+        "skill_version": 1
+      },
+      {
+        "seed": 23,
+        "session1_return": 0.40000000000000013,
+        "cold_episodes_to_90": 80,
+        "warm_episodes_to_90": 20,
+        "warm_ratio_of_cold": 0.25,
+        "cold_final_return": 0.40000000000000013,
+        "warm_final_return": 0.40000000000000013,
+        "skill_version": 1
+      },
+      {
+        "seed": 37,
+        "session1_return": 0.40000000000000013,
+        "cold_episodes_to_90": 80,
+        "warm_episodes_to_90": 20,
+        "warm_ratio_of_cold": 0.25,
+        "cold_final_return": 0.40000000000000013,
+        "warm_final_return": 0.40000000000000013,
+        "skill_version": 1
+      },
+      {
+        "seed": 53,
+        "session1_return": 0.40000000000000013,
+        "cold_episodes_to_90": 100,
+        "warm_episodes_to_90": 20,
+        "warm_ratio_of_cold": 0.2,
+        "cold_final_return": 0.40000000000000013,
+        "warm_final_return": 0.40000000000000013,
+        "skill_version": 1
+      },
+      {
+        "seed": 71,
+        "session1_return": 0.40000000000000013,
+        "cold_episodes_to_90": 100,
+        "warm_episodes_to_90": 20,
+        "warm_ratio_of_cold": 0.2,
+        "cold_final_return": 0.40000000000000013,
+        "warm_final_return": 0.40000000000000013,
+        "skill_version": 1
+      }
+    ],
+    "E2": [
+      {
+        "seed": 11,
+        "tag_precision_at_5": 0.08333333333333333,
+        "assoc_precision_at_5": 0.85,
+        "improvement": 0.7666666666666666
+      },
+      {
+        "seed": 23,
+        "tag_precision_at_5": 0.08333333333333333,
+        "assoc_precision_at_5": 0.8333333333333334,
+        "improvement": 0.75
+      },
+      {
+        "seed": 37,
+        "tag_precision_at_5": 0.08333333333333333,
+        "assoc_precision_at_5": 0.8166666666666665,
+        "improvement": 0.7333333333333332
+      },
+      {
+        "seed": 53,
+        "tag_precision_at_5": 0.08333333333333333,
+        "assoc_precision_at_5": 0.8166666666666665,
+        "improvement": 0.7333333333333332
+      },
+      {
+        "seed": 71,
+        "tag_precision_at_5": 0.08333333333333333,
+        "assoc_precision_at_5": 0.8333333333333334,
+        "improvement": 0.75
+      }
+    ],
+    "E3": [
+      {
+        "seed": 11,
+        "exact_top1": 0.25,
+        "partial_top1": 1.0,
+        "improvement": 0.75,
+        "n_trials": 80
+      },
+      {
+        "seed": 23,
+        "exact_top1": 0.25,
+        "partial_top1": 1.0,
+        "improvement": 0.75,
+        "n_trials": 80
+      },
+      {
+        "seed": 37,
+        "exact_top1": 0.25,
+        "partial_top1": 1.0,
+        "improvement": 0.75,
+        "n_trials": 80
+      },
+      {
+        "seed": 53,
+        "exact_top1": 0.25,
+        "partial_top1": 1.0,
+        "improvement": 0.75,
+        "n_trials": 80
+      },
+      {
+        "seed": 71,
+        "exact_top1": 0.25,
+        "partial_top1": 1.0,
+        "improvement": 0.75,
+        "n_trials": 80
+      }
+    ],
+    "E4": [
+      {
+        "seed": 11,
+        "fact_precision": 1.0,
+        "fact_recall": 1.0,
+        "contradiction_accuracy": 1.0,
+        "external_leakage": 0,
+        "facts_created": 26,
+        "skipped_unverified": 4
+      },
+      {
+        "seed": 23,
+        "fact_precision": 1.0,
+        "fact_recall": 1.0,
+        "contradiction_accuracy": 1.0,
+        "external_leakage": 0,
+        "facts_created": 26,
+        "skipped_unverified": 4
+      },
+      {
+        "seed": 37,
+        "fact_precision": 1.0,
+        "fact_recall": 1.0,
+        "contradiction_accuracy": 1.0,
+        "external_leakage": 0,
+        "facts_created": 26,
+        "skipped_unverified": 4
+      },
+      {
+        "seed": 53,
+        "fact_precision": 1.0,
+        "fact_recall": 1.0,
+        "contradiction_accuracy": 1.0,
+        "external_leakage": 0,
+        "facts_created": 26,
+        "skipped_unverified": 4
+      },
+      {
+        "seed": 71,
+        "fact_precision": 1.0,
+        "fact_recall": 1.0,
+        "contradiction_accuracy": 1.0,
+        "external_leakage": 0,
+        "facts_created": 26,
+        "skipped_unverified": 4
+      }
+    ]
+  },
+  "summary": {},
+  "verdict": {
+    "E1": {
+      "seed_pass": 5,
+      "seed_pass_required": 4,
+      "mean_ratio": 0.21999999999999997,
+      "stats_final_return_warm_vs_cold": {
+        "mean_a": 0.4000000000000002,
+        "mean_b": 0.4000000000000002,
+        "std_a": 6.206335383118183e-17,
+        "std_b": 6.206335383118183e-17,
+        "n_a": 5,
+        "n_b": 5,
+        "welch_t": 0.0,
+        "welch_p": 1.0,
+        "welch_df": 8.0,
+        "mann_whitney_u": 0.0,
+        "mann_whitney_p": 1.0,
+        "cohens_d": 0.0,
+        "ci_a": null
+      },
+      "PASS": true
+    },
+    "E2": {
+      "seed_pass": 5,
+      "seed_pass_required": 4,
+      "stats": {
+        "mean_a": 0.8299999999999998,
+        "mean_b": 0.08333333333333333,
+        "std_a": 0.013944333775567983,
+        "std_b": 0.0,
+        "n_a": 5,
+        "n_b": 5,
+        "welch_t": 119.7330363767656,
+        "welch_p": 0.0,
+        "welch_df": 4.0,
+        "mann_whitney_u": 25.0,
+        "mann_whitney_p": 0.005034141086532218,
+        "cohens_d": 75.72582122367476,
+        "ci_a": null
+      },
+      "PASS": true
+    },
+    "E3": {
+      "seed_pass": 5,
+      "seed_pass_required": 4,
+      "stats": {
+        "mean_a": 1.0,
+        "mean_b": 0.25,
+        "std_a": 0.0,
+        "std_b": 0.0,
+        "n_a": 5,
+        "n_b": 5,
+        "welch_t": Infinity,
+        "welch_p": 0.0,
+        "welch_df": NaN,
+        "mann_whitney_u": 25.0,
+        "mann_whitney_p": 0.002699796063260207,
+        "cohens_d": Infinity,
+        "ci_a": null
+      },
+      "PASS": true
+    },
+    "E4": {
+      "seed_pass": 5,
+      "seed_pass_required": 5,
+      "mean_precision": 1.0,
+      "mean_recall": 1.0,
+      "mean_contradiction_accuracy": 1.0,
+      "total_leakage": 0,
+      "PASS": true
+    }
+  },
+  "resources": {
+    "peak_ram_mb": 40.4,
+    "cpu_sec": 3.96,
+    "wall_sec": 3.96
+  },
+  "started_at": 1797260127.1831691,
+  "duration_sec": 3.96,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41"
+  }
+}

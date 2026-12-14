@@ -1,0 +1,168 @@
+2026-12-14 14:46:48,252 | INFO | tek01.3-memory | == seed 11 ==
+2026-12-14 14:46:49,044 | INFO | tek01.3-memory | == seed 23 ==
+2026-12-14 14:46:49,828 | INFO | tek01.3-memory | == seed 37 ==
+2026-12-14 14:46:50,580 | INFO | tek01.3-memory | == seed 53 ==
+2026-12-14 14:46:51,354 | INFO | tek01.3-memory | == seed 71 ==
+2026-12-14 14:46:52,140 | INFO | tek01.3-memory | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/results.json ذخیره شد | RAM اوج: 39.8 MB | CPU: 3.9 s
+2026-12-14 14:46:52,140 | INFO | tek01.3-memory | E=E1 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 4, 'mean_ratio': 0.21999999999999997, 'stats_final_return_warm_vs_cold': {'mean_a': 0.4000000000000002, 'mean_b': 0.4000000000000002, 'std_a': 6.206335383118183e-17, 'std_b': 6.206335383118183e-17, 'n_a': 5, 'n_b': 5, 'welch_t': 0.0, 'welch_p': 1.0, 'welch_df': 8.0, 'mann_whitney_u': 0.0, 'mann_whitney_p': 1.0, 'cohens_d': 0.0, 'ci_a': None}, 'PASS': True}
+2026-12-14 14:46:52,140 | INFO | tek01.3-memory | E=E2 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 4, 'PASS': True}
+2026-12-14 14:46:52,140 | INFO | tek01.3-memory | E=E3 | PASS=False | جزئیات={'seed_pass': 0, 'seed_pass_required': 4, 'PASS': False}
+2026-12-14 14:46:52,140 | INFO | tek01.3-memory | E=E4 | PASS=False | جزئیات={'seed_pass': 0, 'seed_pass_required': 5, 'mean_precision': 0.7692307692307693, 'mean_recall': 1.0, 'mean_contradiction_accuracy': 1.0, 'total_leakage': 0, 'PASS': False}
+2026-12-14 14:46:52,140 | INFO | tek01.3-memory | حکم نهایی آزمایش حافظه: FAIL
+2026-12-14 14:47:44,876 | INFO | tek01.3-memory | == seed 11 ==
+2026-12-14 14:47:45,706 | INFO | tek01.3-memory | == seed 23 ==
+2026-12-14 14:47:46,526 | INFO | tek01.3-memory | == seed 37 ==
+2026-12-14 14:47:47,325 | INFO | tek01.3-memory | == seed 53 ==
+2026-12-14 14:47:48,182 | INFO | tek01.3-memory | == seed 71 ==
+2026-12-14 14:47:49,011 | INFO | tek01.3-memory | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/results.json ذخیره شد | RAM اوج: 40.1 MB | CPU: 4.1 s
+2026-12-14 14:47:49,012 | INFO | tek01.3-memory | E=E1 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 4, 'mean_ratio': 0.21999999999999997, 'stats_final_return_warm_vs_cold': {'mean_a': 0.4000000000000002, 'mean_b': 0.4000000000000002, 'std_a': 6.206335383118183e-17, 'std_b': 6.206335383118183e-17, 'n_a': 5, 'n_b': 5, 'welch_t': 0.0, 'welch_p': 1.0, 'welch_df': 8.0, 'mann_whitney_u': 0.0, 'mann_whitney_p': 1.0, 'cohens_d': 0.0, 'ci_a': None}, 'PASS': True}
+2026-12-14 14:47:49,012 | INFO | tek01.3-memory | E=E2 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 4, 'PASS': True}
+2026-12-14 14:47:49,012 | INFO | tek01.3-memory | E=E3 | PASS=False | جزئیات={'seed_pass': 0, 'seed_pass_required': 4, 'PASS': False}
+2026-12-14 14:47:49,012 | INFO | tek01.3-memory | E=E4 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 5, 'mean_precision': 1.0, 'mean_recall': 1.0, 'mean_contradiction_accuracy': 1.0, 'total_leakage': 0, 'PASS': True}
+2026-12-14 14:47:49,012 | INFO | tek01.3-memory | حکم نهایی آزمایش حافظه: FAIL
+2026-12-14 14:49:07,613 | INFO | tek01.3-memory | == seed 11 ==
+2026-12-14 14:49:08,411 | INFO | tek01.3-memory | == seed 23 ==
+2026-12-14 14:49:09,201 | INFO | tek01.3-memory | == seed 37 ==
+2026-12-14 14:49:09,964 | INFO | tek01.3-memory | == seed 53 ==
+2026-12-14 14:49:10,733 | INFO | tek01.3-memory | == seed 71 ==
+2026-12-14 14:49:11,538 | INFO | tek01.3-memory | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/results.json ذخیره شد | RAM اوج: 40.0 MB | CPU: 3.9 s
+2026-12-14 14:49:11,538 | INFO | tek01.3-memory | E=E1 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 4, 'mean_ratio': 0.21999999999999997, 'stats_final_return_warm_vs_cold': {'mean_a': 0.4000000000000002, 'mean_b': 0.4000000000000002, 'std_a': 6.206335383118183e-17, 'std_b': 6.206335383118183e-17, 'n_a': 5, 'n_b': 5, 'welch_t': 0.0, 'welch_p': 1.0, 'welch_df': 8.0, 'mann_whitney_u': 0.0, 'mann_whitney_p': 1.0, 'cohens_d': 0.0, 'ci_a': None}, 'PASS': True}
+2026-12-14 14:49:11,538 | INFO | tek01.3-memory | E=E2 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 4, 'PASS': True}
+2026-12-14 14:49:11,538 | INFO | tek01.3-memory | E=E3 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 4, 'PASS': True}
+2026-12-14 14:49:11,538 | INFO | tek01.3-memory | E=E4 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 5, 'mean_precision': 1.0, 'mean_recall': 1.0, 'mean_contradiction_accuracy': 1.0, 'total_leakage': 0, 'PASS': True}
+2026-12-14 14:49:11,538 | INFO | tek01.3-memory | حکم نهایی آزمایش حافظه: PASS
+2026-12-14 14:50:31,985 | INFO | tek01.3-replay | == seed 3 ==
+2026-12-14 14:50:33,152 | INFO | tek01.3-replay | == seed 17 ==
+2026-12-14 14:50:34,301 | INFO | tek01.3-replay | == seed 29 ==
+2026-12-14 14:50:35,403 | INFO | tek01.3-replay | == seed 41 ==
+2026-12-14 14:50:36,509 | INFO | tek01.3-replay | == seed 59 ==
+2026-12-14 14:50:37,618 | INFO | tek01.3-replay | == seed 73 ==
+2026-12-14 14:50:38,733 | INFO | tek01.3-replay | == seed 97 ==
+2026-12-14 14:50:39,803 | INFO | tek01.3-replay | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/results.json ذخیره شد | RAM اوج: 39.0 MB | CPU: 7.8 s
+2026-12-14 14:50:39,803 | INFO | tek01.3-replay | E5 | PASS=False | نسبت میانگین=1.00 | p=1.00e+00
+2026-12-14 14:50:39,803 | INFO | tek01.3-replay | حکم نهایی آزمایش بازپخش: FAIL
+2026-12-14 14:51:05,516 | INFO | tek01.3-replay | == seed 3 ==
+2026-12-14 14:51:06,665 | INFO | tek01.3-replay | == seed 17 ==
+2026-12-14 14:51:07,874 | INFO | tek01.3-replay | == seed 29 ==
+2026-12-14 14:51:09,068 | INFO | tek01.3-replay | == seed 41 ==
+2026-12-14 14:51:10,292 | INFO | tek01.3-replay | == seed 59 ==
+2026-12-14 14:51:11,518 | INFO | tek01.3-replay | == seed 73 ==
+2026-12-14 14:51:12,722 | INFO | tek01.3-replay | == seed 97 ==
+2026-12-14 14:51:13,904 | INFO | tek01.3-replay | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/results.json ذخیره شد | RAM اوج: 36.9 MB | CPU: 8.4 s
+2026-12-14 14:51:13,905 | INFO | tek01.3-replay | E5 | PASS=False | نسبت میانگین=1.00 | p=1.00e+00
+2026-12-14 14:51:13,905 | INFO | tek01.3-replay | حکم نهایی آزمایش بازپخش: FAIL
+2026-12-14 14:51:43,411 | INFO | tek01.3-replay | == seed 3 ==
+2026-12-14 14:51:45,202 | INFO | tek01.3-replay | == seed 17 ==
+2026-12-14 14:51:46,989 | INFO | tek01.3-replay | == seed 29 ==
+2026-12-14 14:51:48,762 | INFO | tek01.3-replay | == seed 41 ==
+2026-12-14 14:51:50,511 | INFO | tek01.3-replay | == seed 59 ==
+2026-12-14 14:51:52,281 | INFO | tek01.3-replay | == seed 73 ==
+2026-12-14 14:51:54,056 | INFO | tek01.3-replay | == seed 97 ==
+2026-12-14 14:51:55,816 | INFO | tek01.3-replay | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/results.json ذخیره شد | RAM اوج: 39.5 MB | CPU: 12.4 s
+2026-12-14 14:51:55,817 | INFO | tek01.3-replay | E5 | PASS=False | نسبت میانگین=0.99 | p=4.45e-01
+2026-12-14 14:51:55,817 | INFO | tek01.3-replay | حکم نهایی آزمایش بازپخش: FAIL
+2026-12-14 14:52:48,150 | INFO | tek01.3-replay | == seed 3 ==
+2026-12-14 14:52:50,097 | INFO | tek01.3-replay | == seed 17 ==
+2026-12-14 14:52:52,088 | INFO | tek01.3-replay | == seed 29 ==
+2026-12-14 14:52:54,112 | INFO | tek01.3-replay | == seed 41 ==
+2026-12-14 14:52:56,094 | INFO | tek01.3-replay | == seed 59 ==
+2026-12-14 14:52:58,046 | INFO | tek01.3-replay | == seed 73 ==
+2026-12-14 14:52:59,985 | INFO | tek01.3-replay | == seed 97 ==
+2026-12-14 14:53:01,898 | INFO | tek01.3-replay | == seed 101 ==
+2026-12-14 14:53:03,822 | INFO | tek01.3-replay | == seed 137 ==
+2026-12-14 14:53:05,756 | INFO | tek01.3-replay | == seed 151 ==
+2026-12-14 14:53:07,681 | INFO | tek01.3-replay | == seed 173 ==
+2026-12-14 14:53:09,560 | INFO | tek01.3-replay | == seed 191 ==
+2026-12-14 14:53:11,534 | INFO | tek01.3-replay | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/results.json ذخیره شد | RAM اوج: 39.4 MB | CPU: 23.4 s
+2026-12-14 14:53:11,535 | INFO | tek01.3-replay | E5 | PASS=False | AUC خط پایه=0.835 AUC بازپخش=0.867 (p=8.95e-04) | نسبت میانه=0.82
+2026-12-14 14:53:11,535 | INFO | tek01.3-replay | حکم نهایی آزمایش بازپخش: FAIL
+2026-12-14 14:53:33,249 | INFO | tek01.3-replay | == seed 3 ==
+2026-12-14 14:53:35,158 | INFO | tek01.3-replay | == seed 17 ==
+2026-12-14 14:53:37,042 | INFO | tek01.3-replay | == seed 29 ==
+2026-12-14 14:53:38,913 | INFO | tek01.3-replay | == seed 41 ==
+2026-12-14 14:53:40,783 | INFO | tek01.3-replay | == seed 59 ==
+2026-12-14 14:53:42,746 | INFO | tek01.3-replay | == seed 73 ==
+2026-12-14 14:53:44,651 | INFO | tek01.3-replay | == seed 97 ==
+2026-12-14 14:53:46,535 | INFO | tek01.3-replay | == seed 101 ==
+2026-12-14 14:53:48,393 | INFO | tek01.3-replay | == seed 137 ==
+2026-12-14 14:53:50,279 | INFO | tek01.3-replay | == seed 151 ==
+2026-12-14 14:53:52,168 | INFO | tek01.3-replay | == seed 173 ==
+2026-12-14 14:53:54,046 | INFO | tek01.3-replay | == seed 191 ==
+2026-12-14 14:53:55,942 | INFO | tek01.3-replay | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/results.json ذخیره شد | RAM اوج: 39.7 MB | CPU: 22.7 s
+2026-12-14 14:53:55,942 | INFO | tek01.3-replay | E5 | PASS=True | AUC خط پایه=0.835 AUC بازپخش=0.867 (p=8.95e-04) | نسبت میانه=0.82
+2026-12-14 14:53:55,942 | INFO | tek01.3-replay | حکم نهایی آزمایش بازپخش: PASS
+2026-12-14 14:53:56,178 | INFO | tek01.3-forgetting | == seed 13 ==
+2026-12-14 14:53:56,226 | INFO | tek01.3-forgetting | == seed 31 ==
+2026-12-14 14:53:56,269 | INFO | tek01.3-forgetting | == seed 47 ==
+2026-12-14 14:53:56,311 | INFO | tek01.3-forgetting | == seed 61 ==
+2026-12-14 14:53:56,352 | INFO | tek01.3-forgetting | == seed 83 ==
+2026-12-14 14:53:56,399 | INFO | tek01.3-forgetting | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/results.json ذخیره شد | RAM اوج: 39.5 MB | CPU: 0.2 s
+2026-12-14 14:53:56,399 | INFO | tek01.3-forgetting | E6 | PASS=True | نگهداشت مهم: سازگار=1.00 ثابت=0.00
+2026-12-14 14:53:56,399 | INFO | tek01.3-forgetting | حکم نهایی آزمایش فراموشی: PASS
+2026-12-14 14:53:59,572 | INFO | tek01.3-hybrid | == seed 5 ==
+2026-12-14 14:53:59,581 | INFO | tek01.3-hybrid | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/results.json ذخیره شد | RAM اوج: 37.1 MB | CPU: 0.0 s
+2026-12-14 14:54:02,186 | INFO | tek01.3-resources | منابع | RAM اوج=53.5 MB | CPU=2.3 s | PASS=True | خروجی: /home/z/my-project/download/tek01/results/tek01_3/resources.json
+2026-12-14 14:54:04,891 | INFO | tek01.3-hybrid | == seed 5 ==
+2026-12-14 14:54:04,900 | INFO | tek01.3-hybrid | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/results.json ذخیره شد | RAM اوج: 36.9 MB | CPU: 0.0 s
+2026-12-14 14:54:08,345 | INFO | tek01.3-hybrid | == seed 5 ==
+2026-12-14 14:54:09,038 | INFO | tek01.3-hybrid | == seed 19 ==
+2026-12-14 14:54:09,738 | INFO | tek01.3-hybrid | == seed 43 ==
+2026-12-14 14:54:10,394 | INFO | tek01.3-hybrid | == seed 67 ==
+2026-12-14 14:54:11,067 | INFO | tek01.3-hybrid | == seed 89 ==
+2026-12-14 14:54:11,742 | INFO | tek01.3-hybrid | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/results.json ذخیره شد | RAM اوج: 39.4 MB | CPU: 3.4 s
+2026-12-14 14:54:11,742 | INFO | tek01.3-hybrid | E7 | PASS=True | نشت بیرونی=0
+2026-12-14 14:54:11,742 | INFO | tek01.3-hybrid | حکم نهایی آزمایش پیوندی: PASS
+2026-12-14 14:54:31,355 | INFO | tek01.3-memory | == seed 11 ==
+2026-12-14 14:54:32,151 | INFO | tek01.3-memory | == seed 23 ==
+2026-12-14 14:54:32,946 | INFO | tek01.3-memory | == seed 37 ==
+2026-12-14 14:54:33,713 | INFO | tek01.3-memory | == seed 53 ==
+2026-12-14 14:54:34,489 | INFO | tek01.3-memory | == seed 71 ==
+2026-12-14 14:54:35,279 | INFO | tek01.3-memory | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/tek01_3_memory_results.json ذخیره شد | RAM اوج: 39.6 MB | CPU: 3.9 s
+2026-12-14 14:54:35,279 | INFO | tek01.3-memory | E=E1 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 4, 'mean_ratio': 0.21999999999999997, 'stats_final_return_warm_vs_cold': {'mean_a': 0.4000000000000002, 'mean_b': 0.4000000000000002, 'std_a': 6.206335383118183e-17, 'std_b': 6.206335383118183e-17, 'n_a': 5, 'n_b': 5, 'welch_t': 0.0, 'welch_p': 1.0, 'welch_df': 8.0, 'mann_whitney_u': 0.0, 'mann_whitney_p': 1.0, 'cohens_d': 0.0, 'ci_a': None}, 'PASS': True}
+2026-12-14 14:54:35,279 | INFO | tek01.3-memory | E=E2 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 4, 'PASS': True}
+2026-12-14 14:54:35,279 | INFO | tek01.3-memory | E=E3 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 4, 'PASS': True}
+2026-12-14 14:54:35,279 | INFO | tek01.3-memory | E=E4 | PASS=False | جزئیات={'seed_pass': 0, 'seed_pass_required': 5, 'mean_precision': 0.8, 'mean_recall': 1.0, 'mean_contradiction_accuracy': 1.0, 'total_leakage': 0, 'PASS': False}
+2026-12-14 14:54:35,279 | INFO | tek01.3-memory | حکم نهایی آزمایش حافظه: FAIL
+2026-12-14 14:54:35,537 | INFO | tek01.3-replay | == seed 3 ==
+2026-12-14 14:54:37,436 | INFO | tek01.3-replay | == seed 17 ==
+2026-12-14 14:54:39,340 | INFO | tek01.3-replay | == seed 29 ==
+2026-12-14 14:54:41,245 | INFO | tek01.3-replay | == seed 41 ==
+2026-12-14 14:54:43,253 | INFO | tek01.3-replay | == seed 59 ==
+2026-12-14 14:54:45,214 | INFO | tek01.3-replay | == seed 73 ==
+2026-12-14 14:54:47,068 | INFO | tek01.3-replay | == seed 97 ==
+2026-12-14 14:54:48,940 | INFO | tek01.3-replay | == seed 101 ==
+2026-12-14 14:54:50,811 | INFO | tek01.3-replay | == seed 137 ==
+2026-12-14 14:54:52,726 | INFO | tek01.3-replay | == seed 151 ==
+2026-12-14 14:54:54,713 | INFO | tek01.3-replay | == seed 173 ==
+2026-12-14 14:54:56,544 | INFO | tek01.3-replay | == seed 191 ==
+2026-12-14 14:54:58,444 | INFO | tek01.3-replay | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/tek01_3_replay_results.json ذخیره شد | RAM اوج: 39.8 MB | CPU: 22.9 s
+2026-12-14 14:54:58,444 | INFO | tek01.3-replay | E5 | PASS=True | AUC خط پایه=0.835 AUC بازپخش=0.867 (p=8.95e-04) | نسبت میانه=0.82
+2026-12-14 14:54:58,444 | INFO | tek01.3-replay | حکم نهایی آزمایش بازپخش: PASS
+2026-12-14 14:54:58,676 | INFO | tek01.3-forgetting | == seed 13 ==
+2026-12-14 14:54:58,700 | INFO | tek01.3-forgetting | == seed 31 ==
+2026-12-14 14:54:58,719 | INFO | tek01.3-forgetting | == seed 47 ==
+2026-12-14 14:54:58,738 | INFO | tek01.3-forgetting | == seed 61 ==
+2026-12-14 14:54:58,756 | INFO | tek01.3-forgetting | == seed 83 ==
+2026-12-14 14:54:58,779 | INFO | tek01.3-forgetting | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/tek01_3_forgetting_results.json ذخیره شد | RAM اوج: 39.0 MB | CPU: 0.1 s
+2026-12-14 14:54:58,779 | INFO | tek01.3-forgetting | E6 | PASS=True | نگهداشت مهم: سازگار=1.00 ثابت=0.00
+2026-12-14 14:54:58,779 | INFO | tek01.3-forgetting | حکم نهایی آزمایش فراموشی: PASS
+2026-12-14 14:54:59,034 | INFO | tek01.3-hybrid | == seed 5 ==
+2026-12-14 14:54:59,725 | INFO | tek01.3-hybrid | == seed 19 ==
+2026-12-14 14:55:00,428 | INFO | tek01.3-hybrid | == seed 43 ==
+2026-12-14 14:55:01,090 | INFO | tek01.3-hybrid | == seed 67 ==
+2026-12-14 14:55:01,809 | INFO | tek01.3-hybrid | == seed 89 ==
+2026-12-14 14:55:02,514 | INFO | tek01.3-hybrid | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/tek01_3_hybrid_results.json ذخیره شد | RAM اوج: 39.2 MB | CPU: 3.5 s
+2026-12-14 14:55:02,514 | INFO | tek01.3-hybrid | E7 | PASS=True | نشت بیرونی=0
+2026-12-14 14:55:02,514 | INFO | tek01.3-hybrid | حکم نهایی آزمایش پیوندی: PASS
+2026-12-14 14:55:04,466 | INFO | tek01.3-resources | منابع | RAM اوج=42.6 MB | CPU=1.7 s | PASS=True | خروجی: /home/z/my-project/download/tek01/results/tek01_3/resources.json
+2026-12-14 14:55:27,183 | INFO | tek01.3-memory | == seed 11 ==
+2026-12-14 14:55:27,971 | INFO | tek01.3-memory | == seed 23 ==
+2026-12-14 14:55:28,779 | INFO | tek01.3-memory | == seed 37 ==
+2026-12-14 14:55:29,557 | INFO | tek01.3-memory | == seed 53 ==
+2026-12-14 14:55:30,341 | INFO | tek01.3-memory | == seed 71 ==
+2026-12-14 14:55:31,147 | INFO | tek01.3-memory | نتایج خام در /home/z/my-project/download/tek01/results/tek01_3/tek01_3_memory_results.json ذخیره شد | RAM اوج: 40.4 MB | CPU: 4.0 s
+2026-12-14 14:55:31,147 | INFO | tek01.3-memory | E=E1 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 4, 'mean_ratio': 0.21999999999999997, 'stats_final_return_warm_vs_cold': {'mean_a': 0.4000000000000002, 'mean_b': 0.4000000000000002, 'std_a': 6.206335383118183e-17, 'std_b': 6.206335383118183e-17, 'n_a': 5, 'n_b': 5, 'welch_t': 0.0, 'welch_p': 1.0, 'welch_df': 8.0, 'mann_whitney_u': 0.0, 'mann_whitney_p': 1.0, 'cohens_d': 0.0, 'ci_a': None}, 'PASS': True}
+2026-12-14 14:55:31,147 | INFO | tek01.3-memory | E=E2 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 4, 'PASS': True}
+2026-12-14 14:55:31,147 | INFO | tek01.3-memory | E=E3 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 4, 'PASS': True}
+2026-12-14 14:55:31,147 | INFO | tek01.3-memory | E=E4 | PASS=True | جزئیات={'seed_pass': 5, 'seed_pass_required': 5, 'mean_precision': 1.0, 'mean_recall': 1.0, 'mean_contradiction_accuracy': 1.0, 'total_leakage': 0, 'PASS': True}
+2026-12-14 14:55:31,147 | INFO | tek01.3-memory | حکم نهایی آزمایش حافظه: PASS

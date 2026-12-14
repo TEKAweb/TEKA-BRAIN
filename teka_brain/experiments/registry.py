@@ -1,0 +1,63 @@
+"""رجیستری آزمایش‌های TEK01 - نقطهٔ واحد اجرا از CLI و مستندات."""
+
+from __future__ import annotations
+
+from typing import Any, Callable, Dict
+
+
+def _run_tek01_2() -> bool:
+    from teka_brain.experiments.tek01_2_first_learning.run import main as m
+    return m() == 0
+
+
+def _run_memory() -> bool:
+    from teka_brain.experiments.tek01_3_memory.run import run_experiment
+    return run_experiment()
+
+
+def _run_replay() -> bool:
+    from teka_brain.experiments.tek01_3_replay.run import run_experiment
+    return run_experiment()
+
+
+def _run_forgetting() -> bool:
+    from teka_brain.experiments.tek01_3_forgetting.run import run_experiment
+    return run_experiment()
+
+
+def _run_hybrid() -> bool:
+    from teka_brain.experiments.tek01_3_hybrid.run import run_experiment
+    return run_experiment()
+
+
+def _run_resources() -> bool:
+    from teka_brain.experiments.tek01_3_resources.run import run_experiment
+    return run_experiment()
+
+
+EXPERIMENTS: Dict[str, Dict[str, Any]] = {
+    "tek01_2_first_learning": {
+        "description": "نخستین یادگیری واقعی: Q-learning/Q(λ) در برابر خط پایه تصادفی",
+        "run": _run_tek01_2,
+    },
+    "tek01_3_memory": {
+        "description": "حافظه: E1 پایداری، E2 تداعی، E3 نشانهٔ ناقص، E4 تثبیت",
+        "run": _run_memory,
+    },
+    "tek01_3_replay": {
+        "description": "E5: بازپخش اولویت‌دار در برابر بدون بازپخش (محیط تصادفی)",
+        "run": _run_replay,
+    },
+    "tek01_3_forgetting": {
+        "description": "E6: فراموشی سازگار در برابر فراموشی ثابت",
+        "run": _run_forgetting,
+    },
+    "tek01_3_hybrid": {
+        "description": "E7: هستهٔ آفلاین در برابر عملکرد پیوندی + دروازهٔ دانش بیرونی",
+        "run": _run_hybrid,
+    },
+    "tek01_3_resources": {
+        "description": "اندازه‌گیری RAM اوج و CPU روی بار کاری استاندارد",
+        "run": _run_resources,
+    },
+}

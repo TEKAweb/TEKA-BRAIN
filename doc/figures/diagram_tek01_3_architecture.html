@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazirmatn'; }
+  body { width: 1240px; height: 880px; background: #f4f8fb; padding: 26px 30px; }
+  .title { text-align: center; font-size: 26px; font-weight: 700; color: #16324f; margin-bottom: 4px; }
+  .subtitle { text-align: center; font-size: 13px; color: #5a7a96; margin-bottom: 18px; }
+  .row { display: flex; gap: 14px; justify-content: center; }
+  .layer { background: #fff; border: 1.5px solid #c0d4e4; border-radius: 12px; padding: 12px 14px; }
+  .layer h3 { font-size: 14px; color: #16324f; text-align: center; margin-bottom: 8px;
+              padding-bottom: 5px; border-bottom: 1px solid #dde8f0; }
+  .chip { display: inline-block; background: #e8f0f8; border: 1px solid #b8cee2; color: #1e3a5f;
+          border-radius: 7px; padding: 5px 10px; font-size: 12.5px; margin: 3px 2px; }
+  .chip.hot { background: #fdf1e2; border-color: #e4c49a; color: #7a4a12; }
+  .chip.new { background: #e6f3ea; border-color: #a8ccB4; color: #24503a; }
+  .arrows { text-align: center; color: #7a98b0; font-size: 20px; margin: 6px 0; }
+  .foot { text-align: center; color: #5a7a96; font-size: 11.5px; margin-top: 14px; }
+  .loop-strip { background: #fff; border: 1.5px solid #c0d4e4; border-radius: 12px;
+                padding: 10px 16px; text-align: center; }
+  .stage { display: inline-block; background: #1e3a5f; color: #fff; border-radius: 20px;
+           padding: 6px 13px; font-size: 12.5px; margin: 2px 3px; font-weight: 600; }
+  .stage.new { background: #3e7a4f; }
+</style>
+</head>
+<body>
+  <div class="title">معماری شناختی پیوندی TEKA BRAIN — TEK01.3</div>
+  <div class="subtitle">حافظهٔ پایدار + یادگیری مستقل + استدلال تداعی + لایهٔ AI اختیاری — هستهٔ کاملاً آفلاین</div>
+
+  <div class="loop-strip">
+    <span class="stage">OBSERVE</span><span class="stage new">REPRESENT</span><span class="stage new">REMEMBER</span><span class="stage new">PREDICT</span><span class="stage">ACT</span><span class="stage">EVALUATE</span><span class="stage">ADAPT</span>
+    <span style="color:#5a7a96; font-size:12px; margin-right:10px;">حلقهٔ هفت‌مرحله‌ای واقعی (ترمیم B5) + رد ممیزی رویداد</span>
+  </div>
+  <div class="arrows">▲▼</div>
+
+  <div class="row">
+    <div class="layer" style="flex: 3.2;">
+      <h3>حافظه‌ها (memory/)</h3>
+      <span class="chip new">کاری — ظرفیت محدود، برجستگی</span>
+      <span class="chip new">اپیزودیک — منشأ + کلید ساخت‌یافته + نشانهٔ ناقص</span>
+      <span class="chip new">معنایی — اطمینان + تناقض + تاریخچه</span>
+      <span class="chip new">رویه‌ای — مهارت نسخه‌دار + بازگشت</span>
+      <span class="chip new">تداعی — گراف سبک + فعال‌سازی گسترشیابی</span>
+      <span class="chip new">تثبیت — دروازهٔ شواهد + بازگشت‌پذیری</span>
+      <span class="chip new">فراموشی سازگار — پنج عامل + حفاظ + بازیابی</span>
+      <span class="chip new">بازپخش اولویت‌دار — |TD| بدون تعامل محیط</span>
+      <span class="chip new">الگویابی — دنباله/شباهت/ناهنجاری/خوشه/شکست</span>
+      <span class="chip new">فراشناخت — کالیبراسیون + شکاف دانش (اندازه‌گیری، نه احساس)</span>
+    </div>
+    <div class="layer" style="flex: 1.3;">
+      <h3>فروشگاه پایه</h3>
+      <span class="chip">SQLite طرح‌وارهٔ v2</span>
+      <span class="chip">مهاجرت v1→v2</span>
+      <span class="chip">تراکنش + WAL</span>
+      <span class="chip">بازیابی خرابی (B3)</span>
+      <span class="chip">dedup هش (B4)</span>
+      <span class="chip">پشتیبان/بازیابی امن</span>
+      <span class="chip">JSONL + یکپارچگی</span>
+      <span class="chip">دفتر رویداد (رد ممیزی)</span>
+    </div>
+  </div>
+
+  <div class="arrows">▲▼</div>
+
+  <div class="row">
+    <div class="layer" style="flex: 1.6;">
+      <h3>یادگیری (learning/rl)</h3>
+      <span class="chip">GridWorld ۹×۹</span>
+      <span class="chip">Q-learning</span>
+      <span class="chip">Watkins Q(λ)</span>
+      <span class="chip hot">ترمیم B1/B2: تای‌بریک واحد + RNG جدا</span>
+      <span class="chip hot">سریال‌سازی عامل</span>
+      <span class="chip hot">آمار بدون scipy + بازهٔ اطمینان</span>
+    </div>
+    <div class="layer" style="flex: 1.6;">
+      <h3>سازوکارهای هسته (core/)</h3>
+      <span class="chip new">اهداف با مجوز صریح</span>
+      <span class="chip new">لایه‌های زمانی گذشته/اکنون/انتظار</span>
+      <span class="chip new">رد تصمیم (توضیح‌پذیری)</span>
+      <span class="chip">پیکربندی اعتبارسنجی‌شده (B7)</span>
+    </div>
+    <div class="layer" style="flex: 1.3;">
+      <h3>لایهٔ AI بیرونی (ai/) — اختیاری</h3>
+      <span class="chip new">adapter تعویض‌پذیر</span>
+      <span class="chip new">دروازهٔ اعتبارسنجی</span>
+      <span class="chip new">منشأ + همیشه unverified</span>
+      <span class="chip new">رجیستری قابلیت + محدودیت</span>
+      <span class="chip hot">مرز معماری: بدون import از learning</span>
+    </div>
+  </div>
+
+  <div class="arrows">▲▼</div>
+
+  <div class="row">
+    <div class="layer" style="flex: 1;">
+      <h3>مشاهده‌پذیری</h3>
+      <span class="chip">CLI چهارده‌فرمانه</span>
+      <span class="chip">آمار حافظه</span>
+      <span class="chip">پشتیبان‌گیری</span>
+    </div>
+    <div class="layer" style="flex: 2.2;">
+      <h3>علم آزمایشی (experiments/)</h3>
+      <span class="chip">E1 پایداری حافظه</span>
+      <span class="chip">E2 تداعی</span>
+      <span class="chip">E3 نشانهٔ ناقص</span>
+      <span class="chip">E4 تثبیت</span>
+      <span class="chip">E5 بازپخش</span>
+      <span class="chip">E6 فراموشی</span>
+      <span class="chip">E7 پیوندی</span>
+      <span class="chip">منابع RAM/CPU</span>
+      <span style="font-size:11.5px; color:#5a7a96;">۵ تا ۱۲ seed مستقل + معیار پیش‌ثبت + حکم خودکار PASS/FAIL</span>
+    </div>
+    <div class="layer" style="flex: 1;">
+      <h3>آزمون‌ها</h3>
+      <span class="chip">۱۴۲ آزمون pytest</span>
+      <span class="chip">۱۷ آزمون TEK01.2 حفظ شده</span>
+      <span class="chip">قفل ترمیم‌ها B1..B7</span>
+    </div>
+  </div>
+
+  <div class="foot">نگاشت زیستی شفاف اما بدون ادعای معادل‌بودن: هب (تداعی) · برچسب سیناپسی (واجدیت) · دو-سیستمی هیپوکامپ-قشر (تثبیت) · محدودیت حافظهٔ کاری — همه سازه‌های محاسباتی اندازه‌پذیر</div>
+</body>
+</html>

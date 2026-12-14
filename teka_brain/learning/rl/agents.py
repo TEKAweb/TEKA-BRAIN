@@ -1,4 +1,4 @@
-"""عامل‌های RL جدولی TEK01.2.
+"""عامل‌های RL جدولی TEK01 (نسخهٔ TEK01.3).
 
 سه عامل با یک رابط مشترک:
 - RandomAgent        : خط پایه (baseline) - اکتشاف صرف، بدون یادگیری
@@ -12,19 +12,42 @@
   (1997) توصیف شده: فعالیت اخیر یک سیناپس آن را موقتاً مستعد تثبیت می‌کند.
   Izhikevich (2007) نشان داد اتصال STDP به سیگنال دوپامین، مسئله پاداش
   دور را حل می‌کند؛ Q(lambda) قرینه جدولیِ همین ایده است.
+
+ترمیم‌های ممیزی TEK01.3 (بدون تغییر چیدمان محیط و بدون شکستن نتایج TEK01.2):
+- B1: تعریف واحد «اکشن حریصانه» در greedy_action() و استفاده از همان در
+  act() حریصانه و در شرط قطع واتکینز (تای‌بریک قطعیِ کمترین اندیس).
+- B2: act() در حالت حریصانه هیچ مصرفی از RNG عامل ندارد => ارزیابی دیگر
+  جریان اکتشاف آموزش را جابه‌جا نمی‌کند.
+- پایداری عددی: اعتبارسنجی ورودی learn() و گیرهٔ بازهٔ مقادیر Q.
+- سریال‌سازی عامل برای حافظهٔ پایدار بین نشست‌ها (پیش‌نیاز آزمایش E1).
 """
 
 from __future__ import annotations
 
+import json
+import math
 from abc import ABC, abstractmethod
+from pathlib import Path
+from typing import Any, Dict, Optional
 
 import numpy as np
+
+# گیرهٔ عددی برای مقادیر Q (پایداری در برابر پاداش‌های افراطی)
+_Q_CLIP = 1e6
+
+
+class AgentError(ValueError):
+    """انتقال تجربهٔ نامعتبر یا پیکربندی نادرست عامل."""
 
 
 class BaseAgent(ABC):
     """رابط مشترک همه عامل‌ها؛ RNG مستقل برای بازتولیدپذیری."""
 
+    name = "base"
+
     def __init__(self, n_states: int, n_actions: int, seed: int = 0) -> None:
+        if n_states < 1 or n_actions < 1:
+            raise AgentError("n_states و n_actions باید >= 1 باشند")
         self.n_states = n_states
         self.n_actions = n_actions
         self.rng = np.random.default_rng(seed)
@@ -43,48 +66,122 @@ class BaseAgent(ABC):
     def end_episode(self) -> None:
         """به‌روزرسانی‌های پایان اپیزود (مثلاً واپاشی epsilon)؛ پیش‌فرض: هیچ."""
 
+    # ---------- اعتبارسنجی انتقال (هستهٔ دفاع TEK01.3) ----------
+    def _validate_transition(self, s: int, a: int, r: float, s2: int, done: bool,
+                             a2: int | None) -> None:
+        if not (0 <= s < self.n_states) or not (0 <= s2 < self.n_states):
+            raise AgentError(f"حالت خارج از بازه: s={s}, s2={s2}, n_states={self.n_states}")
+        if not (0 <= a < self.n_actions):
+            raise AgentError(f"اکشن خارج از بازه: a={a}")
+        if a2 is not None and not (0 <= a2 < self.n_actions):
+            raise AgentError(f"اکشن بعدی خارج از بازه: a2={a2}")
+        if not (isinstance(r, (int, float)) and math.isfinite(float(r))):
+            raise AgentError(f"پاداش نامعتبر (باید متناهی باشد): {r!r}")
+
+    # ---------- سریال‌سازی (حافظهٔ پایدار) ----------
+    def snapshot(self) -> Dict[str, Any]:
+        """وضعیت کامل عامل به‌صورت دیکشنری JSON-پذیر."""
+        return {"class": type(self).__name__, "name": self.name}
+
+    def restore(self, snap: Dict[str, Any]) -> None:
+        cls = snap.get("class")
+        if cls != type(self).__name__:
+            raise AgentError(f"ناسازگاری نوع عامل: انتظار {type(self).__name__}، دریافت {cls}")
+
 
 class RandomAgent(BaseAgent):
     """خط پایه: انتخاب یکنواخت تصادفی؛ هیچ یادگیری‌ای رخ نمی‌دهد."""
+
+    name = "random"
 
     def act(self, state: int, greedy: bool = False) -> int:
         return int(self.rng.integers(0, self.n_actions))
 
     def learn(self, s: int, a: int, r: float, s2: int, done: bool, a2: int | None = None) -> None:
+        self._validate_transition(s, a, r, s2, done, a2)
         return None
+
 
 class QLearningAgent(BaseAgent):
     """Q-learning جدولی با سیاست epsilon-greedy واپاشی‌دار.
 
     به‌روزرسانی:  Q(s,a) += alpha * [r + gamma*max_a' Q(s',a') - Q(s,a)]
+
+    قرارداد حریصانه (ترمیم B1): اکشن حریصانه = نخستین اندیسِ بیشینهٔ Q
+    (تای‌بریک قطعی کمترین اندیس). این قرارداد در act(greedy=True) و در شرط
+    قطع واتکینز یکسان است؛ در حالت اکتشافی، تای‌بریک بین اکشن‌های برتر
+    تصادفی می‌ماند تا پیوستگی اکتشاف حفظ شود.
     """
+
+    name = "q_learning"
 
     def __init__(self, n_states: int, n_actions: int, seed: int = 0,
                  alpha: float = 0.2, gamma: float = 0.99,
                  epsilon_start: float = 1.0, epsilon_min: float = 0.05,
                  epsilon_decay: float = 0.99) -> None:
         super().__init__(n_states, n_actions, seed)
+        if not (0.0 < alpha <= 1.0):
+            raise AgentError("alpha باید در (0,1] باشد")
+        if not (0.0 <= gamma <= 1.0):
+            raise AgentError("gamma باید در [0,1] باشد")
         self.alpha, self.gamma = alpha, gamma
         self.epsilon = epsilon_start
         self.epsilon_min, self.epsilon_decay = epsilon_min, epsilon_decay
         self.Q = np.zeros((n_states, n_actions), dtype=np.float64)
 
+    # ---------- تعریف واحد اکشن حریصانه ----------
+    def greedy_action(self, state: int) -> int:
+        """اکشن حریصانه با تای‌بریک قطعی (کمترین اندیس) - مبنای مشترک act و قطع واتکینز."""
+        return int(np.argmax(self.Q[state]))
+
     def act(self, state: int, greedy: bool = False) -> int:
-        if not greedy and self.rng.random() < self.epsilon:
+        if not (0 <= state < self.n_states):
+            raise AgentError(f"حالت خارج از بازه: {state}")
+        if greedy:
+            # ترمیم B2: در ارزیابی هیچ مصرفی از RNG عامل رخ نمی‌دهد.
+            return self.greedy_action(state)
+        if self.rng.random() < self.epsilon:
             return int(self.rng.integers(0, self.n_actions))
         q = self.Q[state]
         best = float(np.max(q))
-        # تای‌بریک تصادفی بین اکشن‌های برتر (پیوستگی سیاست)
+        # تای‌بریک تصادفی بین اکشن‌های برتر (تنوع اکتشاف)
         ties = np.flatnonzero(np.isclose(q, best))
         return int(self.rng.choice(ties))
 
     def learn(self, s: int, a: int, r: float, s2: int, done: bool, a2: int | None = None) -> None:
+        self._validate_transition(s, a, r, s2, done, a2)
         target = r if done else r + self.gamma * float(np.max(self.Q[s2]))
         self.Q[s, a] += self.alpha * (target - self.Q[s, a])
+        # پایداری عددی: گیرهٔ بازه
+        self.Q[s, a] = float(np.clip(self.Q[s, a], -_Q_CLIP, _Q_CLIP))
 
     def end_episode(self) -> None:
         """واپاشی اکتشاف در پایان هر اپیزود آموزشی."""
         self.epsilon = max(self.epsilon_min, self.epsilon * self.epsilon_decay)
+
+    # ---------- سریال‌سازی ----------
+    def snapshot(self) -> Dict[str, Any]:
+        return {
+            **super().snapshot(),
+            "alpha": self.alpha, "gamma": self.gamma,
+            "epsilon": self.epsilon, "epsilon_min": self.epsilon_min,
+            "epsilon_decay": self.epsilon_decay,
+            "Q": self.Q.tolist(),
+        }
+
+    def restore(self, snap: Dict[str, Any]) -> None:
+        super().restore(snap)
+        Q = np.asarray(snap["Q"], dtype=np.float64)
+        if Q.shape != self.Q.shape:
+            raise AgentError(f"ناسازگاری ابعاد جدول Q: {Q.shape} در برابر {self.Q.shape}")
+        self.Q = Q
+        self.epsilon = float(snap.get("epsilon", self.epsilon_min))
+
+    def save_state(self, path: Path | str) -> None:
+        Path(path).write_text(json.dumps(self.snapshot(), ensure_ascii=False), "utf-8")
+
+    def load_state(self, path: Path | str) -> None:
+        self.restore(json.loads(Path(path).read_text("utf-8")))
 
 
 class WatkinsQLambdaAgent(QLearningAgent):
@@ -92,26 +189,83 @@ class WatkinsQLambdaAgent(QLearningAgent):
 
     credit assignment طولانی: پاداش تأخیری به زنجیره‌ای از (s,a)های اخیر
     با وزن واپاشی gamma*lam اختصاص می‌یابد - قرینه جدولیِ برچسب‌گذاری سیناپسی.
+
+    ترمیم B1: شرط قطع از همان greedy_action() استفاده می‌کند تا با سیاست
+    انتخاب حریصانه همیشه سازگار باشد. اگر اکشن بعدی نامعلوم باشد (a2=None)،
+    قطع انجام نمی‌شود (قطع فقط وقتی معتبر است که بدانیم اکشن بعدی واقعاً
+    غیرحریصانه بوده است).
     """
+
+    name = "q_lambda"
 
     def __init__(self, n_states: int, n_actions: int, seed: int = 0, lam: float = 0.8, **kw) -> None:
         super().__init__(n_states, n_actions, seed, **kw)
+        if not (0.0 <= lam <= 1.0):
+            raise AgentError("lam باید در [0,1] باشد")
         self.lam = lam
         self.e = np.zeros((n_states, n_actions), dtype=np.float64)
 
     def start_episode(self) -> None:
         self.e.fill(0.0)
 
+    def end_episode(self) -> None:
+        """پاک‌سازی اثرهای باقی‌مانده در پایان اپیزود (رفتار مرجع Sutton & Barto)."""
+        self.e.fill(0.0)
+        super().end_episode()
+
     def learn(self, s: int, a: int, r: float, s2: int, done: bool, a2: int | None = None) -> None:
         """قطع‌سازی واتکینز: اگر اکشن واقعی بعدی غیرحریصانه باشد، همه اثرها صفر می‌شوند."""
-        greedy_next = done or (a2 is not None and a2 == int(np.argmax(self.Q[s2])))
+        self._validate_transition(s, a, r, s2, done, a2)
+        # ترمیم B1: تعریف حریصانه از greedy_action() (تای‌بریک کمترین اندیس)
+        greedy_next = done or a2 is None or (a2 == self.greedy_action(s2))
         max_q2 = 0.0 if done else float(np.max(self.Q[s2]))
 
         delta = r + self.gamma * max_q2 - self.Q[s, a]
         self.e[s, a] += 1.0
         self.Q += self.alpha * delta * self.e
+        np.clip(self.Q, -_Q_CLIP, _Q_CLIP, out=self.Q)
 
         if greedy_next:
             self.e *= self.gamma * self.lam
         else:
             self.e.fill(0.0)   # قطع واتکینز: مسیر غیرحریصانه اعتبار را از دست می‌دهد
+
+    def snapshot(self) -> Dict[str, Any]:
+        return {**super().snapshot(), "lam": self.lam, "e": self.e.tolist()}
+
+    def restore(self, snap: Dict[str, Any]) -> None:
+        super().restore(snap)
+        self.lam = float(snap["lam"])
+        e = np.asarray(snap.get("e", np.zeros_like(self.e)), dtype=np.float64)
+        if e.shape != self.e.shape:
+            raise AgentError(f"ناسازگاری ابعاد اثر واجدیت: {e.shape}")
+        self.e = e
+
+
+def agent_from_snapshot(snap: Dict[str, Any], seed: int = 0) -> BaseAgent:
+    """بازسازی عامل از اسنپ‌شات (کارخانهٔ بارگذاری حافظهٔ رویه‌ای)."""
+    from teka_brain.learning.rl.agents import (QLearningAgent, RandomAgent,   # noqa: F401
+                                               WatkinsQLambdaAgent)
+    cls_name = snap["class"]
+    cls = {"QLearningAgent": QLearningAgent, "WatkinsQLambdaAgent": WatkinsQLambdaAgent,
+           "RandomAgent": RandomAgent}.get(cls_name)
+    if cls is None:
+        raise AgentError(f"کلاس عامل ناشناخته در اسنپ‌شات: {cls_name}")
+    n_states = len(snap["Q"]) if "Q" in snap else 1
+    n_actions = len(snap["Q"][0]) if "Q" in snap else 1
+    agent: BaseAgent
+    if cls is RandomAgent:
+        agent = RandomAgent(n_states, n_actions, seed=seed)
+    elif cls is WatkinsQLambdaAgent:
+        agent = WatkinsQLambdaAgent(n_states, n_actions, seed=seed, lam=snap["lam"],
+                                    alpha=snap["alpha"], gamma=snap["gamma"],
+                                    epsilon_start=snap.get("epsilon", 1.0),
+                                    epsilon_min=snap.get("epsilon_min", 0.05),
+                                    epsilon_decay=snap.get("epsilon_decay", 0.99))
+    else:
+        agent = QLearningAgent(n_states, n_actions, seed=seed, alpha=snap["alpha"],
+                               gamma=snap["gamma"], epsilon_start=snap.get("epsilon", 1.0),
+                               epsilon_min=snap.get("epsilon_min", 0.05),
+                               epsilon_decay=snap.get("epsilon_decay", 0.99))
+    agent.restore(snap)
+    return agent

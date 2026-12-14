@@ -1,0 +1,82 @@
+{
+  "name": "tek01_3_hybrid",
+  "question": "آیا هسته آفلاین کامل کار می‌کند، شکست شبکه بی‌اثر است و نشت دانش بیرونی صفر است؟",
+  "criteria": {
+    "question": "آیا هسته آفلاین کامل کار می‌کند، شکست شبکه بی‌اثر است و نشت دانش بیرونی صفر است؟",
+    "offline_determinism_exact": true,
+    "leakage_max": 0,
+    "min_seeds_passing": 5
+  },
+  "seeds": [
+    5,
+    19,
+    43,
+    67,
+    89
+  ],
+  "measurements": [
+    {
+      "seed": 5,
+      "offline_vs_failed_q_identical": true,
+      "offline_vs_hybrid_q_identical": true,
+      "brokered_accepted": 3,
+      "brokered_all_unverified": true,
+      "external_verified_facts": 0,
+      "consolidation_facts": 0
+    },
+    {
+      "seed": 19,
+      "offline_vs_failed_q_identical": true,
+      "offline_vs_hybrid_q_identical": true,
+      "brokered_accepted": 3,
+      "brokered_all_unverified": true,
+      "external_verified_facts": 0,
+      "consolidation_facts": 0
+    },
+    {
+      "seed": 43,
+      "offline_vs_failed_q_identical": true,
+      "offline_vs_hybrid_q_identical": true,
+      "brokered_accepted": 3,
+      "brokered_all_unverified": true,
+      "external_verified_facts": 0,
+      "consolidation_facts": 0
+    },
+    {
+      "seed": 67,
+      "offline_vs_failed_q_identical": true,
+      "offline_vs_hybrid_q_identical": true,
+      "brokered_accepted": 3,
+      "brokered_all_unverified": true,
+      "external_verified_facts": 0,
+      "consolidation_facts": 0
+    },
+    {
+      "seed": 89,
+      "offline_vs_failed_q_identical": true,
+      "offline_vs_hybrid_q_identical": true,
+      "brokered_accepted": 3,
+      "brokered_all_unverified": true,
+      "external_verified_facts": 0,
+      "consolidation_facts": 0
+    }
+  ],
+  "summary": {},
+  "verdict": {
+    "seed_pass": 5,
+    "seed_pass_required": 5,
+    "total_external_verified_facts": 0,
+    "PASS": true
+  },
+  "resources": {
+    "peak_ram_mb": 39.2,
+    "cpu_sec": 3.48,
+    "wall_sec": 3.48
+  },
+  "started_at": 1797260099.034947,
+  "duration_sec": 3.48,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "name": "tek01_3_forgetting",
+  "question": "آیا فراموشی سازگار، آیتم‌های مهم/مفید را بهتر از سیاست ثابت حفظ می‌کند؟",
+  "criteria": {
+    "question": "آیا فراموشی سازگار، آیتم‌های مهم/مفید را بهتر از سیاست ثابت حفظ می‌کند؟",
+    "adaptive_important_retention_min": 0.9,
+    "adaptive_beats_fixed_min": 0.2,
+    "adaptive_useful_retention_min": 0.8,
+    "min_seeds_passing": 4
+  },
+  "seeds": [
+    13,
+    31,
+    47,
+    61,
+    83
+  ],
+  "measurements": [
+    {
+      "seed": 13,
+      "adaptive_important_retention": 1.0,
+      "fixed_important_retention": 0.0,
+      "adaptive_useful_retention": 1.0,
+      "fixed_useful_retention": 0.0
+    },
+    {
+      "seed": 31,
+      "adaptive_important_retention": 1.0,
+      "fixed_important_retention": 0.0,
+      "adaptive_useful_retention": 1.0,
+      "fixed_useful_retention": 0.0
+    },
+    {
+      "seed": 47,
+      "adaptive_important_retention": 1.0,
+      "fixed_important_retention": 0.0,
+      "adaptive_useful_retention": 1.0,
+      "fixed_useful_retention": 0.0
+    },
+    {
+      "seed": 61,
+      "adaptive_important_retention": 1.0,
+      "fixed_important_retention": 0.0,
+      "adaptive_useful_retention": 1.0,
+      "fixed_useful_retention": 0.0
+    },
+    {
+      "seed": 83,
+      "adaptive_important_retention": 1.0,
+      "fixed_important_retention": 0.0,
+      "adaptive_useful_retention": 1.0,
+      "fixed_useful_retention": 0.0
+    }
+  ],
+  "summary": {},
+  "verdict": {
+    "seed_pass": 5,
+    "seed_pass_required": 4,
+    "stats_important": {
+      "mean_a": 1.0,
+      "mean_b": 0.0,
+      "std_a": 0.0,
+      "std_b": 0.0,
+      "n_a": 5,
+      "n_b": 5,
+      "welch_t": Infinity,
+      "welch_p": 0.0,
+      "welch_df": NaN,
+      "mann_whitney_u": 25.0,
+      "mann_whitney_p": 0.002699796063260207,
+      "cohens_d": Infinity,
+      "ci_a": null
+    },
+    "stats_useful": {
+      "mean_a": 1.0,
+      "mean_b": 0.0,
+      "std_a": 0.0,
+      "std_b": 0.0,
+      "n_a": 5,
+      "n_b": 5,
+      "welch_t": Infinity,
+      "welch_p": 0.0,
+      "welch_df": NaN,
+      "mann_whitney_u": 25.0,
+      "mann_whitney_p": 0.002699796063260207,
+      "cohens_d": Infinity,
+      "ci_a": null
+    },
+    "PASS": true
+  },
+  "resources": {
+    "peak_ram_mb": 39.0,
+    "cpu_sec": 0.1,
+    "wall_sec": 0.1
+  },
+  "started_at": 1797260098.6762235,
+  "duration_sec": 0.1,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41"
+  }
+}

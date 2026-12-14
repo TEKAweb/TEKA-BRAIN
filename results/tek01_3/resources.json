@@ -1,0 +1,23 @@
+{
+  "criteria": {
+    "question": "آیا بار کاری استاندارد در محدودیت منابع (RAM ۴GB / بدون GPU) جا می‌گیرد؟",
+    "peak_ram_mb_max": 150.0,
+    "cpu_sec_max": 60.0
+  },
+  "verdict": {
+    "peak_ram_mb": 42.6,
+    "ram_limit": 150.0,
+    "cpu_sec": 1.69,
+    "cpu_limit": 60.0,
+    "workload": {
+      "episodes": 200,
+      "experiences": 7306,
+      "associations": 894,
+      "semantic_facts": 2,
+      "consolidation_facts_created": 0,
+      "forgotten_archived": 0,
+      "db_bytes": 9506816
+    },
+    "PASS": true
+  }
+}

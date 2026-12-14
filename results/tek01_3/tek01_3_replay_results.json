@@ -1,0 +1,363 @@
+{
+  "name": "tek01_3_replay",
+  "question": "آیا بازپخش اولویت‌دار، کارایی نمونه (سرعت یادگیری بر محیط) را بهتر می‌کند؟",
+  "criteria": {
+    "question": "آیا بازپخش اولویت‌دار، کارایی نمونه (سرعت یادگیری بر محیط) را بهتر می‌کند؟",
+    "metric": "AUC منحنی موفقیت ارزیابی در ۳۰۰ اپیزود نخست (پیوسته و کم‌نوسان‌تر از نقطه‌گذاری آستانه)",
+    "auc_welch_p_max": 0.05,
+    "auc_improvement_min": 0.02,
+    "final_return_replay_ratio_min": 0.95,
+    "median_ratio_max": 1.0,
+    "min_seeds_passing": 8
+  },
+  "seeds": [
+    3,
+    17,
+    29,
+    41,
+    59,
+    73,
+    97,
+    101,
+    137,
+    151,
+    173,
+    191
+  ],
+  "measurements": {
+    "baseline": [
+      {
+        "seed": 3,
+        "episodes_to_90": 55,
+        "auc_eval_success": 0.8716666666666666,
+        "final_mean_return": 0.2579999999999999,
+        "final_success": 1.0,
+        "replay_stats": null
+      },
+      {
+        "seed": 17,
+        "episodes_to_90": 30,
+        "auc_eval_success": 0.87,
+        "final_mean_return": 0.27133333333333326,
+        "final_success": 1.0,
+        "replay_stats": null
+      },
+      {
+        "seed": 29,
+        "episodes_to_90": 60,
+        "auc_eval_success": 0.795,
+        "final_mean_return": 0.2959999999999999,
+        "final_success": 1.0,
+        "replay_stats": null
+      },
+      {
+        "seed": 41,
+        "episodes_to_90": 50,
+        "auc_eval_success": 0.8450000000000001,
+        "final_mean_return": 0.26666666666666655,
+        "final_success": 1.0,
+        "replay_stats": null
+      },
+      {
+        "seed": 59,
+        "episodes_to_90": 65,
+        "auc_eval_success": 0.8033333333333333,
+        "final_mean_return": 0.26533333333333325,
+        "final_success": 1.0,
+        "replay_stats": null
+      },
+      {
+        "seed": 73,
+        "episodes_to_90": 40,
+        "auc_eval_success": 0.83,
+        "final_mean_return": 0.29066666666666646,
+        "final_success": 1.0,
+        "replay_stats": null
+      },
+      {
+        "seed": 97,
+        "episodes_to_90": 65,
+        "auc_eval_success": 0.8283333333333334,
+        "final_mean_return": 0.28266666666666657,
+        "final_success": 1.0,
+        "replay_stats": null
+      },
+      {
+        "seed": 101,
+        "episodes_to_90": 60,
+        "auc_eval_success": 0.8383333333333334,
+        "final_mean_return": 0.27999999999999986,
+        "final_success": 1.0,
+        "replay_stats": null
+      },
+      {
+        "seed": 137,
+        "episodes_to_90": 70,
+        "auc_eval_success": 0.7883333333333333,
+        "final_mean_return": 0.26733333333333315,
+        "final_success": 1.0,
+        "replay_stats": null
+      },
+      {
+        "seed": 151,
+        "episodes_to_90": 55,
+        "auc_eval_success": 0.8316666666666667,
+        "final_mean_return": 0.26933333333333315,
+        "final_success": 1.0,
+        "replay_stats": null
+      },
+      {
+        "seed": 173,
+        "episodes_to_90": 30,
+        "auc_eval_success": 0.8683333333333333,
+        "final_mean_return": 0.28533333333333316,
+        "final_success": 1.0,
+        "replay_stats": null
+      },
+      {
+        "seed": 191,
+        "episodes_to_90": 35,
+        "auc_eval_success": 0.8466666666666666,
+        "final_mean_return": 0.26133333333333325,
+        "final_success": 1.0,
+        "replay_stats": null
+      }
+    ],
+    "replay": [
+      {
+        "seed": 3,
+        "episodes_to_90": 20,
+        "auc_eval_success": 0.8416666666666667,
+        "final_mean_return": 0.2759999999999999,
+        "final_success": 1.0,
+        "replay_stats": {
+          "pushes": 23073,
+          "batches": 700,
+          "total_sampled": 22400,
+          "duplicates_avoided": 0,
+          "td_before_sum": 948.3969618586705,
+          "td_after_sum": 810.6451217784088
+        }
+      },
+      {
+        "seed": 17,
+        "episodes_to_90": 50,
+        "auc_eval_success": 0.8866666666666666,
+        "final_mean_return": 0.28133333333333327,
+        "final_success": 1.0,
+        "replay_stats": {
+          "pushes": 23784,
+          "batches": 700,
+          "total_sampled": 22400,
+          "duplicates_avoided": 0,
+          "td_before_sum": 905.2207077919696,
+          "td_after_sum": 773.4538412998087
+        }
+      },
+      {
+        "seed": 29,
+        "episodes_to_90": 35,
+        "auc_eval_success": 0.8483333333333333,
+        "final_mean_return": 0.28733333333333316,
+        "final_success": 1.0,
+        "replay_stats": {
+          "pushes": 23066,
+          "batches": 700,
+          "total_sampled": 22400,
+          "duplicates_avoided": 0,
+          "td_before_sum": 887.938489874485,
+          "td_after_sum": 759.0959426076298
+        }
+      },
+      {
+        "seed": 41,
+        "episodes_to_90": 35,
+        "auc_eval_success": 0.8483333333333333,
+        "final_mean_return": 0.27333333333333326,
+        "final_success": 1.0,
+        "replay_stats": {
+          "pushes": 23376,
+          "batches": 700,
+          "total_sampled": 22400,
+          "duplicates_avoided": 0,
+          "td_before_sum": 889.8151293044018,
+          "td_after_sum": 760.9619119622517
+        }
+      },
+      {
+        "seed": 59,
+        "episodes_to_90": 45,
+        "auc_eval_success": 0.865,
+        "final_mean_return": 0.2633333333333332,
+        "final_success": 1.0,
+        "replay_stats": {
+          "pushes": 23615,
+          "batches": 700,
+          "total_sampled": 22400,
+          "duplicates_avoided": 0,
+          "td_before_sum": 922.19679709113,
+          "td_after_sum": 788.3368501900331
+        }
+      },
+      {
+        "seed": 73,
+        "episodes_to_90": 50,
+        "auc_eval_success": 0.8816666666666666,
+        "final_mean_return": 0.3013333333333332,
+        "final_success": 1.0,
+        "replay_stats": {
+          "pushes": 22433,
+          "batches": 700,
+          "total_sampled": 22400,
+          "duplicates_avoided": 0,
+          "td_before_sum": 907.4151711434337,
+          "td_after_sum": 775.2443723357129
+        }
+      },
+      {
+        "seed": 97,
+        "episodes_to_90": 30,
+        "auc_eval_success": 0.8983333333333333,
+        "final_mean_return": 0.2706666666666665,
+        "final_success": 1.0,
+        "replay_stats": {
+          "pushes": 22392,
+          "batches": 700,
+          "total_sampled": 22400,
+          "duplicates_avoided": 0,
+          "td_before_sum": 991.4207699755859,
+          "td_after_sum": 846.7092603755294
+        }
+      },
+      {
+        "seed": 101,
+        "episodes_to_90": 35,
+        "auc_eval_success": 0.8683333333333333,
+        "final_mean_return": 0.28733333333333316,
+        "final_success": 1.0,
+        "replay_stats": {
+          "pushes": 21634,
+          "batches": 700,
+          "total_sampled": 22400,
+          "duplicates_avoided": 0,
+          "td_before_sum": 896.6715491245561,
+          "td_after_sum": 766.3383748525497
+        }
+      },
+      {
+        "seed": 137,
+        "episodes_to_90": 55,
+        "auc_eval_success": 0.8800000000000001,
+        "final_mean_return": 0.28399999999999986,
+        "final_success": 1.0,
+        "replay_stats": {
+          "pushes": 21618,
+          "batches": 700,
+          "total_sampled": 22400,
+          "duplicates_avoided": 0,
+          "td_before_sum": 897.4889300063556,
+          "td_after_sum": 766.9948418479288
+        }
+      },
+      {
+        "seed": 151,
+        "episodes_to_90": 55,
+        "auc_eval_success": 0.84,
+        "final_mean_return": 0.28066666666666656,
+        "final_success": 1.0,
+        "replay_stats": {
+          "pushes": 22946,
+          "batches": 700,
+          "total_sampled": 22400,
+          "duplicates_avoided": 0,
+          "td_before_sum": 929.8062910372229,
+          "td_after_sum": 795.1986011657914
+        }
+      },
+      {
+        "seed": 173,
+        "episodes_to_90": 45,
+        "auc_eval_success": 0.8733333333333333,
+        "final_mean_return": 0.2906666666666666,
+        "final_success": 1.0,
+        "replay_stats": {
+          "pushes": 22179,
+          "batches": 700,
+          "total_sampled": 22400,
+          "duplicates_avoided": 0,
+          "td_before_sum": 842.2214652779077,
+          "td_after_sum": 720.5524354365152
+        }
+      },
+      {
+        "seed": 191,
+        "episodes_to_90": 25,
+        "auc_eval_success": 0.8766666666666667,
+        "final_mean_return": 0.2593333333333332,
+        "final_success": 1.0,
+        "replay_stats": {
+          "pushes": 22829,
+          "batches": 700,
+          "total_sampled": 22400,
+          "duplicates_avoided": 0,
+          "td_before_sum": 888.4719333578493,
+          "td_after_sum": 759.3485747870101
+        }
+      }
+    ]
+  },
+  "summary": {},
+  "verdict": {
+    "seed_pass_final_return": 12,
+    "seed_pass_required": 8,
+    "mean_auc_baseline": 0.8347222222222221,
+    "mean_auc_replay": 0.8673611111111111,
+    "auc_improvement": 0.032638888888888995,
+    "stats_auc": {
+      "mean_a": 0.8673611111111111,
+      "mean_b": 0.8347222222222221,
+      "std_a": 0.018969118089079456,
+      "std_b": 0.02826492037678017,
+      "n_a": 12,
+      "n_b": 12,
+      "welch_t": 3.3215001023235136,
+      "welch_p": 0.0008953494956491781,
+      "welch_df": 19.237703649684548,
+      "mann_whitney_u": 122.5,
+      "mann_whitney_p": 0.003535434378339364,
+      "cohens_d": 1.3559967385491203,
+      "ci_a": null
+    },
+    "auc_p_below_threshold": true,
+    "median_ratio_of_baseline": 0.8181818181818182,
+    "mean_baseline_episodes": 51.25,
+    "mean_replay_episodes": 40.0,
+    "stats_episodes_to_90": {
+      "mean_a": 40.0,
+      "mean_b": 51.25,
+      "std_a": 11.677484162422845,
+      "std_b": 14.162209637559451,
+      "n_a": 12,
+      "n_b": 12,
+      "welch_t": -2.1231082244868356,
+      "welch_p": 0.03374478399194025,
+      "welch_df": 21.22913247973481,
+      "mann_whitney_u": 37.5,
+      "mann_whitney_p": 0.04491826599897619,
+      "cohens_d": -0.866755303116518,
+      "ci_a": null
+    },
+    "PASS": true
+  },
+  "resources": {
+    "peak_ram_mb": 39.8,
+    "cpu_sec": 22.9,
+    "wall_sec": 22.9
+  },
+  "started_at": 1797260075.5378482,
+  "duration_sec": 22.9,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41"
+  }
+}

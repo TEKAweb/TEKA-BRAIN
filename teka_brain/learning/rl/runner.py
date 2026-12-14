@@ -6,6 +6,13 @@
    - ارزیابی: بدون یادگیری، سیاست حریصانه (epsilon=0) و Q ثابت
 2. هر فاز جریان RNG مستقل دارد (seed مشتق‌شده) تا نتایج دقیقاً بازتولیدپذیر باشد.
 3. خروجی‌ها ساخت‌یافته‌اند (dataclass) تا metrics.py بدون مفسر آن‌ها را خلاصه کند.
+
+ترمیم‌های ممیزی TEK01.3:
+- P2/P3: evaluate() دیگر RNG محیطِ دریافتی را بازنویسی نمی‌کند؛ برای هر
+  فراخوانی، یک محیط ارزیابی تازه از seed مشتق‌شده ساخته می‌شود. محیطِ
+  فراخواننده فقط برای خواندن پیکربندی استفاده می‌شود. به این ترتیب:
+  (الف) جریان آموزش هرگز آلوده نمی‌شود، (ب) طرح ارزیابی هم‌گفتار (paired)
+  حفظ می‌شود - همهٔ نقاط ارزیابی دقیقاً همان اپیزودها را می‌بینند.
 """
 
 from __future__ import annotations
@@ -84,7 +91,6 @@ def train(env: GridWorld, agent: BaseAgent, n_episodes: int, cfg: EvalConfig, ba
           log: Optional[TrainLog] = None) -> TrainLog:
     """حلقه آموزش با ارزیابی‌های میانی دوره‌ای (از یک عامل جدا و با seed جدا)."""
     log = log or TrainLog()
-    eval_env = GridWorld(env.cfg, seed=derive_seed(base_seed, "eval-env"))
 
     for ep in range(1, n_episodes + 1):
         rec = run_episode(env, agent, greedy=False)
@@ -93,7 +99,51 @@ def train(env: GridWorld, agent: BaseAgent, n_episodes: int, cfg: EvalConfig, ba
         agent.end_episode()
 
         if ep % cfg.eval_every == 0:
-            stats = evaluate(eval_env, agent, cfg.eval_episodes, base_seed)
+            stats = evaluate(env, agent, cfg.eval_episodes, base_seed)
+            log.eval_points.append(ep)
+            log.eval_mean_returns.append(stats.mean_return)
+            log.eval_success_rates.append(stats.success_rate)
+    return log
+
+
+def train_with_replay(env: GridWorld, agent: QLearningAgent, n_episodes: int,
+                      cfg: EvalConfig, base_seed: int,
+                      replay: "PrioritizedReplayBuffer",
+                      log: Optional[TrainLog] = None) -> TrainLog:
+    """حلقهٔ آموزش با بازپخش اولویت‌دار یکپارچه (فاز ۳.۵).
+
+    هر انتقال با خطای TD لحظه‌ای در بافر ثبت و پس از پایان هر اپیزود یک
+    دستهٔ اولویت‌دار بازپخش می‌شود - بدون هیچ تعامل تازه با محیط.
+    """
+    from teka_brain.memory.replay import ReplayTransition
+
+    log = log or TrainLog()
+    for ep in range(1, n_episodes + 1):
+        agent.start_episode()
+        s = env.reset()
+        a = agent.act(s, greedy=False)
+        ret = 0.0
+        for _ in range(env.cfg.max_steps):
+            step = env.step(a)
+            ret += step.reward
+            s2 = step.obs
+            if step.done:
+                agent.learn(s, a, step.reward, s2, True, None)
+                td = step.reward - float(agent.Q[s, a])
+                replay.push(ReplayTransition(s, a, step.reward, s2, True), td)
+                break
+            a2 = agent.act(s2, greedy=False)
+            agent.learn(s, a, step.reward, s2, False, a2)
+            td = step.reward + agent.gamma * float(np.max(agent.Q[s2])) - float(agent.Q[s, a])
+            replay.push(ReplayTransition(s, a, step.reward, s2, False), td)
+            s, a = s2, a2
+        log.episode_returns.append(ret)
+        log.episode_steps.append(env.steps)
+        agent.end_episode()
+        if replay.ready():
+            replay.replay_into(agent)
+        if ep % cfg.eval_every == 0:
+            stats = evaluate(env, agent, cfg.eval_episodes, base_seed)
             log.eval_points.append(ep)
             log.eval_mean_returns.append(stats.mean_return)
             log.eval_success_rates.append(stats.success_rate)
@@ -103,14 +153,16 @@ def train(env: GridWorld, agent: BaseAgent, n_episodes: int, cfg: EvalConfig, ba
 def evaluate(env: GridWorld, agent: BaseAgent, n_episodes: int, base_seed: int) -> EvalStats:
     """ارزیابی خالص: سیاست حریصانه، بدون یادگیری، با seed ارزیابی مستقل.
 
-    نکته: RNG ارزیابی از seed پایه مشتق می‌شود تا هر دو اجرا با seed یکسان
-    دقیقاً همان اپیزودهای ارزیابی را ببینند.
+    نکته (ترمیم P2/P3): محیط ارزیابی در هر فراخوانی به‌صورت تازه از seed
+    مشتق‌شده ساخته می‌شود؛ محیطِ داده‌شده فقط الگوی پیکربندی است و تغییر
+    نمی‌کند. نتیجه: هر دو اجرا با seed یکسان دقیقاً همان اپیزودهای ارزیابی
+    را می‌بینند و جریان آموزش دست‌نخورده می‌ماند.
     """
     seed = derive_seed(base_seed, "eval-env")
-    env.rng = np.random.default_rng(seed)  # محیط ارزیابی با جریان مستقل
+    eval_env = GridWorld(env.cfg, seed=seed)
     returns, successes, steps = [], [], []
     for _ in range(n_episodes):
-        rec = run_episode(env, agent, greedy=True)
+        rec = run_episode(eval_env, agent, greedy=True)
         returns.append(rec.ret)
         successes.append(rec.success)
         steps.append(rec.steps)

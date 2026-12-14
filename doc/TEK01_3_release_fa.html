@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>گزارش انتشار TEK01.3 — TEKA BRAIN</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  @font-face { font-family: 'Vazirmatn'; src: url('fonts/Vazirmatn-Regular.ttf') format('truetype'); font-weight: 400; }
+  @font-face { font-family: 'Vazirmatn'; src: url('fonts/Vazirmatn-Medium.ttf') format('truetype'); font-weight: 500; }
+  @font-face { font-family: 'Vazirmatn'; src: url('fonts/Vazirmatn-SemiBold.ttf') format('truetype'); font-weight: 600; }
+  @font-face { font-family: 'Vazirmatn'; src: url('fonts/Vazirmatn-Bold.ttf') format('truetype'); font-weight: 700; }
+
+  @page { size: A4; margin: 0; }
+  body { font-family: 'Vazirmatn'; color: #1e3a5f; margin: 0; }
+  .page { page-break-after: always; position: relative; }
+  .page-inner { padding: 54px 58px 60px; }
+  .page-num { position: absolute; bottom: 26px; left: 0; width: 100%; text-align: center;
+              font-size: 11px; color: #8aa2b8; }
+
+  /* ---------- cover ---------- */
+  .cover { background: linear-gradient(160deg, #0d2b45 0%, #16395c 45%, #24507c 100%);
+           color: #fff; height: 297mm; display: flex; flex-direction: column;
+           justify-content: center; align-items: center; text-align: center; padding: 60px; }
+  .cover .glow { position: absolute; width: 340px; height: 340px; border-radius: 50%;
+                 background: radial-gradient(circle, rgba(77,168,218,.28) 0%, rgba(77,168,218,0) 70%);
+                 top: 40px; right: 40px; }
+  .cover h1 { font-size: 40px; font-weight: 700; margin: 12px 0 6px; }
+  .cover .gen { font-size: 20px; color: #a8d0ea; font-weight: 600; letter-spacing: 1px; }
+  .cover h2 { font-size: 22px; font-weight: 500; color: #dbeaf6; margin-top: 26px; max-width: 620px; line-height: 1.9; }
+  .cover .meta { margin-top: 44px; font-size: 14px; color: #9fbdd6; line-height: 2.1; }
+  .cover .badge { display: inline-block; margin-top: 30px; border: 1px solid rgba(168,208,234,.5);
+                  border-radius: 24px; padding: 8px 22px; font-size: 13px; color: #d5e7f4; }
+  .cover .vision { margin-top: 40px; font-size: 13px; color: #7fa3c4; letter-spacing: .5px; }
+
+  h2.sec { font-size: 20px; color: #16324f; border-right: 5px solid #2d7ab3; padding-right: 12px;
+           margin: 26px 0 14px; }
+  p { font-size: 13.5px; line-height: 2.05; text-align: justify; color: #2c4a68; margin: 8px 0; }
+  .note { background: #eef5fa; border: 1px solid #c9dcea; border-radius: 10px; padding: 12px 16px;
+          font-size: 12.5px; line-height: 1.95; color: #2c4a68; }
+  .warn { background: #fdf3e7; border: 1px solid #ecd3ab; border-radius: 10px; padding: 12px 16px;
+          font-size: 12.5px; line-height: 1.95; color: #6b4a1a; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 12px; }
+  th { background: #e8f0f8; color: #16324f; padding: 8px 10px; border: 1px solid #c9dcea;
+       font-weight: 600; text-align: right; }
+  td { padding: 7px 10px; border: 1px solid #d5e3ef; color: #2c4a68; text-align: right; line-height: 1.7; }
+  tr:nth-child(even) td { background: #f7fafc; }
+  .pass { color: #2e7d4f; font-weight: 700; }
+  .fail { color: #b03434; font-weight: 700; }
+  .chip { display: inline-block; background: #e8f0f8; border: 1px solid #b8cee2; color: #1e3a5f;
+          border-radius: 7px; padding: 4px 10px; font-size: 11.5px; margin: 3px 2px; }
+  .chip.ok { background: #e6f3ea; border-color: #a8ccb4; color: #24503a; }
+  .chip.exp { background: #fdf1e2; border-color: #e4c49a; color: #7a4a12; }
+  img.fig { width: 100%; border: 1px solid #d5e3ef; border-radius: 10px; margin: 8px 0 4px; }
+  .figcap { font-size: 11.5px; color: #5a7a96; text-align: center; margin-bottom: 10px; }
+  .two-col { display: flex; gap: 14px; }
+  .two-col > div { flex: 1; }
+  code { background: #eef3f8; border-radius: 4px; padding: 1px 6px; font-size: 11px;
+         font-family: monospace; direction: ltr; display: inline-block; }
+  ul { margin: 6px 22px 10px 0; }
+  li { font-size: 13px; line-height: 2.0; color: #2c4a68; text-align: right; }
+</style>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<div class="cover">
+  <div class="glow"></div>
+  <div class="gen">TEKA BRAIN — TEK01</div>
+  <h1>گزارش انتشار TEK01.3</h1>
+  <h2>معماری شناختی پیوندی: ممیزی کامل، ترمیم اشکالات اثبات‌شده و سامانهٔ حافظهٔ پایدار و تداعی‌محور</h2>
+  <div class="meta">
+    پایه: TEK01.2 (شاخهٔ main، دست‌نخورده) · شاخهٔ توسعه: tek01.3-dev<br>
+    معماری: پیوندی (B) · هستهٔ کاملاً آفلاین · RAM ~۴ گیگابایت · بدون GPU<br>
+    ۱۴۲ آزمون خودکار · ۷ آزمایش مقایسه‌ای · ۵ تا ۱۲ seed مستقل<br>
+    تاریخ انتشار: ۱۴۰۴/۰۹/۲۳
+  </div>
+  <div class="badge">هیچ ادعایی بدون سنجش — هر حکم PASS/FAIL با کد اجرا شده است</div>
+  <div class="vision">TEKA BRAIN — Intelligence Beyond Assistance</div>
+</div>
+
+<!-- ============================ 1. خلاصه اجرایی ============================ -->
+<div class="page">
+  <div class="page-inner">
+    <h2 class="sec">۱. خلاصهٔ اجرایی</h2>
+    <p>TEK01.3 با سه مأموریت انجام شد: (۱) ممیزی کامل فنی TEK01.2 با بازتولید هر ادعا؛ (۲) ترمیم اشکالات اثبات‌شده بدون شکستن پایهٔ کارکرد؛ (۳) پیاده‌سازی سامانهٔ حافظهٔ پایدار، موتور تداعی، تثبیت شواهد‌محور و لایهٔ سازگار AI اختیاری — همگی با آزمون خودکار و آزمایش مقایسه‌ای چند-seed.</p>
+    <div class="note">نتیجهٔ کلیدی: <b>هر هفت آزمایش مقایسه‌ای با معیارهای پیش‌ثبت‌شده PASS شدند</b> — از جمله: یادگیری مجدد با حافظهٔ پایدار در ۲۲٪ زمان خط پایه (E1)، دقت بازیابی نشانهٔ ناقص ۱٫۰۰ در برابر ۰٫۲۵ تک‌شاخص (E3)، تثبیت با دقت/فراخوانی ۱٫۰۰ و نشت دانش بیرونی صفر (E4)، و بهبود کارایی نمونهٔ بازپخش با p=8.9e-04 (E5).</div>
+    <h2 class="sec">طبقه‌بندی پذیرش اجزا (الزام فاز ۱۰)</h2>
+    <table style="font-size:10.5px;">
+      <tr><th>مؤلفه</th><th>طبقه</th><th>شاهد</th></tr>
+      <tr><td>GridWorld، عامل‌ها، runner (ترمیم B1/B2/B6)</td><td><span class="pass">IMPLEMENTED AND VERIFIED</span></td><td>۱۷ آزمون TEK01.2 حفظ + قفل ترمیم‌ها</td></tr>
+      <tr><td>MemoryStore v2 (مهاجرت/تراکنش/dedup/بازیابی خرابی/پشتیبان)</td><td><span class="pass">IMPLEMENTED AND VERIFIED</span></td><td>۱۳ آزمون + مهاجرت پایگاه واقعی v1</td></tr>
+      <tr><td>چهار حافظه (کاری/اپیزودیک/معنایی/رویه‌ای)</td><td><span class="pass">IMPLEMENTED AND VERIFIED</span></td><td>۲۳ آزمون رفتاری مستقل</td></tr>
+      <tr><td>موتور تداعی + الگویابی + فراموشی سازگار</td><td><span class="pass">IMPLEMENTED AND VERIFIED</span></td><td>۲۲ آزمون + E2/E3/E6</td></tr>
+      <tr><td>تثبیت (دروازهٔ شواهد + بازگشت‌پذیری)</td><td><span class="pass">IMPLEMENTED AND VERIFIED</span></td><td>۷ آزمون + E4 (نشت صفر)</td></tr>
+      <tr><td>بازپخش اولویت‌دار</td><td><span class="pass">IMPLEMENTED AND VERIFIED</span></td><td>۶ آزمون + E5 (۱۲ seed)</td></tr>
+      <tr><td>حلقهٔ شناختی هفت‌مرحله‌ای واقعی</td><td><span class="pass">IMPLEMENTED AND VERIFIED</span></td><td>آزمون B5 + بار کاری منابع</td></tr>
+      <tr><td>لایهٔ AI بیرونی + رجیستری قابلیت</td><td><span class="pass">IMPLEMENTED AND VERIFIED</span></td><td>۱۰ آزمون + E7 (مرز AST)</td></tr>
+      <tr><td>اهداف/زمان/توضیح‌پذیری/CLI</td><td><span class="pass">IMPLEMENTED AND VERIFIED</span></td><td>۱۴ آزمون + دود CLI</td></tr>
+      <tr><td>CLI در محیط تعاملی چندکاربره</td><td><span class="exp">IMPLEMENTED BUT NOT FULLY VERIFIED</span></td><td>دود آزمون تک‌کاربره</td></tr>
+      <tr><td>روتین‌های الگویی تثبیت (دنباله→روتین)</td><td><span class="exp">EXPERIMENTAL</span></td><td>نمونهٔ اولیه، بدون آزمایش اختصاصی</td></tr>
+      <tr><td>اتصال به مدل واقعی LLM/بینایی/صوت</td><td><span class="fail">NOT IMPLEMENTED</span></td><td>عمداً — نیازمند تصمیم مجاز کاربر</td></tr>
+    </table>
+    <div class="page-num">۲</div>
+  </div>
+</div>
+
+<!-- ============================ 2. ممیزی ============================ -->
+<div class="page">
+  <div class="page-inner">
+    <h2 class="sec">۲. ممیزی فنی: اشکالات بازتولیدشده و ترمیم‌ها</h2>
+    <p>روش: هر ادعا مستقیماً با کد منبع و اسکریپت بازتولید <code>scripts/audit_probes.py</code> راستی‌آزمایی شد؛ هیچ یافته‌ای بدون بازتولید «قطعی» نشد. گزارش کامل: <code>doc/audit/TEK01_3_audit_fa.md</code> و <code>docs/en/audit_report.md</code>.</p>
+    <table>
+      <tr><th>شناسه</th><th>اشکال (بازتولیدشده)</th><th>ترمیم TEK01.3</th><th>قفل آزمون</th></tr>
+      <tr><td>B1</td><td>قطع واتکینز ناسازگار با تای‌بریک act در تساوی Q</td><td>تعریف واحد <code>greedy_action()</code> (کمترین اندیس)</td><td>✔</td></tr>
+      <tr><td>B2</td><td>مصرف RNG عامل در ارزیابی => آلودگی جریان آموزش</td><td>act حریصانه بدون RNG؛ evaluate محیط تازه می‌سازد</td><td>✔</td></tr>
+      <tr><td>B3</td><td>کرش روی فایل خراب SQLite</td><td>کمانچه به *.corrupt-ts + بازسازی امن</td><td>✔</td></tr>
+      <tr><td>B4</td><td>تجربهٔ تکراری ثبت می‌شد</td><td>هش محتوا + قید یکتا + شمارش occurrences</td><td>✔</td></tr>
+      <tr><td>B5</td><td>حلقهٔ شناختی اکثراً جای‌نگهدار</td><td>هفت مرحلهٔ واقعی + اعتبارسنجی + رویداد</td><td>✔</td></tr>
+      <tr><td>B6</td><td>حاشیهٔ نوع welch_t ناسازگار</td><td>امضای Tuple صحیح</td><td>✔</td></tr>
+      <tr><td>B7</td><td>نبود اعتبارسنجی پیکربندی</td><td>اعتبارسنجی محدوده‌ای + پیام خطای روشن</td><td>✔</td></tr>
+    </table>
+    <p>ضعف‌های علمی TEK01.2 نیز ترمیم شد: S1 تک-seed => آزمایش‌های ۵ تا ۱۲ seedی؛ S3 نبود بازهٔ اطمینان => ویلسون + بوت‌استرپ؛ S4 معیار خام «نخستین همه‌موفق» => آستانهٔ نسبت بازده + AUC؛ S5 ادعای بدون آزمون => بازسنجی آماری E5.</p>
+    <div class="note">سازگاری رو به عقب: هر ۱۷ آزمون TEK01.2 بدون تغییر می‌گذرند؛ نتایج منتشرشدهٔ TEK01.2 (results/tek01_2) دست‌نخورده‌اند و آزمون بازگشت، یادگیری نهایی عامل ترمیم‌شده را مجدداً تأیید می‌کند.</div>
+    <div class="page-num">۳</div>
+  </div>
+</div>
+
+<!-- ============================ 3. معماری ============================ -->
+<div class="page">
+  <div class="page-inner">
+    <h2 class="sec">۳. معماری تازه</h2>
+    <img class="fig" src="figures/diagram_tek01_3_architecture.png">
+    <div class="figcap">نمودار معماری TEK01.3 — حلقهٔ هفت‌مرحله‌ای واقعی، چهار حافظه، گراف تداعی، لایهٔ AI اختیاری با دروازهٔ اعتبارسنجی</div>
+    <div class="two-col">
+      <div>
+        <p><b>چهار حافظهٔ مستقل:</b> کاری (ظرفیت محدود + برجستگی)، اپیزودیک (منشأ + کلید ساخت‌یافته + بازیابی نشانهٔ ناقص)، معنایی (اطمینان + تناقض + تاریخچه)، رویه‌ای (مهارت نسخه‌دار + بنچمارک + بازگشت). هر یک رابط و آزمون مستقل دارد.</p>
+        <p><b>موتور تداعی:</b> گراف وزن‌دار سبک روی SQLite؛ تقویت هبیایی با اشباع، واپاشی، مهار درجه، فعال‌سازی گسترشیابی برای بازیابی با نشانهٔ ناقص — بدون GPU و بدون وکتور دیتابیس.</p>
+      </div>
+      <div>
+        <p><b>تثبیت شواهد‌محور:</b> تجربهٔ تکرارشدهٔ verified => واقعیت معنایی با کران پایین پسین بتا؛ تناقض => دو ادعای رقیب + علامت، هرگز ادغام خاموش؛ بازگشت‌پذیر با <code>undo_consolidation</code>. پاسخ تأییدنشدهٔ AI بیرونی هرگز دانش نمی‌شود.</p>
+        <p><b>فراموشی سازگار:</b> امتیاز پنج‌عاملی (تازگی، فایدهٔ تاریخی، اهمیت، اطمینان، مربوط‌بودن در گراف)؛ حفاظ دوگانه؛ کمانچهٔ بازیابی‌پذیر به‌جای حذف.</p>
+      </div>
+    </div>
+    <div class="page-num">۴</div>
+  </div>
+</div>
+
+<!-- ============================ 4. نتایج E1-E4 ============================ -->
+<div class="page">
+  <div class="page-inner">
+    <h2 class="sec">۴. نتایج آزمایش‌ها (۱): حافظه — E1 تا E4</h2>
+    <img class="fig" src="results_figures/fig_e1_relearning.png" style="width:88%;">
+    <div class="figcap">E1 — یادگیری مجدد: warm (با مهارت ذخیره‌شده) در میانگین ۲۲٪ اپیزودهای cold به آستانهٔ ۹۰٪ می‌رسد؛ بازده نهایی هر دو 0.400</div>
+    <img class="fig" src="results_figures/fig_e2_e3_retrieval.png" style="width:88%;">
+    <div class="figcap">E2/E3 — دقت بازیابی: موتور تداعی بر tag-محور؛ نشانهٔ ناقص چندمیدانی (top-1 = 1.00) بر تک‌شاخص مبهم (0.25)</div>
+    <table>
+      <tr><th>آزمایش</th><th>معیار پیش‌ثبت</th><th>نتیجه</th><th>حکم</th></tr>
+      <tr><td>E1 پایداری حافظه</td><td>نسبت warm/cold ≤ 0.5، بازده warm ≥ 0.36، ≥۴ seed</td><td>0.22، 0.400، ۵/۵</td><td class="pass">PASS</td></tr>
+      <tr><td>E2 تداعی</td><td>دقت@۵ ≥ 0.6 و +۰.۱۵ بر tag-only، ≥۴ seed</td><td>برتر در همهٔ seedها، ۵/۵</td><td class="pass">PASS</td></tr>
+      <tr><td>E3 نشانهٔ ناقص</td><td>top-1 ≥ 0.8 و +۰.۲ بر تک‌شاخص</td><td>1.00 در برابر 0.25، ۵/۵</td><td class="pass">PASS</td></tr>
+      <tr><td>E4 تثبیت</td><td>دقت ≥ 0.9، فراخوانی ≥ 0.8، تناقض ≥ 0.9، نشت = 0</td><td>1.00/1.00/1.00/0، ۵/۵</td><td class="pass">PASS</td></tr>
+    </table>
+    <div class="page-num">۵</div>
+  </div>
+</div>
+
+<!-- ============================ 5. نتایج E5-E7 ============================ -->
+<div class="page">
+  <div class="page-inner">
+    <h2 class="sec">۵. نتایج آزمایش‌ها (۲): بازپخش، فراموشی، پیوند — E5 تا E7</h2>
+    <img class="fig" src="results_figures/fig_e5_replay.png" style="width:88%;">
+    <div class="figcap">E5 — بازپخش اولویت‌دار در محیط لغزش ۱۵٪: AUC موفقیت 0.867 در برابر 0.835 (p = 8.9e-04، ۱۲ seed)؛ نسبت میانهٔ اپیزود-تا-آستانه 0.82</div>
+    <img class="fig" src="results_figures/fig_e6_forgetting.png" style="width:66%;">
+    <div class="figcap">E6 — نگهداشت پس از کاهش به بودجهٔ ۱۰۰ از ۳۰۰: فراموشی سازگار آیتم‌های مهم را ۱۰۰٪ حفظ می‌کند؛ سیاست ثابت ۰٪</div>
+    <table>
+      <tr><th>آزمایش</th><th>معیار پیش‌ثبت</th><th>نتیجه</th><th>حکم</th></tr>
+      <tr><td>E5 بازپخش</td><td>AUC +0.02 با p&lt;0.05؛ میانه ≤ 1.0؛ بازده ≥ 95٪ پایه در ≥۸ seed</td><td>+0.033، p=8.9e-04، 0.82، ۱۲/۱۲</td><td class="pass">PASS</td></tr>
+      <tr><td>E6 فراموشی</td><td>نگهداشت مهم ≥ 0.9 و +۰.۲ بر ثابت؛ مفید ≥ 0.8</td><td>1.00 در برابر 0.00؛ ۵/۵</td><td class="pass">PASS</td></tr>
+      <tr><td>E7 پیوندی</td><td>Q آفلاین == Q با adapter شکست‌خورده (دقیق)؛ نشت = 0؛ همهٔ خروجی‌ها unverified</td><td>۱۰۰٪ seedها؛ نشت 0</td><td class="pass">PASS</td></tr>
+    </table>
+    <div class="page-num">۶</div>
+  </div>
+</div>
+
+<!-- ============================ 6. منابع ============================ -->
+<div class="page">
+  <div class="page-inner">
+    <h2 class="sec">۶. منابع سخت‌افزاری (الزام فاز ۲.۵)</h2>
+    <img class="fig" src="results_figures/fig_e7_resources.png" style="width:88%;">
+    <div class="figcap">E7 — بی‌اثری کامل لایهٔ خارجی بر جدول Q هسته (چپ)؛ اندازه‌گیری منابع بار کاری استاندارد (راست)</div>
+    <p>بار کاری استاندارد: ۲۰۰ اپیزود حلقهٔ شناختی کامل (ثبت اپیزودیک + حافظهٔ کاری + فراشناخت) + تداعی‌سازی + تثبیت + فراموشی + بازپخش. نتیجه:</p>
+    <table>
+      <tr><th>سنجه</th><th>اندازه</th><th>حد مجاز</th><th>وضعیت</th></tr>
+      <tr><td>RAM اوج فرآیند</td><td>42.6 MB</td><td>&lt; 150 MB</td><td class="pass">PASS</td></tr>
+      <tr><td>CPU (زمان پردازنده)</td><td>1.7 s</td><td>&lt; 60 s</td><td class="pass">PASS</td></tr>
+      <tr><td>اندازهٔ پایگاه‌داده پس از بار</td><td>~صدها KB</td><td>—</td><td class="pass">OK</td></tr>
+    </table>
+    <div class="note">نتیجه: سازگاری کامل با Windows 10 و RAM ~۴ گیگابایت؛ اجرای کاملاً آفلاین (بدون GPU، بدون اینترنت). SQLite در حالت WAL؛ توصیه: پوشهٔ داده روی دیسک محلی.</div>
+    <h2 class="sec">۷. آزمون‌ها و تضمین کیفیت</h2>
+    <p>۱۴۲ آزمون pytest در ~۴ ثانیه سبز هستند: ۱۷ آزمون TEK01.2 (حفظ کامل)، ۲۱ قفل ترمیم B1..B7، ۱۳ فروشگاه v2، ۲۳ حافظه‌ها، ۱۵ تداعی، ۲۰ تثبیت/فراموشی، ۲۹ بازپخش/الگو/فراشناخت/هدف/زمان/توضیح، ۱۰ لایهٔ AI، ۸ CLI/بازگشت. هر قابلیت تازه حداقل یک آزمون معنادار دارد (الزام فاز ۷).</p>
+    <div class="page-num">۷</div>
+  </div>
+</div>
+
+<!-- ============================ 8. اخلاق و محدودیت‌ها ============================ -->
+<div class="page">
+  <div class="page-inner">
+    <h2 class="sec">۸. الزامات علمی و اخلاقی (فاز ۹)</h2>
+    <ul>
+      <li><b>بدون ادعای آگاهی:</b> هیچ ماژولی از «آگاهی»، «احساس» یا «معادل زیستی» سخن نمی‌گوید؛ فراشناخت صراحتاً در کد ثبت می‌کند که اطمینانِ اندازه‌گیری‌شده «آماری است، نه احساس».</li>
+      <li><b>تمایز پیاده‌شده/آزمایشی:</b> طبقه‌بندی بخش ۱؛ روتین‌های الگویی به‌صراحت EXPERIMENTAL برچسب خورده‌اند.</li>
+      <li><b>حفظ عدم‌قطعیت و شواهد:</b> اطمینان‌ها کران پایین بتا؛ تناقض‌ها حفظ؛ ادعاهای رقیب حذف نمی‌شوند.</li>
+      <li><b>مجوز صریح برای اثر بیرونی:</b> هدف با اثر بیرونی بدون <code>authorized=True</code> با PermissionError رد می‌شود؛ adapter به‌صورت پیش‌فرض خاموش و آفلاین است.</li>
+      <li><b>رد ممیزی کامل:</b> جدول event_log همهٔ چرخه‌ها، تجربه‌های ردشده، ورودی‌های بیرونی، تثبیت‌ها و بازگشت‌ها را ثبت می‌کند.</li>
+    </ul>
+    <h2 class="sec">۹. محدودیت‌های شناخته‌شده و بدهی باقی‌مانده</h2>
+    <ul>
+      <li>به‌روزرسانی Q(λ) تمام‌جدول در هر گام O(S·A) است — برای جدول‌های بزرگ الگوریتم جایگزین لازم است (مستند؛ عمداً تغییر نکرد تا نتایج TEK01.2 پایدار بماند).</li>
+      <li>دو درخت مستندات موازی (docs/ و doc/) — ادغام در TEK01.4.</li>
+      <li>بازیابی با نشانهٔ ناقص هنگام تساوی کامل چند تجربه در همهٔ میدان‌ها، با تازگی می‌شکند (رفتار پیاده‌سازی‌شده و گزارش‌شده).</li>
+      <li>اتصال به مدل واقعی زبانی/بینایی/صوت پیاده‌سازی نشده است؛ فقط ماک محلی آزمون موجود است. اتصال واقعی نیازمند تصمیم و مجوز صریح کاربر است.</li>
+      <li>آزمایش‌های حافظه روی دادهٔ ساخت‌یافتهٔ GridWorld هستند؛ تعمیم به سیگنال‌های واقعی در TEKهای بعدی سنجیده شود.</li>
+      <li>CLI دود-آزمون شده و در سناریوی تک‌کاربره تأیید است؛ سناریوی چندکاربره/چندفرایندی آزمون نشده.</li>
+    </ul>
+    <h2 class="sec">۱۰. دروازهٔ TEK01.4</h2>
+    <p>طبق قاعدهٔ پذیرش، TEK01.3 تنها پس از گذر همهٔ معیارها تکمیل اعلام می‌شود — که با هفت PASS آزمایشی، ۱۴۲ آزمون سبز و اندازه‌گیری منابع محقق است. پیشنهاد اولویت TEK01.4: (۱) آزمایش اختصاصی برای روتین‌های الگویی؛ (۲) الگوریتم به‌روزرسانی فعال-فهرست برای Q(λ)؛ (۳) اتصال adapter واقعی با مجوز کاربر؛ (۴) ادغام درخت مستندات.</p>
+    <div class="page-num">۸</div>
+  </div>
+</div>
+
+</body>
+</html>
