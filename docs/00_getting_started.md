@@ -1,5 +1,15 @@
 # TEK01 — شروع کار (راهنمای مخزن)
 
+## به‌روزرسانی TEK01.3
+
+این سند برای TEK01.2 نوشته شده است. برای TEK01.3:
+- مستندات تازه: `docs/11_memory_systems_fa.md`، `docs/12_associations_consolidation_fa.md`، `docs/14_audit_tek01_3_fa.md`، `docs/15_experiments_tek01_3_fa.md`، `docs/16_cli_guide_fa.md`
+- راهنمای انگلیسی: `docs/en/installation.md`، `docs/en/api_reference.md`
+- CLI: `python -m teka_brain.cli --db data/brain.db status`
+- آزمایش‌های تازه: `python -m teka_brain.cli experiments`
+
+---
+
 ## پیش‌نیازها
 
 - Python 3.9+ (فقط برای زمان-اجرا: `numpy`؛ برای نمودارها: `matplotlib`؛ برای توسعه: `pytest`)
