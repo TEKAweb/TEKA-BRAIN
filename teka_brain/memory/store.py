@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 VALID_TEMPORAL = ("past", "present", "expected")
 VALID_VALIDATION = ("verified", "unverified", "contradicted")
@@ -263,6 +263,16 @@ class MemoryStore:
                     expected TEXT NOT NULL DEFAULT '',
                     actual TEXT NOT NULL DEFAULT ''
                 );
+                CREATE TABLE routine (
+                    routine_id TEXT PRIMARY KEY,
+                    version INTEGER NOT NULL,
+                    payload TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'active',
+                    dependencies TEXT NOT NULL DEFAULT '[]',
+                    created_at REAL NOT NULL,
+                    updated_at REAL NOT NULL
+                );
+                CREATE INDEX idx_routine_status ON routine(status);
             """)
             self._set_schema_version(SCHEMA_VERSION)
             self.conn.commit()
@@ -303,6 +313,23 @@ class MemoryStore:
                 CREATE UNIQUE INDEX IF NOT EXISTS idx_experience_dedup ON experience(tag, payload_hash);
             """)
             self._create_aux_tables()
+            self._set_schema_version(SCHEMA_VERSION)
+            self.conn.commit()
+            return
+        if v == 2 and v < SCHEMA_VERSION:
+            # TEK01.4.1: جدول روتین نسخه‌دار - هیچ داده‌ای حذف نمی‌شود
+            self.conn.executescript("""
+                CREATE TABLE IF NOT EXISTS routine (
+                    routine_id TEXT PRIMARY KEY,
+                    version INTEGER NOT NULL,
+                    payload TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'active',
+                    dependencies TEXT NOT NULL DEFAULT '[]',
+                    created_at REAL NOT NULL,
+                    updated_at REAL NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS idx_routine_status ON routine(status);
+            """)
             self._set_schema_version(SCHEMA_VERSION)
             self.conn.commit()
             return
@@ -764,6 +791,38 @@ class MemoryStore:
         return out
 
     # ---------- اهداف ----------
+    # ---------- روتین‌های نسخه‌دار (TEK01.4.1 فاز ۲) ----------
+    def upsert_routine(self, routine_id: str, version: int, payload: str,
+                       status: str = "active", dependencies: Optional[List[str]] = None
+                       ) -> None:
+        now = time.time()
+        self.conn.execute(
+            "INSERT INTO routine (routine_id, version, payload, status, dependencies,"
+            " created_at, updated_at) VALUES (?,?,?,?,?,?,?)"
+            " ON CONFLICT(routine_id) DO UPDATE SET version=excluded.version,"
+            " payload=excluded.payload, status=excluded.status,"
+            " dependencies=excluded.dependencies, updated_at=excluded.updated_at",
+            (routine_id, int(version), payload, status,
+             json.dumps(dependencies or []), now, now))
+        self.conn.commit()
+
+    def get_routine(self, routine_id: str) -> Optional[Dict[str, Any]]:
+        row = self.conn.execute("SELECT * FROM routine WHERE routine_id=?",
+                                (routine_id,)).fetchone()
+        return dict(row) if row else None
+
+    def get_routines(self, status: Optional[str] = None) -> List[Dict[str, Any]]:
+        if status is None:
+            rows = self.conn.execute("SELECT * FROM routine ORDER BY routine_id").fetchall()
+        else:
+            rows = self.conn.execute(
+                "SELECT * FROM routine WHERE status=? ORDER BY routine_id",
+                (status,)).fetchall()
+        return [dict(r) for r in rows]
+
+    def count_routines(self) -> int:
+        return int(self.conn.execute("SELECT COUNT(*) FROM routine").fetchone()[0])
+
     def add_goal(self, title: str, priority: float = 0.5, parent_id: Optional[str] = None,
                  criteria: Optional[Dict[str, Any]] = None, authorization: str = "internal",
                  goal_id: Optional[str] = None) -> str:
