@@ -1,0 +1,611 @@
+{
+  "name": "tek01_4_evaluation",
+  "question": "سازهٔ TEK01.4 در تعمیم، سرعت انطباق، تصحیح خطا، نگهداشت، کالیبراسیون اطمینان، انتقال دانش و مقاومت در برابر مشاهدهٔ گمراه‌کننده چگونه عمل می‌کند؟",
+  "criteria": {
+    "question": "سازهٔ TEK01.4 در تعمیم، سرعت انطباق، تصحیح خطا، نگهداشت، کالیبراسیون اطمینان، انتقال دانش و مقاومت در برابر مشاهدهٔ گمراه‌کننده چگونه عمل می‌کند؟",
+    "generalization_shifted_min": 0.3,
+    "adaptation_ratio_median_max": 1.0,
+    "recovery_success_min": 0.9,
+    "recovery_ratio_median_max": 2.5,
+    "retention_min": 0.95,
+    "brier_max": 0.25,
+    "slip_success_min": 0.6,
+    "contradiction_accuracy_min": 0.8,
+    "min_seeds_passing": 6
+  },
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71,
+    89,
+    107,
+    131
+  ],
+  "measurements": [
+    {
+      "seed": 11,
+      "G_generalization": {
+        "shifted": 0.0,
+        "mirror": 0.0,
+        "open": 1.0,
+        "goalflip": 0.0,
+        "on_distribution": 1.0
+      },
+      "Ad_adaptation": {
+        "adapt_episodes": 50,
+        "scratch_episodes": 90,
+        "ratio": 0.5555555555555556
+      },
+      "EC_error_correction": {
+        "recovery_episodes": 40,
+        "final_success": 1.0,
+        "corrupted_entries": 60
+      },
+      "R_retention": {
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200
+        ],
+        "success_rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "retention": 1.0
+      },
+      "CC_calibration": {
+        "brier": 0.020833333333333332,
+        "mean_outcome": 1.0,
+        "calibration_table": [
+          {
+            "bin": "[0.5,0.75)",
+            "n": 10,
+            "mean_pred": 0.5,
+            "mean_outcome": 1.0
+          },
+          {
+            "bin": "[0.75,1.01)",
+            "n": 110,
+            "mean_pred": 1.0,
+            "mean_outcome": 1.0
+          }
+        ]
+      },
+      "RB_robustness": {
+        "slip_success": 1.0,
+        "contradiction_accuracy": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "KT_transfer": {
+        "available": true,
+        "PASS": true,
+        "medians": {
+          "scratch": 75.0,
+          "q_only": 30.0,
+          "episodic": 35.0,
+          "semantic_procedural": 50.0
+        }
+      }
+    },
+    {
+      "seed": 23,
+      "G_generalization": {
+        "shifted": 0.0,
+        "mirror": 0.0,
+        "open": 1.0,
+        "goalflip": 0.0,
+        "on_distribution": 1.0
+      },
+      "Ad_adaptation": {
+        "adapt_episodes": 60,
+        "scratch_episodes": 100,
+        "ratio": 0.6
+      },
+      "EC_error_correction": {
+        "recovery_episodes": 10,
+        "final_success": 1.0,
+        "corrupted_entries": 68
+      },
+      "R_retention": {
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200
+        ],
+        "success_rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "retention": 1.0
+      },
+      "CC_calibration": {
+        "brier": 0.020833333333333332,
+        "mean_outcome": 1.0,
+        "calibration_table": [
+          {
+            "bin": "[0.5,0.75)",
+            "n": 10,
+            "mean_pred": 0.5,
+            "mean_outcome": 1.0
+          },
+          {
+            "bin": "[0.75,1.01)",
+            "n": 110,
+            "mean_pred": 1.0,
+            "mean_outcome": 1.0
+          }
+        ]
+      },
+      "RB_robustness": {
+        "slip_success": 1.0,
+        "contradiction_accuracy": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "KT_transfer": {
+        "available": true,
+        "PASS": true,
+        "medians": {
+          "scratch": 75.0,
+          "q_only": 30.0,
+          "episodic": 35.0,
+          "semantic_procedural": 50.0
+        }
+      }
+    },
+    {
+      "seed": 37,
+      "G_generalization": {
+        "shifted": 0.0,
+        "mirror": 0.0,
+        "open": 1.0,
+        "goalflip": 0.0,
+        "on_distribution": 1.0
+      },
+      "Ad_adaptation": {
+        "adapt_episodes": 60,
+        "scratch_episodes": 70,
+        "ratio": 0.8571428571428571
+      },
+      "EC_error_correction": {
+        "recovery_episodes": 20,
+        "final_success": 1.0,
+        "corrupted_entries": 64
+      },
+      "R_retention": {
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200
+        ],
+        "success_rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "retention": 1.0
+      },
+      "CC_calibration": {
+        "brier": 0.020833333333333332,
+        "mean_outcome": 1.0,
+        "calibration_table": [
+          {
+            "bin": "[0.5,0.75)",
+            "n": 10,
+            "mean_pred": 0.5,
+            "mean_outcome": 1.0
+          },
+          {
+            "bin": "[0.75,1.01)",
+            "n": 110,
+            "mean_pred": 1.0,
+            "mean_outcome": 1.0
+          }
+        ]
+      },
+      "RB_robustness": {
+        "slip_success": 1.0,
+        "contradiction_accuracy": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "KT_transfer": {
+        "available": true,
+        "PASS": true,
+        "medians": {
+          "scratch": 75.0,
+          "q_only": 30.0,
+          "episodic": 35.0,
+          "semantic_procedural": 50.0
+        }
+      }
+    },
+    {
+      "seed": 53,
+      "G_generalization": {
+        "shifted": 0.0,
+        "mirror": 0.0,
+        "open": 1.0,
+        "goalflip": 0.0,
+        "on_distribution": 1.0
+      },
+      "Ad_adaptation": {
+        "adapt_episodes": 70,
+        "scratch_episodes": 70,
+        "ratio": 1.0
+      },
+      "EC_error_correction": {
+        "recovery_episodes": 10,
+        "final_success": 1.0,
+        "corrupted_entries": 69
+      },
+      "R_retention": {
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200
+        ],
+        "success_rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "retention": 1.0
+      },
+      "CC_calibration": {
+        "brier": 0.020833333333333332,
+        "mean_outcome": 1.0,
+        "calibration_table": [
+          {
+            "bin": "[0.5,0.75)",
+            "n": 10,
+            "mean_pred": 0.5,
+            "mean_outcome": 1.0
+          },
+          {
+            "bin": "[0.75,1.01)",
+            "n": 110,
+            "mean_pred": 1.0,
+            "mean_outcome": 1.0
+          }
+        ]
+      },
+      "RB_robustness": {
+        "slip_success": 1.0,
+        "contradiction_accuracy": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "KT_transfer": {
+        "available": true,
+        "PASS": true,
+        "medians": {
+          "scratch": 75.0,
+          "q_only": 30.0,
+          "episodic": 35.0,
+          "semantic_procedural": 50.0
+        }
+      }
+    },
+    {
+      "seed": 71,
+      "G_generalization": {
+        "shifted": 0.0,
+        "mirror": 0.0,
+        "open": 1.0,
+        "goalflip": 0.0,
+        "on_distribution": 1.0
+      },
+      "Ad_adaptation": {
+        "adapt_episodes": 70,
+        "scratch_episodes": 80,
+        "ratio": 0.875
+      },
+      "EC_error_correction": {
+        "recovery_episodes": 40,
+        "final_success": 1.0,
+        "corrupted_entries": 72
+      },
+      "R_retention": {
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200
+        ],
+        "success_rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "retention": 1.0
+      },
+      "CC_calibration": {
+        "brier": 0.020833333333333332,
+        "mean_outcome": 1.0,
+        "calibration_table": [
+          {
+            "bin": "[0.5,0.75)",
+            "n": 10,
+            "mean_pred": 0.5,
+            "mean_outcome": 1.0
+          },
+          {
+            "bin": "[0.75,1.01)",
+            "n": 110,
+            "mean_pred": 1.0,
+            "mean_outcome": 1.0
+          }
+        ]
+      },
+      "RB_robustness": {
+        "slip_success": 1.0,
+        "contradiction_accuracy": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "KT_transfer": {
+        "available": true,
+        "PASS": true,
+        "medians": {
+          "scratch": 75.0,
+          "q_only": 30.0,
+          "episodic": 35.0,
+          "semantic_procedural": 50.0
+        }
+      }
+    },
+    {
+      "seed": 89,
+      "G_generalization": {
+        "shifted": 0.0,
+        "mirror": 0.0,
+        "open": 1.0,
+        "goalflip": 0.0,
+        "on_distribution": 1.0
+      },
+      "Ad_adaptation": {
+        "adapt_episodes": 50,
+        "scratch_episodes": 70,
+        "ratio": 0.7142857142857143
+      },
+      "EC_error_correction": {
+        "recovery_episodes": 10,
+        "final_success": 1.0,
+        "corrupted_entries": 65
+      },
+      "R_retention": {
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200
+        ],
+        "success_rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "retention": 1.0
+      },
+      "CC_calibration": {
+        "brier": 0.020833333333333332,
+        "mean_outcome": 1.0,
+        "calibration_table": [
+          {
+            "bin": "[0.5,0.75)",
+            "n": 10,
+            "mean_pred": 0.5,
+            "mean_outcome": 1.0
+          },
+          {
+            "bin": "[0.75,1.01)",
+            "n": 110,
+            "mean_pred": 1.0,
+            "mean_outcome": 1.0
+          }
+        ]
+      },
+      "RB_robustness": {
+        "slip_success": 1.0,
+        "contradiction_accuracy": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "KT_transfer": {
+        "available": true,
+        "PASS": true,
+        "medians": {
+          "scratch": 75.0,
+          "q_only": 30.0,
+          "episodic": 35.0,
+          "semantic_procedural": 50.0
+        }
+      }
+    },
+    {
+      "seed": 107,
+      "G_generalization": {
+        "shifted": 0.0,
+        "mirror": 0.0,
+        "open": 1.0,
+        "goalflip": 0.0,
+        "on_distribution": 1.0
+      },
+      "Ad_adaptation": {
+        "adapt_episodes": 30,
+        "scratch_episodes": 50,
+        "ratio": 0.6
+      },
+      "EC_error_correction": {
+        "recovery_episodes": 10,
+        "final_success": 1.0,
+        "corrupted_entries": 60
+      },
+      "R_retention": {
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200
+        ],
+        "success_rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "retention": 1.0
+      },
+      "CC_calibration": {
+        "brier": 0.020833333333333332,
+        "mean_outcome": 1.0,
+        "calibration_table": [
+          {
+            "bin": "[0.5,0.75)",
+            "n": 10,
+            "mean_pred": 0.5,
+            "mean_outcome": 1.0
+          },
+          {
+            "bin": "[0.75,1.01)",
+            "n": 110,
+            "mean_pred": 1.0,
+            "mean_outcome": 1.0
+          }
+        ]
+      },
+      "RB_robustness": {
+        "slip_success": 1.0,
+        "contradiction_accuracy": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "KT_transfer": {
+        "available": true,
+        "PASS": true,
+        "medians": {
+          "scratch": 75.0,
+          "q_only": 30.0,
+          "episodic": 35.0,
+          "semantic_procedural": 50.0
+        }
+      }
+    },
+    {
+      "seed": 131,
+      "G_generalization": {
+        "shifted": 0.0,
+        "mirror": 0.0,
+        "open": 1.0,
+        "goalflip": 0.0,
+        "on_distribution": 1.0
+      },
+      "Ad_adaptation": {
+        "adapt_episodes": 60,
+        "scratch_episodes": 100,
+        "ratio": 0.6
+      },
+      "EC_error_correction": {
+        "recovery_episodes": 10,
+        "final_success": 1.0,
+        "corrupted_entries": 57
+      },
+      "R_retention": {
+        "checkpoints": [
+          0,
+          50,
+          100,
+          200
+        ],
+        "success_rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "retention": 1.0
+      },
+      "CC_calibration": {
+        "brier": 0.020833333333333332,
+        "mean_outcome": 1.0,
+        "calibration_table": [
+          {
+            "bin": "[0.5,0.75)",
+            "n": 10,
+            "mean_pred": 0.5,
+            "mean_outcome": 1.0
+          },
+          {
+            "bin": "[0.75,1.01)",
+            "n": 110,
+            "mean_pred": 1.0,
+            "mean_outcome": 1.0
+          }
+        ]
+      },
+      "RB_robustness": {
+        "slip_success": 1.0,
+        "contradiction_accuracy": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "KT_transfer": {
+        "available": true,
+        "PASS": true,
+        "medians": {
+          "scratch": 75.0,
+          "q_only": 30.0,
+          "episodic": 35.0,
+          "semantic_procedural": 50.0
+        }
+      }
+    }
+  ],
+  "summary": {},
+  "verdict": {
+    "parts_seed_pass": {
+      "G": 0,
+      "Ad": 8,
+      "EC": 8,
+      "R": 8,
+      "CC": 8,
+      "RB": 8,
+      "KT": 8
+    },
+    "seed_pass_overall": 8,
+    "seed_pass_required": 6,
+    "mean_generalization": {
+      "shifted": 0.0,
+      "mirror": 0.0,
+      "open": 1.0,
+      "goalflip": 0.0,
+      "on_distribution": 1.0
+    },
+    "median_adaptation_ratio": 0.6571428571428571,
+    "median_recovery_episodes": 10.0,
+    "mean_retention": 1.0,
+    "mean_brier": 0.020833333333333332,
+    "mean_slip_success": 1.0,
+    "mean_contradiction_accuracy": 1.0,
+    "PASS": true
+  },
+  "resources": {
+    "peak_ram_mb": 48.2,
+    "cpu_sec": 11.94,
+    "wall_sec": 11.94
+  },
+  "started_at": 1797268458.6754105,
+  "duration_sec": 11.94,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41"
+  }
+}

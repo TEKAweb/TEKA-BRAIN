@@ -1,0 +1,24 @@
+{
+  "name": "tek01_4_resources",
+  "criteria": {
+    "question": "آیا بار کاری قابلیت‌های تازهٔ TEK01.4 در محدودیت منابع جا می‌گیرد؟",
+    "peak_ram_mb_max": 200.0,
+    "cpu_sec_max": 90.0
+  },
+  "measurements": [
+    {
+      "routines_discovered": 4,
+      "timed_patterns": 212,
+      "active_list_final_success": 1.0,
+      "grid_states": 81,
+      "peak_ram_mb": 38.4,
+      "cpu_sec": 0.43,
+      "db_kb_total": 0.0
+    }
+  ],
+  "verdict": {
+    "PASS": true,
+    "peak_ram_mb": 38.4,
+    "cpu_sec": 0.43
+  }
+}

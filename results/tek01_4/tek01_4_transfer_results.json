@@ -1,0 +1,404 @@
+{
+  "name": "tek01_4_transfer",
+  "question": "آیا TEK01 می‌تواند دانش آموخته در محیط پایه را در محیط مرتبط اما ناآشنا بازبه‌کار گیرد؟ کدام شکل حافظه (اپیزودیک / معنایی+رویه‌ای) به بازآموزی کمک بیشتری می‌کند؟ آیا انتقال منفی رخ می‌دهد؟",
+  "criteria": {
+    "question": "آیا TEK01 می‌تواند دانش آموخته در محیط پایه را در محیط مرتبط اما ناآشنا بازبه‌کار گیرد؟ کدام شکل حافظه (اپیزودیک / معنایی+رویه‌ای) به بازآموزی کمک بیشتری می‌کند؟ آیا انتقال منفی رخ می‌دهد؟",
+    "best_transfer_beats_scratch_median": true,
+    "episodic_not_worse_than_scratch_seed_share": 0.6,
+    "semantic_wall_bump_reduction_min": 0.15,
+    "negative_transfer_max_final_drop": 0.15,
+    "min_seeds_passing": 6
+  },
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71,
+    89,
+    107,
+    131
+  ],
+  "measurements": [
+    {
+      "seed": 11,
+      "base_final_success": 1.0,
+      "scratch": {
+        "episodes_to_90": 70,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.72,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.009671179883945842
+      },
+      "q_only": {
+        "episodes_to_90": 40,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.88,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "episodic": {
+        "episodes_to_90": 50,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.84,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "semantic_procedural": {
+        "episodes_to_90": 70,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.72,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.0
+      },
+      "procedural_versions": 2,
+      "procedural_best_version": 1
+    },
+    {
+      "seed": 23,
+      "base_final_success": 1.0,
+      "scratch": {
+        "episodes_to_90": 60,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.68,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.005847953216374269
+      },
+      "q_only": {
+        "episodes_to_90": 30,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.92,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "episodic": {
+        "episodes_to_90": 40,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.88,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "semantic_procedural": {
+        "episodes_to_90": 20,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.92,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.003861003861003861
+      },
+      "procedural_versions": 2,
+      "procedural_best_version": 1
+    },
+    {
+      "seed": 37,
+      "base_final_success": 1.0,
+      "scratch": {
+        "episodes_to_90": 80,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.64,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.016822429906542057
+      },
+      "q_only": {
+        "episodes_to_90": 30,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.88,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "episodic": {
+        "episodes_to_90": 50,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.84,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "semantic_procedural": {
+        "episodes_to_90": 80,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.72,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.0
+      },
+      "procedural_versions": 2,
+      "procedural_best_version": 1
+    },
+    {
+      "seed": 53,
+      "base_final_success": 1.0,
+      "scratch": {
+        "episodes_to_90": 80,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.72,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.011494252873563218
+      },
+      "q_only": {
+        "episodes_to_90": 30,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.92,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "episodic": {
+        "episodes_to_90": 30,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.92,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "semantic_procedural": {
+        "episodes_to_90": 40,
+        "final_return": 0.31999999999999995,
+        "final_success": 1.0,
+        "success_auc": 0.84,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.0
+      },
+      "procedural_versions": 2,
+      "procedural_best_version": 1
+    },
+    {
+      "seed": 71,
+      "base_final_success": 1.0,
+      "scratch": {
+        "episodes_to_90": 80,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.72,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.015444015444015444
+      },
+      "q_only": {
+        "episodes_to_90": 40,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.88,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "episodic": {
+        "episodes_to_90": 40,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.88,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "semantic_procedural": {
+        "episodes_to_90": 60,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.8,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.007692307692307693
+      },
+      "procedural_versions": 2,
+      "procedural_best_version": 1
+    },
+    {
+      "seed": 89,
+      "base_final_success": 1.0,
+      "scratch": {
+        "episodes_to_90": 60,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.72,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.005780346820809248
+      },
+      "q_only": {
+        "episodes_to_90": 20,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.96,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "episodic": {
+        "episodes_to_90": 30,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.92,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "semantic_procedural": {
+        "episodes_to_90": 60,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.8,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.001949317738791423
+      },
+      "procedural_versions": 2,
+      "procedural_best_version": 1
+    },
+    {
+      "seed": 107,
+      "base_final_success": 1.0,
+      "scratch": {
+        "episodes_to_90": 70,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.72,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.015384615384615385
+      },
+      "q_only": {
+        "episodes_to_90": 30,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.92,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "episodic": {
+        "episodes_to_90": 20,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.96,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "semantic_procedural": {
+        "episodes_to_90": 40,
+        "final_return": 0.31999999999999995,
+        "final_success": 1.0,
+        "success_auc": 0.8,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.0
+      },
+      "procedural_versions": 2,
+      "procedural_best_version": 1
+    },
+    {
+      "seed": 131,
+      "base_final_success": 1.0,
+      "scratch": {
+        "episodes_to_90": 80,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.72,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.01727447216890595
+      },
+      "q_only": {
+        "episodes_to_90": 40,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.88,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "episodic": {
+        "episodes_to_90": 30,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.92,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": null
+      },
+      "semantic_procedural": {
+        "episodes_to_90": 30,
+        "final_return": 0.4,
+        "final_success": 1.0,
+        "success_auc": 0.92,
+        "goalflip_success": 0.0,
+        "wall_bump_fraction_early": 0.0
+      },
+      "procedural_versions": 2,
+      "procedural_best_version": 1
+    }
+  ],
+  "summary": {},
+  "verdict": {
+    "medians_episodes_to_90": {
+      "scratch": 75.0,
+      "q_only": 30.0,
+      "episodic": 35.0,
+      "semantic_procedural": 50.0
+    },
+    "c1_best_transfer_beats_scratch": true,
+    "c2_episodic_seed_share": 1.0,
+    "c2_pass": true,
+    "wall_bump_reduction": 0.8130574309850626,
+    "c3_pass": true,
+    "negative_transfer_cases": 0,
+    "stats_vs_scratch": {
+      "q_only": {
+        "mean_a": 32.5,
+        "mean_b": 72.5,
+        "std_a": 7.0710678118654755,
+        "std_b": 8.864052604279182,
+        "n_a": 8,
+        "n_b": 8,
+        "welch_t": -9.977753031397178,
+        "welch_p": 0.0,
+        "welch_df": 13.34117647058823,
+        "mann_whitney_u": 0.0,
+        "mann_whitney_p": 0.0006106858773420321,
+        "cohens_d": -4.988876515698589,
+        "ci_a": null
+      },
+      "episodic": {
+        "mean_a": 36.25,
+        "mean_b": 72.5,
+        "std_a": 10.606601717798213,
+        "std_b": 8.864052604279182,
+        "n_a": 8,
+        "n_b": 8,
+        "welch_t": -7.417458566704977,
+        "welch_p": 1.1945999744966684e-13,
+        "welch_df": 13.572057578323452,
+        "mann_whitney_u": 0.0,
+        "mann_whitney_p": 0.0006590897807665641,
+        "cohens_d": -3.7087292833524885,
+        "ci_a": null
+      },
+      "semantic_procedural": {
+        "mean_a": 50.0,
+        "mean_b": 72.5,
+        "std_a": 20.701966780270627,
+        "std_b": 8.864052604279182,
+        "n_a": 8,
+        "n_b": 8,
+        "welch_t": -2.825936215302417,
+        "welch_p": 0.004714265042344179,
+        "welch_df": 9.483203439935501,
+        "mann_whitney_u": 11.0,
+        "mann_whitney_p": 0.023544102412552892,
+        "cohens_d": -1.4129681076512082,
+        "ci_a": null
+      }
+    },
+    "seed_pass": 8,
+    "seed_pass_required": 6,
+    "PASS": true
+  },
+  "resources": {
+    "peak_ram_mb": 40.2,
+    "cpu_sec": 13.04,
+    "wall_sec": 13.04
+  },
+  "started_at": 1797268306.648939,
+  "duration_sec": 13.04,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41"
+  }
+}

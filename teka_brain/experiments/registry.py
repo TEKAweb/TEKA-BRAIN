@@ -35,6 +35,31 @@ def _run_resources() -> bool:
     return run_experiment()
 
 
+def _run_tek01_4_routines() -> bool:
+    from teka_brain.experiments.tek01_4_routines.run import run_experiment
+    return run_experiment()
+
+
+def _run_tek01_4_active_list() -> bool:
+    from teka_brain.experiments.tek01_4_active_list.run import run_experiment
+    return run_experiment()
+
+
+def _run_tek01_4_transfer() -> bool:
+    from teka_brain.experiments.tek01_4_transfer.run import run_experiment
+    return run_experiment()
+
+
+def _run_tek01_4_evaluation() -> bool:
+    from teka_brain.experiments.tek01_4_evaluation.run import run_experiment
+    return run_experiment()
+
+
+def _run_tek01_4_resources() -> bool:
+    from teka_brain.experiments.tek01_4_resources.run import run_experiment
+    return run_experiment()
+
+
 EXPERIMENTS: Dict[str, Dict[str, Any]] = {
     "tek01_2_first_learning": {
         "description": "نخستین یادگیری واقعی: Q-learning/Q(λ) در برابر خط پایه تصادفی",
@@ -59,5 +84,25 @@ EXPERIMENTS: Dict[str, Dict[str, Any]] = {
     "tek01_3_resources": {
         "description": "اندازه‌گیری RAM اوج و CPU روی بار کاری استاندارد",
         "run": _run_resources,
+    },
+    "tek01_4_routines": {
+        "description": "E8: کشف روتین چندمرحله‌ای در برابر خط پایهٔ فراوانی و تصادفی",
+        "run": _run_tek01_4_routines,
+    },
+    "tek01_4_active_list": {
+        "description": "E9: هم‌ارزی عددی و کارایی Q(λ) فهرست-فعال در برابر مرجع",
+        "run": _run_tek01_4_active_list,
+    },
+    "tek01_4_transfer": {
+        "description": "E10: انتقال یادگیری به محیط مرتبط - چهار بازو با بودجهٔ یکسان",
+        "run": _run_tek01_4_transfer,
+    },
+    "tek01_4_evaluation": {
+        "description": "E11: ارزیابی شناختی هفت‌مؤلفه (تعمیم/انطباق/تصحیح/نگهداشت/کالیبراسیون/انتقال/مقاومت)",
+        "run": _run_tek01_4_evaluation,
+    },
+    "tek01_4_resources": {
+        "description": "اندازه‌گیری RAM اوج و CPU روی بار کاری قابلیت‌های تازه",
+        "run": _run_tek01_4_resources,
     },
 }

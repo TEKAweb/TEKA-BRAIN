@@ -201,3 +201,48 @@
 2026-12-14 17:04:07,243 | INFO | tek01.4-active-list | نتایج خام در /home/z/my-project/download/tek01/results/tek01_4/tek01_4_active_list_results.json ذخیره شد | RAM اوج: 41.0 MB | CPU: 48.1 s
 2026-12-14 17:04:07,243 | INFO | tek01.4-active-list | E9 | PASS=True | هم‌ارزی کامل=True | تسریع قطع-سنگین=1.68x | تسریع حریصانه-سنگین=0.87x | تسریع آموزش کامل=1.38x
 2026-12-14 17:04:07,243 | INFO | tek01.4-active-list | حکم نهایی E9: PASS
+2026-12-14 17:10:33,086 | INFO | tek01.4-transfer | == seed 11 ==
+2026-12-14 17:10:33,480 | INFO | tek01.4-transfer | نتایج خام در /home/z/my-project/download/tek01/results/tek01_4/tek01_4_transfer_results.json ذخیره شد | RAM اوج: 38.1 MB | CPU: 0.4 s
+2026-12-14 17:10:43,521 | INFO | tek01.4-transfer | == seed 11 ==
+2026-12-14 17:10:43,909 | INFO | tek01.4-transfer | نتایج خام در /home/z/my-project/download/tek01/results/tek01_4/tek01_4_transfer_results.json ذخیره شد | RAM اوج: 40.5 MB | CPU: 0.4 s
+2026-12-14 17:11:00,360 | INFO | tek01.4-transfer | == seed 11 ==
+2026-12-14 17:11:00,762 | INFO | tek01.4-transfer | نتایج خام در /home/z/my-project/download/tek01/results/tek01_4/tek01_4_transfer_results.json ذخیره شد | RAM اوج: 38.2 MB | CPU: 0.4 s
+2026-12-14 17:11:13,530 | INFO | tek01.4-transfer | == seed 11 ==
+2026-12-14 17:11:15,354 | INFO | tek01.4-transfer | == seed 23 ==
+2026-12-14 17:11:16,904 | INFO | tek01.4-transfer | == seed 37 ==
+2026-12-14 17:11:18,626 | INFO | tek01.4-transfer | == seed 53 ==
+2026-12-14 17:11:20,168 | INFO | tek01.4-transfer | == seed 71 ==
+2026-12-14 17:11:21,972 | INFO | tek01.4-transfer | == seed 89 ==
+2026-12-14 17:11:23,582 | INFO | tek01.4-transfer | == seed 107 ==
+2026-12-14 17:11:25,121 | INFO | tek01.4-transfer | == seed 131 ==
+2026-12-14 17:11:26,601 | INFO | tek01.4-transfer | نتایج خام در /home/z/my-project/download/tek01/results/tek01_4/tek01_4_transfer_results.json ذخیره شد | RAM اوج: 40.2 MB | CPU: 13.1 s
+2026-12-14 17:11:26,601 | INFO | tek01.4-transfer | E10 | PASS=True | میانهٔ اپیزود-تا-۹۰٪: scratch=75.0 q=30.0 episodic=35.0 sem+proc=50.0 | کاهش برخورد دیوار=n/a | انتقال منفی=0
+2026-12-14 17:11:26,601 | INFO | tek01.4-transfer | حکم نهایی E10: PASS
+2026-12-14 17:11:46,648 | INFO | tek01.4-transfer | == seed 11 ==
+2026-12-14 17:11:48,472 | INFO | tek01.4-transfer | == seed 23 ==
+2026-12-14 17:11:50,013 | INFO | tek01.4-transfer | == seed 37 ==
+2026-12-14 17:11:51,790 | INFO | tek01.4-transfer | == seed 53 ==
+2026-12-14 17:11:53,365 | INFO | tek01.4-transfer | == seed 71 ==
+2026-12-14 17:11:55,086 | INFO | tek01.4-transfer | == seed 89 ==
+2026-12-14 17:11:56,710 | INFO | tek01.4-transfer | == seed 107 ==
+2026-12-14 17:11:58,219 | INFO | tek01.4-transfer | == seed 131 ==
+2026-12-14 17:11:59,696 | INFO | tek01.4-transfer | نتایج خام در /home/z/my-project/download/tek01/results/tek01_4/tek01_4_transfer_results.json ذخیره شد | RAM اوج: 40.2 MB | CPU: 13.0 s
+2026-12-14 17:11:59,696 | INFO | tek01.4-transfer | E10 | PASS=True | میانهٔ اپیزود-تا-۹۰٪: scratch=75.0 q=30.0 episodic=35.0 sem+proc=50.0 | کاهش برخورد دیوار=0.81 | انتقال منفی=0
+2026-12-14 17:11:59,696 | INFO | tek01.4-transfer | حکم نهایی E10: PASS
+2026-12-14 17:13:28,836 | INFO | tek01.4-evaluation | == seed 11 ==
+2026-12-14 17:13:29,979 | INFO | tek01.4-evaluation | نتایج خام در /home/z/my-project/download/tek01/results/tek01_4/tek01_4_evaluation_results.json ذخیره شد | RAM اوج: 38.2 MB | CPU: 1.1 s
+2026-12-14 17:13:48,444 | INFO | tek01.4-evaluation | == seed 11 ==
+2026-12-14 17:13:49,950 | INFO | tek01.4-evaluation | نتایج خام در /home/z/my-project/download/tek01/results/tek01_4/tek01_4_evaluation_results.json ذخیره شد | RAM اوج: 38.6 MB | CPU: 1.5 s
+2026-12-14 17:14:18,675 | INFO | tek01.4-evaluation | == seed 11 ==
+2026-12-14 17:14:20,180 | INFO | tek01.4-evaluation | == seed 23 ==
+2026-12-14 17:14:21,762 | INFO | tek01.4-evaluation | == seed 37 ==
+2026-12-14 17:14:23,290 | INFO | tek01.4-evaluation | == seed 53 ==
+2026-12-14 17:14:24,741 | INFO | tek01.4-evaluation | == seed 71 ==
+2026-12-14 17:14:26,266 | INFO | tek01.4-evaluation | == seed 89 ==
+2026-12-14 17:14:27,694 | INFO | tek01.4-evaluation | == seed 107 ==
+2026-12-14 17:14:29,106 | INFO | tek01.4-evaluation | == seed 131 ==
+2026-12-14 17:14:30,626 | INFO | tek01.4-evaluation | نتایج خام در /home/z/my-project/download/tek01/results/tek01_4/tek01_4_evaluation_results.json ذخیره شد | RAM اوج: 48.2 MB | CPU: 11.9 s
+2026-12-14 17:14:30,626 | INFO | tek01.4-evaluation | E11 | PASS=True | بخش‌ها={'G': 0, 'Ad': 8, 'EC': 8, 'R': 8, 'CC': 8, 'RB': 8, 'KT': 8} | تعمیم shifted=0.00 goalflip=0.00 | انطباق=0.66 | نگهداشت=1.00 | Brier=0.02 | لغزش=1.00 | تناقض=1.00
+2026-12-14 17:14:30,626 | INFO | tek01.4-evaluation | حکم نهایی E11: PASS
+2026-12-14 17:18:02,133 | INFO | tek01.4-resources | منابع TEK01.4 | RAM اوج=38.4 MB | CPU=0.4 s | PASS=True
+2026-12-14 17:18:02,133 | INFO | tek01.4-resources | حکم نهایی منابع TEK01.4: PASS

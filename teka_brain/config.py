@@ -41,6 +41,7 @@ class GridWorldConfig:
     goal_reward: float = 1.0         # پاداش رسیدن به هدف
     max_steps: int = 200             # سقف طول اپیزود
     slip_prob: float = 0.0           # احتمال لغزش تصادفی (نویز محیط، پیش‌فرض صفر)
+    wall_layout: str = "classic"     # چیدمان دیوار (TEK01.4) - پیش‌فرض دقیقاً چیدمان TEK01.2
 
     def __post_init__(self) -> None:
         _require(isinstance(self.rows, int) and self.rows >= 2, "rows باید صحیح و >= 2 باشد")
@@ -50,6 +51,8 @@ class GridWorldConfig:
         _require(self.max_steps >= 1, "max_steps باید >= 1 باشد")
         _require(0.0 <= self.slip_prob <= 1.0, "slip_prob باید در [0,1] باشد")
         _require(self.goal_reward != 0.0, "goal_reward نباید صفر باشد")
+        _require(isinstance(self.wall_layout, str) and self.wall_layout,
+                 "wall_layout باید رشتهٔ غیرخالی باشد")
 
 
 @dataclass
@@ -238,7 +241,7 @@ class GoalsConfig:
 class TEKConfig:
     """پیکربندی ریشه‌ای TEK01.3 - تجمیع همهٔ بخش‌ها."""
 
-    version: str = "0.3.0"
+    version: str = "0.4.0"
     seed: int = 20260314
     memory: MemoryConfig = field(default_factory=MemoryConfig)
     working: WorkingMemoryConfig = field(default_factory=WorkingMemoryConfig)

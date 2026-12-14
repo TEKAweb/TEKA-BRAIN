@@ -47,17 +47,19 @@ class GridWorld:
         self.rng = np.random.default_rng(seed)
         self.rows, self.cols = self.cfg.rows, self.cfg.cols
 
-        # چیدمان ثابت دیوارها - یک کریدور داخلی که مسیر را طولانی می‌کند
-        self.walls: Set[Tuple[int, int]] = set()
-        for c in range(1, 6):                       # دیوار افقی بالا
-            self.walls.add((2, c))
-        for r in range(5, 9):                       # دیوار عمودی پایین
-            self.walls.add((r, 5))
-        for c in range(6, 8):                       # دیوار افقی کوچک راست
-            self.walls.add((6, 7))
+        # چیدمان دیوار بر پایهٔ wall_layout (TEK01.4) - پیش‌فرض دقیقاً چیدمان TEK01.2
+        from teka_brain.learning.rl.environments import WALL_LAYOUTS
+        layout = WALL_LAYOUTS.get(self.cfg.wall_layout)
+        if layout is None:
+            known = ", ".join(sorted(WALL_LAYOUTS))
+            raise ValueError(f"چیدمان دیوار ناشناخته: {self.cfg.wall_layout!r} (شناخته‌ها: {known})")
+        self.walls: Set[Tuple[int, int]] = {
+            (r, c) for (r, c) in layout["walls"]          # type: ignore[union-attr]
+            if 0 <= r < self.rows and 0 <= c < self.cols
+        }
 
-        self.start = (0, 0)
-        self.goal = (self.rows - 1, self.cols - 1)
+        self.start = tuple(layout["start"])               # type: ignore[assignment]
+        self.goal = tuple(layout["goal"])                 # type: ignore[assignment]
         assert self.start not in self.walls and self.goal not in self.walls
 
         self.n_states = self.rows * self.cols
