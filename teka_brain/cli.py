@@ -202,6 +202,70 @@ def cmd_integrity(store: MemoryStore, args) -> int:
     return 0 if res == "ok" else 1
 
 
+def cmd_routines(store: MemoryStore, args) -> int:
+    """بازرسی رجیستری روتین (TEK01.4.1) - بدون منطق شناختی، فقط خواندن."""
+    from teka_brain.memory.routine_registry import RoutineRegistry
+    reg = RoutineRegistry(store)
+    recs = reg.all(status=args.status)
+    if not recs:
+        print("هیچ روتینی در رجیستری نیست.")
+        return 0
+    st = reg.stats()
+    print(f"روتین‌ها: {st['total']} | بر اساس وضعیت: {st['by_status']} | "
+          f"نتایج اعتبارسنجی‌شده: {st['validated_outcomes']} | "
+          f"اطمینان بالا: {st['high_confidence']}")
+    for r in recs[:args.limit]:
+        d = r.to_dict()
+        print(f"  {d['routine_id']:<28} v{d['version']} [{d['status']}] "
+              f"occ={d['occurrences']} rate={d['success_rate']:.2f} "
+              f"conf={d['confidence']:.2f} deps={d['dependencies']}")
+    return 0
+
+
+def cmd_metacog(store: MemoryStore, args) -> int:
+    """گزارش فراشنویت گسترش‌یافته (TEK01.4.1) - همهٔ کمیت‌ها آماری."""
+    from teka_brain.memory.metacog_v2 import ExtendedMetacognition
+    m = ExtendedMetacognition(store)
+    rep = m.extended_report()
+    cal = rep["calibration"]
+    print("فراشنویت گسترش‌یافته (همهٔ کمیت‌ها آماری، نه احساس):")
+    print(f"  پیش‌بینی‌ها: {rep['history']['n']} | موفقیت: {rep['history']['successes']} "
+          f"| Brier: {cal['brier_score'] if cal['brier_score'] is not None else '—'}")
+    print(f"  شکست بازیابی: {rep['retrieval_failure_rate']:.2%}")
+    print(f"  شکست روتین: {rep['routine_failures']['by_reason'] or '—'}")
+    for strat, s in (rep["strategy_effectiveness"] or {}).items():
+        print(f"  راهبرد {strat:<10} n={s['n']} نرخ={s['success_rate']:.2f}")
+    print(f"  بهترین راهبرد: {rep['best_strategy'] or '—'}")
+    lp = rep["learning_progress"]
+    print(f"  پیشرفت یادگیری: {lp['trend']} (Δ={lp.get('delta', 0):.3f})")
+    print(f"  امتناع = سیاستِ شواهدمحور، نه احساس: "
+          f"{rep['abstention_is_policy_not_feeling']}")
+    return 0
+
+
+def cmd_plan(store: MemoryStore, args) -> int:
+    """نمایش‌نامهٔ برنامه‌ریزی روی محیط آزمایشی - خروجی شفاف با شواهد."""
+    from teka_brain.config import GridWorldConfig
+    from teka_brain.core.planning import LightweightPlanner
+    from teka_brain.learning.rl.agents import QLearningAgent
+    from teka_brain.learning.rl.gridworld import GridWorld
+    from teka_brain.memory.routine_registry import RoutineRegistry, RoutineSelector
+    env = GridWorld(GridWorldConfig(wall_layout=args.layout), seed=args.seed)
+    agent = QLearningAgent(env.n_states, 4, seed=args.seed)
+    reg = RoutineRegistry(store)
+    planner = LightweightPlanner(registry=reg,
+                                 selector=RoutineSelector(min_outcomes=2,
+                                                          min_score=0.15))
+    s = env.reset()
+    plan = planner.generate(env, agent, s, f"gridworld:{args.layout}")
+    d = plan.to_dict()
+    print(json.dumps(d, ensure_ascii=False, indent=1))
+    print("زیرهدف‌ها:")
+    for sg in plan.subgoals:
+        print(f"  {sg.id}: {sg.description} (پیشرفت {sg.progress:.2f})")
+    return 0
+
+
 # ---------------------------------------------------------------- main
 
 def build_parser() -> argparse.ArgumentParser:
@@ -228,6 +292,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--limit", type=int, default=20)
     add("skills", cmd_skills, help="مهارت‌های رویه‌ای")
     add("goals", cmd_goals, help="اهداف")
+    sp = add("routines", cmd_routines, help="رجیستری روتین (TEK01.4.1)")
+    sp.add_argument("--status", default=None,
+                    choices=[None, "active", "stale", "invalid", "conflict"])
+    sp.add_argument("--limit", type=int, default=20)
+    add("metacog", cmd_metacog, help="گزارش فراشنویت گسترش‌یافته")
+    sp = add("plan", cmd_plan, help="نمایش‌نامهٔ برنامه‌ریزی با شواهد")
+    sp.add_argument("--layout", default="classic")
+    sp.add_argument("--seed", type=int, default=20260314)
     sp = add("decisions", cmd_decisions, help="ردهای تصمیم")
     sp.add_argument("--limit", type=int, default=10)
     sp = add("events", cmd_events, help="رویدادهای ساخت‌یافته")
