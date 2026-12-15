@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "teka-brain"
-version = "0.4.1"
+version = "0.6.0.dev0"
 description = "TEK01 - experimental cognitive system inspired by biological brain principles (TEKA BRAIN project)"
 readme = "README.md"
 requires-python = ">=3.9"
