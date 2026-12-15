@@ -1,0 +1,6371 @@
+{
+ "generated_at": "2026-12-15T07:09:39+0000",
+ "python": "3.12.16",
+ "seeds": "11,23,37,53,71,89,107,131",
+ "runs": [
+  {
+   "config": "base_run1",
+   "env_over": {},
+   "exit_code": 0,
+   "wall_sec": 19.64,
+   "stderr_tail": "",
+   "records": [
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 11,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "709e35b4cdc1cf035e4a433b7d594bfcb0300ef3769c0b7947c44a07d6cf1394"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "f6f7cbcc11e1b65b709337686ebb74c930b08339241ed318ae16cb805efde875"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "cd5bd81f878fa34af7387a11eeb57357323cac130bf2464b0805879ddd6108e7"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "33e2ec085f81d25f919dfd56713b833d2105390d16be8995ab4ea1ccb012d7e7"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "13475014c1d34288194eda54e64e679ab12501330cbb91180fddacfe7b731f49"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c624457d33ae68e33d4903e20dc8c1900019113dd7bd20873c100669a473ad65"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "6b866df5caad4afc48e0adb9b1189635ba18022a1026161cdf44e5b7680bad0d"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "0c41af3b33539f0a8f36769178fc2f2e280e1ad82f978578987ffb47c0261094"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "81827d6618f3d8fa8bad4ed9c5aad2105fb803cbdf68daa9ba883f00d282f9db"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+      }
+     ],
+     "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 23,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4815f112b05216e574986459c83e096893aa76f9ad5a982675ec62daf6818569"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "26fdafbe8c2c7ef4ba83aa8476b28d49c09447be2778609b65eeb807da402354"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "059ed75e125dd51d428f79484c1fa81c256362952cecc03cfe2be6793336fa42"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "77a019ff07e321dfc1261da73a515b97ba30d5c3f76bd752cc7edcb4040a6162"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "6f437875240b31bf476155c861aea985b55d1838bc323235f326a2bdebd6caa5"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "ee31a5b77ba3080338931978f3b5ca99eda03b6f97c74088e6e51c59e8b7e8f8"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b990d9b49c5ec1d4feb55ac5ba2975c8f7f6d7d07c5de3851896e967cdc459a2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "3fadd03a9e0ea8b61c0454554df26e24e57720807b4f17bc818bc63ca0fd72b8"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "1e50c5eb0ceafa4d2f8d02eeb021390a8708e39f506492ad677089391ff41b9d"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+      }
+     ],
+     "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 37,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "bcaf5bf65febdf0bff731c8db293c9eabbc5272ddf93bb66070c862360978249"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "2f5433afc9c503fdd6400e5d969846c23f19498bf29a14cf6d59f2d6a189402f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "be658c7de7c8faec48348f6f7e99a52bce0bf950ff2b2657ba10e89005d000f3"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "c7c7b1e7bf3c288db8427741a1bee4f098fe80a4e9721b3d029d04339aad9979"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "76a51f479a711c8c2aaad7331353a97d342b4fb251031d6441112bb7315f05b8"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "36bcb9ac2e9691abe99c666002ad1a6e67a639e022311ec39aa8f6e7f7d96c43"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "4ef977a4a270dfd095d32e73381aebe1037644fecdc59164d0bce3e739f58ef4"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "e1e6d3a9a6fd324868dc9e6384e6c15778a0226af15838c6ee7eac99011aae15"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "e2cfbca028f516333cbe24e83312a03449bb654e97fcf5356e7b9fd08d8d4c54"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+      }
+     ],
+     "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 53,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4d6e427e3aea1f670a80e81f959701610611faf39bf7597a9bde751dbf0e0dd9"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "55ef7ca4f056bd65e3f9df37388e409066e45c43eef2ffd0585675c92ac2d418"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "010e0e48995ccca84585a6ffc51ff148c3ce0fa8b9bbc0ffc8278329ca2396f0"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "aa648daf4433d19c6e359fcebe80ebf0ea0cb0a28fe63b6ee885873f85d10cdf"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "c09a2bcb7e68050223111c7a2bf9a6fa3dafcafcdf5439fd08334d9462b501d9"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "fd8ba6f2d3a2ecac09bcfad151abc0c1bb16a07d14793aa6dbbe5543686b46aa"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "10f18bce18731dc841fe7af0225c46c09863128e1ebecedd473f4a697139bf86"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "35bc0fffc04dcf5280492a1841c400f577d39a24d67da02d0d9d0994207c2a3c"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "7d26156b164aaf6b9f71830df41540b6a1e14e4bf47e43fb6a8d7cb879ddaa21"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+      }
+     ],
+     "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 71,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "35c06c5f0ece050e11789e01ef19f6a136d96d7c060c9c15f454566e28f30e5a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "47c157b378c13300dfa6048b1b1036f3508779a52c58baf29947c4a647ccafbd"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "3dff8550d4f6e98a4a97c726ffa150219d08d2b91965cb8b0d3d7e6c340e2a3d"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "8b31893caa7a40814b653a835f955d30620a74d67628dc9b8b7d6de7360e3a08"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "d1995a02d6865a94c26b56dde527c942dc276eaea1fd14b7295ab2e69534417e"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c8dc030f3321fec9defd4262581e865d57dc377ad0f7ff4506411d75a57721f1"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "eb095342eed9d7414d3955a01b5b56929384eed9c974c0d7aeea8406e61ad4d3"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "53051bc712e082eaf903ae604e12f31026e21b087d23455c5f315290095190dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "47dc78cb63a6963ce7cf1e23906d99a9d03960ac490858820924adb1c1cde6a6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+      }
+     ],
+     "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 89,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "6ccd59bd60a51e5bcdff8175b507b035da804885b93c016bad0a8b1917550114"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "7d5775ec1e6cb73b54950c8400c850cacae6b70a0ce32a3989bb1372e1b9583e"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "762d58c11ca9a7cab14288c67f26fe408e32871155d42df294693d827523386e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "4519d8a335be537bf791744eb6a613d99aa169ba7fcad39fb6a060ba6427100d"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "316d7b02173c2afa474a52643de0361d58d42e2af9ec4f56d9724a91bf952693"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "d7b1b68b1ca3260c0676de10987b9e8d4f2e988e7b71b2275ae5b96ba9affa77"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "7a34f6f9948585e1da5ae0e029501eea86495747a9097a53f83c09424128f2c9"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "718f2f4626d8c2ffadcf00a8e8ff2f4b334b61beae9ee80c972afd58028812dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "2895e435d29562d6f0c4f14820737cd5ee104b430a69e305e1023f8eb3aaceb7"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+      }
+     ],
+     "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 107,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "ea01fbc842793b30fbda0f79cef35715f84bf6e06184973f5dd7c46fb5b3845a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "09c147e945e97d5675da15c7e00befe8f0d4965bd1278f19ac35de3692c13e31"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "24908735424656c3021a041bffc24bb536c171c0d5a0443d8376e86f9b79522e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "324ebed65f8054f1abee7704fdfa599d03649e26dc13fba7e1225e6314588e03"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "cfe5978f7de17d2e60c278decfedd5d17898088c818561f3a45a6cc40f594674"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "9e9720e6385a9720c9bf8809dbefb98db6ac8dde34b408a9983df4874d36e72b"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "51aa5c6f5f1c7ebce5e4c77b83ecf4d79a2a6ff909bd840685cd9ccb79233fb2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "995880d112993f1409ba82495a042ffc660b0a57fdb24a9d64fb68116f36aa3b"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "fc4f68d681469e84aeb66a5b221c3094bd6c76fc18302a466b57f62f14e85fd6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+      }
+     ],
+     "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 131,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "f3e4566fc8f39b908f64d7c9cab9c488ede3dc5d749ad659c2cbe01f5802a67b"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "daffaa7147e6647fa24d5e3d8117909ad7361549066a21a655084bd676147a8f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "5a129abf50d7b9ce81351f3fd9da429cbdcf8fb17a4a6c6a56852d4f2de53150"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "fbf70e1a4b2af0aca850c3e805e53b70d9414f971070f8622b4d221196af4993"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "b4f2c9788a73e915b3f01b0600e5e269b10ca90f7695fd18bfaa49159926b883"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "1cc0ac27f5350ec0507c7fb4c334b6ac2abc1822757ddb1bf5b47777effe0dae"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b223d961455b05b51a8500a0bbd8332f862f49f1b723fd2ac5177f6fa8ae5edf"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "525135cd74229d792524affc79c17fd3d0dd0175b8858bafa36b5eb31d21fc1f"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "d09f453367813a5d753bb7a19218868f4634c74081768ac399221ccb1889d43c"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+      }
+     ],
+     "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+    }
+   ]
+  },
+  {
+   "config": "base_run2",
+   "env_over": {},
+   "exit_code": 0,
+   "wall_sec": 19.46,
+   "stderr_tail": "",
+   "records": [
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 11,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "709e35b4cdc1cf035e4a433b7d594bfcb0300ef3769c0b7947c44a07d6cf1394"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "f6f7cbcc11e1b65b709337686ebb74c930b08339241ed318ae16cb805efde875"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "cd5bd81f878fa34af7387a11eeb57357323cac130bf2464b0805879ddd6108e7"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "33e2ec085f81d25f919dfd56713b833d2105390d16be8995ab4ea1ccb012d7e7"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "13475014c1d34288194eda54e64e679ab12501330cbb91180fddacfe7b731f49"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c624457d33ae68e33d4903e20dc8c1900019113dd7bd20873c100669a473ad65"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "6b866df5caad4afc48e0adb9b1189635ba18022a1026161cdf44e5b7680bad0d"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "0c41af3b33539f0a8f36769178fc2f2e280e1ad82f978578987ffb47c0261094"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "81827d6618f3d8fa8bad4ed9c5aad2105fb803cbdf68daa9ba883f00d282f9db"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+      }
+     ],
+     "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 23,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4815f112b05216e574986459c83e096893aa76f9ad5a982675ec62daf6818569"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "26fdafbe8c2c7ef4ba83aa8476b28d49c09447be2778609b65eeb807da402354"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "059ed75e125dd51d428f79484c1fa81c256362952cecc03cfe2be6793336fa42"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "77a019ff07e321dfc1261da73a515b97ba30d5c3f76bd752cc7edcb4040a6162"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "6f437875240b31bf476155c861aea985b55d1838bc323235f326a2bdebd6caa5"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "ee31a5b77ba3080338931978f3b5ca99eda03b6f97c74088e6e51c59e8b7e8f8"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b990d9b49c5ec1d4feb55ac5ba2975c8f7f6d7d07c5de3851896e967cdc459a2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "3fadd03a9e0ea8b61c0454554df26e24e57720807b4f17bc818bc63ca0fd72b8"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "1e50c5eb0ceafa4d2f8d02eeb021390a8708e39f506492ad677089391ff41b9d"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+      }
+     ],
+     "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 37,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "bcaf5bf65febdf0bff731c8db293c9eabbc5272ddf93bb66070c862360978249"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "2f5433afc9c503fdd6400e5d969846c23f19498bf29a14cf6d59f2d6a189402f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "be658c7de7c8faec48348f6f7e99a52bce0bf950ff2b2657ba10e89005d000f3"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "c7c7b1e7bf3c288db8427741a1bee4f098fe80a4e9721b3d029d04339aad9979"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "76a51f479a711c8c2aaad7331353a97d342b4fb251031d6441112bb7315f05b8"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "36bcb9ac2e9691abe99c666002ad1a6e67a639e022311ec39aa8f6e7f7d96c43"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "4ef977a4a270dfd095d32e73381aebe1037644fecdc59164d0bce3e739f58ef4"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "e1e6d3a9a6fd324868dc9e6384e6c15778a0226af15838c6ee7eac99011aae15"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "e2cfbca028f516333cbe24e83312a03449bb654e97fcf5356e7b9fd08d8d4c54"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+      }
+     ],
+     "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 53,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4d6e427e3aea1f670a80e81f959701610611faf39bf7597a9bde751dbf0e0dd9"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "55ef7ca4f056bd65e3f9df37388e409066e45c43eef2ffd0585675c92ac2d418"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "010e0e48995ccca84585a6ffc51ff148c3ce0fa8b9bbc0ffc8278329ca2396f0"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "aa648daf4433d19c6e359fcebe80ebf0ea0cb0a28fe63b6ee885873f85d10cdf"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "c09a2bcb7e68050223111c7a2bf9a6fa3dafcafcdf5439fd08334d9462b501d9"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "fd8ba6f2d3a2ecac09bcfad151abc0c1bb16a07d14793aa6dbbe5543686b46aa"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "10f18bce18731dc841fe7af0225c46c09863128e1ebecedd473f4a697139bf86"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "35bc0fffc04dcf5280492a1841c400f577d39a24d67da02d0d9d0994207c2a3c"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "7d26156b164aaf6b9f71830df41540b6a1e14e4bf47e43fb6a8d7cb879ddaa21"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+      }
+     ],
+     "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 71,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "35c06c5f0ece050e11789e01ef19f6a136d96d7c060c9c15f454566e28f30e5a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "47c157b378c13300dfa6048b1b1036f3508779a52c58baf29947c4a647ccafbd"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "3dff8550d4f6e98a4a97c726ffa150219d08d2b91965cb8b0d3d7e6c340e2a3d"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "8b31893caa7a40814b653a835f955d30620a74d67628dc9b8b7d6de7360e3a08"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "d1995a02d6865a94c26b56dde527c942dc276eaea1fd14b7295ab2e69534417e"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c8dc030f3321fec9defd4262581e865d57dc377ad0f7ff4506411d75a57721f1"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "eb095342eed9d7414d3955a01b5b56929384eed9c974c0d7aeea8406e61ad4d3"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "53051bc712e082eaf903ae604e12f31026e21b087d23455c5f315290095190dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "47dc78cb63a6963ce7cf1e23906d99a9d03960ac490858820924adb1c1cde6a6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+      }
+     ],
+     "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 89,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "6ccd59bd60a51e5bcdff8175b507b035da804885b93c016bad0a8b1917550114"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "7d5775ec1e6cb73b54950c8400c850cacae6b70a0ce32a3989bb1372e1b9583e"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "762d58c11ca9a7cab14288c67f26fe408e32871155d42df294693d827523386e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "4519d8a335be537bf791744eb6a613d99aa169ba7fcad39fb6a060ba6427100d"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "316d7b02173c2afa474a52643de0361d58d42e2af9ec4f56d9724a91bf952693"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "d7b1b68b1ca3260c0676de10987b9e8d4f2e988e7b71b2275ae5b96ba9affa77"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "7a34f6f9948585e1da5ae0e029501eea86495747a9097a53f83c09424128f2c9"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "718f2f4626d8c2ffadcf00a8e8ff2f4b334b61beae9ee80c972afd58028812dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "2895e435d29562d6f0c4f14820737cd5ee104b430a69e305e1023f8eb3aaceb7"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+      }
+     ],
+     "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 107,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "ea01fbc842793b30fbda0f79cef35715f84bf6e06184973f5dd7c46fb5b3845a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "09c147e945e97d5675da15c7e00befe8f0d4965bd1278f19ac35de3692c13e31"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "24908735424656c3021a041bffc24bb536c171c0d5a0443d8376e86f9b79522e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "324ebed65f8054f1abee7704fdfa599d03649e26dc13fba7e1225e6314588e03"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "cfe5978f7de17d2e60c278decfedd5d17898088c818561f3a45a6cc40f594674"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "9e9720e6385a9720c9bf8809dbefb98db6ac8dde34b408a9983df4874d36e72b"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "51aa5c6f5f1c7ebce5e4c77b83ecf4d79a2a6ff909bd840685cd9ccb79233fb2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "995880d112993f1409ba82495a042ffc660b0a57fdb24a9d64fb68116f36aa3b"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "fc4f68d681469e84aeb66a5b221c3094bd6c76fc18302a466b57f62f14e85fd6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+      }
+     ],
+     "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 131,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "f3e4566fc8f39b908f64d7c9cab9c488ede3dc5d749ad659c2cbe01f5802a67b"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "daffaa7147e6647fa24d5e3d8117909ad7361549066a21a655084bd676147a8f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "5a129abf50d7b9ce81351f3fd9da429cbdcf8fb17a4a6c6a56852d4f2de53150"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "fbf70e1a4b2af0aca850c3e805e53b70d9414f971070f8622b4d221196af4993"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "b4f2c9788a73e915b3f01b0600e5e269b10ca90f7695fd18bfaa49159926b883"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "1cc0ac27f5350ec0507c7fb4c334b6ac2abc1822757ddb1bf5b47777effe0dae"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b223d961455b05b51a8500a0bbd8332f862f49f1b723fd2ac5177f6fa8ae5edf"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "525135cd74229d792524affc79c17fd3d0dd0175b8858bafa36b5eb31d21fc1f"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "d09f453367813a5d753bb7a19218868f4634c74081768ac399221ccb1889d43c"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+      }
+     ],
+     "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+    }
+   ]
+  },
+  {
+   "config": "hashseed_0",
+   "env_over": {
+    "PYTHONHASHSEED": "0"
+   },
+   "exit_code": 0,
+   "wall_sec": 19.59,
+   "stderr_tail": "",
+   "records": [
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 11,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "709e35b4cdc1cf035e4a433b7d594bfcb0300ef3769c0b7947c44a07d6cf1394"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "f6f7cbcc11e1b65b709337686ebb74c930b08339241ed318ae16cb805efde875"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "cd5bd81f878fa34af7387a11eeb57357323cac130bf2464b0805879ddd6108e7"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "33e2ec085f81d25f919dfd56713b833d2105390d16be8995ab4ea1ccb012d7e7"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "13475014c1d34288194eda54e64e679ab12501330cbb91180fddacfe7b731f49"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c624457d33ae68e33d4903e20dc8c1900019113dd7bd20873c100669a473ad65"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "6b866df5caad4afc48e0adb9b1189635ba18022a1026161cdf44e5b7680bad0d"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "0c41af3b33539f0a8f36769178fc2f2e280e1ad82f978578987ffb47c0261094"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "81827d6618f3d8fa8bad4ed9c5aad2105fb803cbdf68daa9ba883f00d282f9db"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+      }
+     ],
+     "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 23,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4815f112b05216e574986459c83e096893aa76f9ad5a982675ec62daf6818569"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "26fdafbe8c2c7ef4ba83aa8476b28d49c09447be2778609b65eeb807da402354"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "059ed75e125dd51d428f79484c1fa81c256362952cecc03cfe2be6793336fa42"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "77a019ff07e321dfc1261da73a515b97ba30d5c3f76bd752cc7edcb4040a6162"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "6f437875240b31bf476155c861aea985b55d1838bc323235f326a2bdebd6caa5"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "ee31a5b77ba3080338931978f3b5ca99eda03b6f97c74088e6e51c59e8b7e8f8"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b990d9b49c5ec1d4feb55ac5ba2975c8f7f6d7d07c5de3851896e967cdc459a2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "3fadd03a9e0ea8b61c0454554df26e24e57720807b4f17bc818bc63ca0fd72b8"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "1e50c5eb0ceafa4d2f8d02eeb021390a8708e39f506492ad677089391ff41b9d"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+      }
+     ],
+     "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 37,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "bcaf5bf65febdf0bff731c8db293c9eabbc5272ddf93bb66070c862360978249"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "2f5433afc9c503fdd6400e5d969846c23f19498bf29a14cf6d59f2d6a189402f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "be658c7de7c8faec48348f6f7e99a52bce0bf950ff2b2657ba10e89005d000f3"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "c7c7b1e7bf3c288db8427741a1bee4f098fe80a4e9721b3d029d04339aad9979"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "76a51f479a711c8c2aaad7331353a97d342b4fb251031d6441112bb7315f05b8"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "36bcb9ac2e9691abe99c666002ad1a6e67a639e022311ec39aa8f6e7f7d96c43"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "4ef977a4a270dfd095d32e73381aebe1037644fecdc59164d0bce3e739f58ef4"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "e1e6d3a9a6fd324868dc9e6384e6c15778a0226af15838c6ee7eac99011aae15"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "e2cfbca028f516333cbe24e83312a03449bb654e97fcf5356e7b9fd08d8d4c54"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+      }
+     ],
+     "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 53,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4d6e427e3aea1f670a80e81f959701610611faf39bf7597a9bde751dbf0e0dd9"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "55ef7ca4f056bd65e3f9df37388e409066e45c43eef2ffd0585675c92ac2d418"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "010e0e48995ccca84585a6ffc51ff148c3ce0fa8b9bbc0ffc8278329ca2396f0"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "aa648daf4433d19c6e359fcebe80ebf0ea0cb0a28fe63b6ee885873f85d10cdf"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "c09a2bcb7e68050223111c7a2bf9a6fa3dafcafcdf5439fd08334d9462b501d9"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "fd8ba6f2d3a2ecac09bcfad151abc0c1bb16a07d14793aa6dbbe5543686b46aa"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "10f18bce18731dc841fe7af0225c46c09863128e1ebecedd473f4a697139bf86"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "35bc0fffc04dcf5280492a1841c400f577d39a24d67da02d0d9d0994207c2a3c"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "7d26156b164aaf6b9f71830df41540b6a1e14e4bf47e43fb6a8d7cb879ddaa21"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+      }
+     ],
+     "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 71,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "35c06c5f0ece050e11789e01ef19f6a136d96d7c060c9c15f454566e28f30e5a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "47c157b378c13300dfa6048b1b1036f3508779a52c58baf29947c4a647ccafbd"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "3dff8550d4f6e98a4a97c726ffa150219d08d2b91965cb8b0d3d7e6c340e2a3d"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "8b31893caa7a40814b653a835f955d30620a74d67628dc9b8b7d6de7360e3a08"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "d1995a02d6865a94c26b56dde527c942dc276eaea1fd14b7295ab2e69534417e"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c8dc030f3321fec9defd4262581e865d57dc377ad0f7ff4506411d75a57721f1"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "eb095342eed9d7414d3955a01b5b56929384eed9c974c0d7aeea8406e61ad4d3"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "53051bc712e082eaf903ae604e12f31026e21b087d23455c5f315290095190dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "47dc78cb63a6963ce7cf1e23906d99a9d03960ac490858820924adb1c1cde6a6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+      }
+     ],
+     "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 89,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "6ccd59bd60a51e5bcdff8175b507b035da804885b93c016bad0a8b1917550114"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "7d5775ec1e6cb73b54950c8400c850cacae6b70a0ce32a3989bb1372e1b9583e"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "762d58c11ca9a7cab14288c67f26fe408e32871155d42df294693d827523386e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "4519d8a335be537bf791744eb6a613d99aa169ba7fcad39fb6a060ba6427100d"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "316d7b02173c2afa474a52643de0361d58d42e2af9ec4f56d9724a91bf952693"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "d7b1b68b1ca3260c0676de10987b9e8d4f2e988e7b71b2275ae5b96ba9affa77"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "7a34f6f9948585e1da5ae0e029501eea86495747a9097a53f83c09424128f2c9"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "718f2f4626d8c2ffadcf00a8e8ff2f4b334b61beae9ee80c972afd58028812dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "2895e435d29562d6f0c4f14820737cd5ee104b430a69e305e1023f8eb3aaceb7"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+      }
+     ],
+     "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 107,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "ea01fbc842793b30fbda0f79cef35715f84bf6e06184973f5dd7c46fb5b3845a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "09c147e945e97d5675da15c7e00befe8f0d4965bd1278f19ac35de3692c13e31"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "24908735424656c3021a041bffc24bb536c171c0d5a0443d8376e86f9b79522e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "324ebed65f8054f1abee7704fdfa599d03649e26dc13fba7e1225e6314588e03"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "cfe5978f7de17d2e60c278decfedd5d17898088c818561f3a45a6cc40f594674"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "9e9720e6385a9720c9bf8809dbefb98db6ac8dde34b408a9983df4874d36e72b"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "51aa5c6f5f1c7ebce5e4c77b83ecf4d79a2a6ff909bd840685cd9ccb79233fb2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "995880d112993f1409ba82495a042ffc660b0a57fdb24a9d64fb68116f36aa3b"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "fc4f68d681469e84aeb66a5b221c3094bd6c76fc18302a466b57f62f14e85fd6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+      }
+     ],
+     "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 131,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "f3e4566fc8f39b908f64d7c9cab9c488ede3dc5d749ad659c2cbe01f5802a67b"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "daffaa7147e6647fa24d5e3d8117909ad7361549066a21a655084bd676147a8f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "5a129abf50d7b9ce81351f3fd9da429cbdcf8fb17a4a6c6a56852d4f2de53150"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "fbf70e1a4b2af0aca850c3e805e53b70d9414f971070f8622b4d221196af4993"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "b4f2c9788a73e915b3f01b0600e5e269b10ca90f7695fd18bfaa49159926b883"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "1cc0ac27f5350ec0507c7fb4c334b6ac2abc1822757ddb1bf5b47777effe0dae"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b223d961455b05b51a8500a0bbd8332f862f49f1b723fd2ac5177f6fa8ae5edf"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "525135cd74229d792524affc79c17fd3d0dd0175b8858bafa36b5eb31d21fc1f"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "d09f453367813a5d753bb7a19218868f4634c74081768ac399221ccb1889d43c"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+      }
+     ],
+     "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+    }
+   ]
+  },
+  {
+   "config": "hashseed_1",
+   "env_over": {
+    "PYTHONHASHSEED": "1"
+   },
+   "exit_code": 0,
+   "wall_sec": 20.53,
+   "stderr_tail": "",
+   "records": [
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 11,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "709e35b4cdc1cf035e4a433b7d594bfcb0300ef3769c0b7947c44a07d6cf1394"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "f6f7cbcc11e1b65b709337686ebb74c930b08339241ed318ae16cb805efde875"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "cd5bd81f878fa34af7387a11eeb57357323cac130bf2464b0805879ddd6108e7"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "33e2ec085f81d25f919dfd56713b833d2105390d16be8995ab4ea1ccb012d7e7"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "13475014c1d34288194eda54e64e679ab12501330cbb91180fddacfe7b731f49"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c624457d33ae68e33d4903e20dc8c1900019113dd7bd20873c100669a473ad65"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "6b866df5caad4afc48e0adb9b1189635ba18022a1026161cdf44e5b7680bad0d"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "0c41af3b33539f0a8f36769178fc2f2e280e1ad82f978578987ffb47c0261094"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "81827d6618f3d8fa8bad4ed9c5aad2105fb803cbdf68daa9ba883f00d282f9db"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+      }
+     ],
+     "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 23,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4815f112b05216e574986459c83e096893aa76f9ad5a982675ec62daf6818569"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "26fdafbe8c2c7ef4ba83aa8476b28d49c09447be2778609b65eeb807da402354"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "059ed75e125dd51d428f79484c1fa81c256362952cecc03cfe2be6793336fa42"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "77a019ff07e321dfc1261da73a515b97ba30d5c3f76bd752cc7edcb4040a6162"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "6f437875240b31bf476155c861aea985b55d1838bc323235f326a2bdebd6caa5"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "ee31a5b77ba3080338931978f3b5ca99eda03b6f97c74088e6e51c59e8b7e8f8"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b990d9b49c5ec1d4feb55ac5ba2975c8f7f6d7d07c5de3851896e967cdc459a2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "3fadd03a9e0ea8b61c0454554df26e24e57720807b4f17bc818bc63ca0fd72b8"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "1e50c5eb0ceafa4d2f8d02eeb021390a8708e39f506492ad677089391ff41b9d"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+      }
+     ],
+     "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 37,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "bcaf5bf65febdf0bff731c8db293c9eabbc5272ddf93bb66070c862360978249"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "2f5433afc9c503fdd6400e5d969846c23f19498bf29a14cf6d59f2d6a189402f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "be658c7de7c8faec48348f6f7e99a52bce0bf950ff2b2657ba10e89005d000f3"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "c7c7b1e7bf3c288db8427741a1bee4f098fe80a4e9721b3d029d04339aad9979"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "76a51f479a711c8c2aaad7331353a97d342b4fb251031d6441112bb7315f05b8"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "36bcb9ac2e9691abe99c666002ad1a6e67a639e022311ec39aa8f6e7f7d96c43"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "4ef977a4a270dfd095d32e73381aebe1037644fecdc59164d0bce3e739f58ef4"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "e1e6d3a9a6fd324868dc9e6384e6c15778a0226af15838c6ee7eac99011aae15"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "e2cfbca028f516333cbe24e83312a03449bb654e97fcf5356e7b9fd08d8d4c54"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+      }
+     ],
+     "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 53,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4d6e427e3aea1f670a80e81f959701610611faf39bf7597a9bde751dbf0e0dd9"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "55ef7ca4f056bd65e3f9df37388e409066e45c43eef2ffd0585675c92ac2d418"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "010e0e48995ccca84585a6ffc51ff148c3ce0fa8b9bbc0ffc8278329ca2396f0"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "aa648daf4433d19c6e359fcebe80ebf0ea0cb0a28fe63b6ee885873f85d10cdf"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "c09a2bcb7e68050223111c7a2bf9a6fa3dafcafcdf5439fd08334d9462b501d9"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "fd8ba6f2d3a2ecac09bcfad151abc0c1bb16a07d14793aa6dbbe5543686b46aa"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "10f18bce18731dc841fe7af0225c46c09863128e1ebecedd473f4a697139bf86"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "35bc0fffc04dcf5280492a1841c400f577d39a24d67da02d0d9d0994207c2a3c"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "7d26156b164aaf6b9f71830df41540b6a1e14e4bf47e43fb6a8d7cb879ddaa21"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+      }
+     ],
+     "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 71,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "35c06c5f0ece050e11789e01ef19f6a136d96d7c060c9c15f454566e28f30e5a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "47c157b378c13300dfa6048b1b1036f3508779a52c58baf29947c4a647ccafbd"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "3dff8550d4f6e98a4a97c726ffa150219d08d2b91965cb8b0d3d7e6c340e2a3d"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "8b31893caa7a40814b653a835f955d30620a74d67628dc9b8b7d6de7360e3a08"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "d1995a02d6865a94c26b56dde527c942dc276eaea1fd14b7295ab2e69534417e"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c8dc030f3321fec9defd4262581e865d57dc377ad0f7ff4506411d75a57721f1"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "eb095342eed9d7414d3955a01b5b56929384eed9c974c0d7aeea8406e61ad4d3"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "53051bc712e082eaf903ae604e12f31026e21b087d23455c5f315290095190dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "47dc78cb63a6963ce7cf1e23906d99a9d03960ac490858820924adb1c1cde6a6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+      }
+     ],
+     "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 89,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "6ccd59bd60a51e5bcdff8175b507b035da804885b93c016bad0a8b1917550114"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "7d5775ec1e6cb73b54950c8400c850cacae6b70a0ce32a3989bb1372e1b9583e"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "762d58c11ca9a7cab14288c67f26fe408e32871155d42df294693d827523386e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "4519d8a335be537bf791744eb6a613d99aa169ba7fcad39fb6a060ba6427100d"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "316d7b02173c2afa474a52643de0361d58d42e2af9ec4f56d9724a91bf952693"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "d7b1b68b1ca3260c0676de10987b9e8d4f2e988e7b71b2275ae5b96ba9affa77"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "7a34f6f9948585e1da5ae0e029501eea86495747a9097a53f83c09424128f2c9"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "718f2f4626d8c2ffadcf00a8e8ff2f4b334b61beae9ee80c972afd58028812dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "2895e435d29562d6f0c4f14820737cd5ee104b430a69e305e1023f8eb3aaceb7"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+      }
+     ],
+     "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 107,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "ea01fbc842793b30fbda0f79cef35715f84bf6e06184973f5dd7c46fb5b3845a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "09c147e945e97d5675da15c7e00befe8f0d4965bd1278f19ac35de3692c13e31"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "24908735424656c3021a041bffc24bb536c171c0d5a0443d8376e86f9b79522e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "324ebed65f8054f1abee7704fdfa599d03649e26dc13fba7e1225e6314588e03"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "cfe5978f7de17d2e60c278decfedd5d17898088c818561f3a45a6cc40f594674"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "9e9720e6385a9720c9bf8809dbefb98db6ac8dde34b408a9983df4874d36e72b"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "51aa5c6f5f1c7ebce5e4c77b83ecf4d79a2a6ff909bd840685cd9ccb79233fb2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "995880d112993f1409ba82495a042ffc660b0a57fdb24a9d64fb68116f36aa3b"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "fc4f68d681469e84aeb66a5b221c3094bd6c76fc18302a466b57f62f14e85fd6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+      }
+     ],
+     "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 131,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "f3e4566fc8f39b908f64d7c9cab9c488ede3dc5d749ad659c2cbe01f5802a67b"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "daffaa7147e6647fa24d5e3d8117909ad7361549066a21a655084bd676147a8f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "5a129abf50d7b9ce81351f3fd9da429cbdcf8fb17a4a6c6a56852d4f2de53150"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "fbf70e1a4b2af0aca850c3e805e53b70d9414f971070f8622b4d221196af4993"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "b4f2c9788a73e915b3f01b0600e5e269b10ca90f7695fd18bfaa49159926b883"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "1cc0ac27f5350ec0507c7fb4c334b6ac2abc1822757ddb1bf5b47777effe0dae"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b223d961455b05b51a8500a0bbd8332f862f49f1b723fd2ac5177f6fa8ae5edf"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "525135cd74229d792524affc79c17fd3d0dd0175b8858bafa36b5eb31d21fc1f"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "d09f453367813a5d753bb7a19218868f4634c74081768ac399221ccb1889d43c"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+      }
+     ],
+     "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+    }
+   ]
+  },
+  {
+   "config": "hashseed_99",
+   "env_over": {
+    "PYTHONHASHSEED": "99"
+   },
+   "exit_code": 0,
+   "wall_sec": 19.41,
+   "stderr_tail": "",
+   "records": [
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 11,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "709e35b4cdc1cf035e4a433b7d594bfcb0300ef3769c0b7947c44a07d6cf1394"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "f6f7cbcc11e1b65b709337686ebb74c930b08339241ed318ae16cb805efde875"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "cd5bd81f878fa34af7387a11eeb57357323cac130bf2464b0805879ddd6108e7"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "33e2ec085f81d25f919dfd56713b833d2105390d16be8995ab4ea1ccb012d7e7"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "13475014c1d34288194eda54e64e679ab12501330cbb91180fddacfe7b731f49"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c624457d33ae68e33d4903e20dc8c1900019113dd7bd20873c100669a473ad65"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "6b866df5caad4afc48e0adb9b1189635ba18022a1026161cdf44e5b7680bad0d"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "0c41af3b33539f0a8f36769178fc2f2e280e1ad82f978578987ffb47c0261094"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "81827d6618f3d8fa8bad4ed9c5aad2105fb803cbdf68daa9ba883f00d282f9db"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+      }
+     ],
+     "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 23,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4815f112b05216e574986459c83e096893aa76f9ad5a982675ec62daf6818569"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "26fdafbe8c2c7ef4ba83aa8476b28d49c09447be2778609b65eeb807da402354"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "059ed75e125dd51d428f79484c1fa81c256362952cecc03cfe2be6793336fa42"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "77a019ff07e321dfc1261da73a515b97ba30d5c3f76bd752cc7edcb4040a6162"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "6f437875240b31bf476155c861aea985b55d1838bc323235f326a2bdebd6caa5"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "ee31a5b77ba3080338931978f3b5ca99eda03b6f97c74088e6e51c59e8b7e8f8"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b990d9b49c5ec1d4feb55ac5ba2975c8f7f6d7d07c5de3851896e967cdc459a2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "3fadd03a9e0ea8b61c0454554df26e24e57720807b4f17bc818bc63ca0fd72b8"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "1e50c5eb0ceafa4d2f8d02eeb021390a8708e39f506492ad677089391ff41b9d"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+      }
+     ],
+     "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 37,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "bcaf5bf65febdf0bff731c8db293c9eabbc5272ddf93bb66070c862360978249"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "2f5433afc9c503fdd6400e5d969846c23f19498bf29a14cf6d59f2d6a189402f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "be658c7de7c8faec48348f6f7e99a52bce0bf950ff2b2657ba10e89005d000f3"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "c7c7b1e7bf3c288db8427741a1bee4f098fe80a4e9721b3d029d04339aad9979"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "76a51f479a711c8c2aaad7331353a97d342b4fb251031d6441112bb7315f05b8"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "36bcb9ac2e9691abe99c666002ad1a6e67a639e022311ec39aa8f6e7f7d96c43"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "4ef977a4a270dfd095d32e73381aebe1037644fecdc59164d0bce3e739f58ef4"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "e1e6d3a9a6fd324868dc9e6384e6c15778a0226af15838c6ee7eac99011aae15"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "e2cfbca028f516333cbe24e83312a03449bb654e97fcf5356e7b9fd08d8d4c54"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+      }
+     ],
+     "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 53,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4d6e427e3aea1f670a80e81f959701610611faf39bf7597a9bde751dbf0e0dd9"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "55ef7ca4f056bd65e3f9df37388e409066e45c43eef2ffd0585675c92ac2d418"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "010e0e48995ccca84585a6ffc51ff148c3ce0fa8b9bbc0ffc8278329ca2396f0"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "aa648daf4433d19c6e359fcebe80ebf0ea0cb0a28fe63b6ee885873f85d10cdf"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "c09a2bcb7e68050223111c7a2bf9a6fa3dafcafcdf5439fd08334d9462b501d9"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "fd8ba6f2d3a2ecac09bcfad151abc0c1bb16a07d14793aa6dbbe5543686b46aa"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "10f18bce18731dc841fe7af0225c46c09863128e1ebecedd473f4a697139bf86"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "35bc0fffc04dcf5280492a1841c400f577d39a24d67da02d0d9d0994207c2a3c"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "7d26156b164aaf6b9f71830df41540b6a1e14e4bf47e43fb6a8d7cb879ddaa21"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+      }
+     ],
+     "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 71,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "35c06c5f0ece050e11789e01ef19f6a136d96d7c060c9c15f454566e28f30e5a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "47c157b378c13300dfa6048b1b1036f3508779a52c58baf29947c4a647ccafbd"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "3dff8550d4f6e98a4a97c726ffa150219d08d2b91965cb8b0d3d7e6c340e2a3d"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "8b31893caa7a40814b653a835f955d30620a74d67628dc9b8b7d6de7360e3a08"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "d1995a02d6865a94c26b56dde527c942dc276eaea1fd14b7295ab2e69534417e"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c8dc030f3321fec9defd4262581e865d57dc377ad0f7ff4506411d75a57721f1"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "eb095342eed9d7414d3955a01b5b56929384eed9c974c0d7aeea8406e61ad4d3"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "53051bc712e082eaf903ae604e12f31026e21b087d23455c5f315290095190dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "47dc78cb63a6963ce7cf1e23906d99a9d03960ac490858820924adb1c1cde6a6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+      }
+     ],
+     "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 89,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "6ccd59bd60a51e5bcdff8175b507b035da804885b93c016bad0a8b1917550114"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "7d5775ec1e6cb73b54950c8400c850cacae6b70a0ce32a3989bb1372e1b9583e"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "762d58c11ca9a7cab14288c67f26fe408e32871155d42df294693d827523386e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "4519d8a335be537bf791744eb6a613d99aa169ba7fcad39fb6a060ba6427100d"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "316d7b02173c2afa474a52643de0361d58d42e2af9ec4f56d9724a91bf952693"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "d7b1b68b1ca3260c0676de10987b9e8d4f2e988e7b71b2275ae5b96ba9affa77"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "7a34f6f9948585e1da5ae0e029501eea86495747a9097a53f83c09424128f2c9"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "718f2f4626d8c2ffadcf00a8e8ff2f4b334b61beae9ee80c972afd58028812dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "2895e435d29562d6f0c4f14820737cd5ee104b430a69e305e1023f8eb3aaceb7"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+      }
+     ],
+     "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 107,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "ea01fbc842793b30fbda0f79cef35715f84bf6e06184973f5dd7c46fb5b3845a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "09c147e945e97d5675da15c7e00befe8f0d4965bd1278f19ac35de3692c13e31"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "24908735424656c3021a041bffc24bb536c171c0d5a0443d8376e86f9b79522e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "324ebed65f8054f1abee7704fdfa599d03649e26dc13fba7e1225e6314588e03"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "cfe5978f7de17d2e60c278decfedd5d17898088c818561f3a45a6cc40f594674"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "9e9720e6385a9720c9bf8809dbefb98db6ac8dde34b408a9983df4874d36e72b"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "51aa5c6f5f1c7ebce5e4c77b83ecf4d79a2a6ff909bd840685cd9ccb79233fb2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "995880d112993f1409ba82495a042ffc660b0a57fdb24a9d64fb68116f36aa3b"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "fc4f68d681469e84aeb66a5b221c3094bd6c76fc18302a466b57f62f14e85fd6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+      }
+     ],
+     "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 131,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "f3e4566fc8f39b908f64d7c9cab9c488ede3dc5d749ad659c2cbe01f5802a67b"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "daffaa7147e6647fa24d5e3d8117909ad7361549066a21a655084bd676147a8f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "5a129abf50d7b9ce81351f3fd9da429cbdcf8fb17a4a6c6a56852d4f2de53150"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "fbf70e1a4b2af0aca850c3e805e53b70d9414f971070f8622b4d221196af4993"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "b4f2c9788a73e915b3f01b0600e5e269b10ca90f7695fd18bfaa49159926b883"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "1cc0ac27f5350ec0507c7fb4c334b6ac2abc1822757ddb1bf5b47777effe0dae"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b223d961455b05b51a8500a0bbd8332f862f49f1b723fd2ac5177f6fa8ae5edf"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "525135cd74229d792524affc79c17fd3d0dd0175b8858bafa36b5eb31d21fc1f"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "d09f453367813a5d753bb7a19218868f4634c74081768ac399221ccb1889d43c"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+      }
+     ],
+     "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+    }
+   ]
+  },
+  {
+   "config": "blas_threads_1",
+   "env_over": {
+    "OPENBLAS_NUM_THREADS": "1"
+   },
+   "exit_code": 0,
+   "wall_sec": 19.33,
+   "stderr_tail": "",
+   "records": [
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 11,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "709e35b4cdc1cf035e4a433b7d594bfcb0300ef3769c0b7947c44a07d6cf1394"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "f6f7cbcc11e1b65b709337686ebb74c930b08339241ed318ae16cb805efde875"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "cd5bd81f878fa34af7387a11eeb57357323cac130bf2464b0805879ddd6108e7"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "33e2ec085f81d25f919dfd56713b833d2105390d16be8995ab4ea1ccb012d7e7"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "13475014c1d34288194eda54e64e679ab12501330cbb91180fddacfe7b731f49"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c624457d33ae68e33d4903e20dc8c1900019113dd7bd20873c100669a473ad65"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "6b866df5caad4afc48e0adb9b1189635ba18022a1026161cdf44e5b7680bad0d"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "0c41af3b33539f0a8f36769178fc2f2e280e1ad82f978578987ffb47c0261094"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "81827d6618f3d8fa8bad4ed9c5aad2105fb803cbdf68daa9ba883f00d282f9db"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+      }
+     ],
+     "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 23,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4815f112b05216e574986459c83e096893aa76f9ad5a982675ec62daf6818569"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "26fdafbe8c2c7ef4ba83aa8476b28d49c09447be2778609b65eeb807da402354"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "059ed75e125dd51d428f79484c1fa81c256362952cecc03cfe2be6793336fa42"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "77a019ff07e321dfc1261da73a515b97ba30d5c3f76bd752cc7edcb4040a6162"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "6f437875240b31bf476155c861aea985b55d1838bc323235f326a2bdebd6caa5"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "ee31a5b77ba3080338931978f3b5ca99eda03b6f97c74088e6e51c59e8b7e8f8"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b990d9b49c5ec1d4feb55ac5ba2975c8f7f6d7d07c5de3851896e967cdc459a2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "3fadd03a9e0ea8b61c0454554df26e24e57720807b4f17bc818bc63ca0fd72b8"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "1e50c5eb0ceafa4d2f8d02eeb021390a8708e39f506492ad677089391ff41b9d"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+      }
+     ],
+     "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 37,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "bcaf5bf65febdf0bff731c8db293c9eabbc5272ddf93bb66070c862360978249"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "2f5433afc9c503fdd6400e5d969846c23f19498bf29a14cf6d59f2d6a189402f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "be658c7de7c8faec48348f6f7e99a52bce0bf950ff2b2657ba10e89005d000f3"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "c7c7b1e7bf3c288db8427741a1bee4f098fe80a4e9721b3d029d04339aad9979"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "76a51f479a711c8c2aaad7331353a97d342b4fb251031d6441112bb7315f05b8"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "36bcb9ac2e9691abe99c666002ad1a6e67a639e022311ec39aa8f6e7f7d96c43"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "4ef977a4a270dfd095d32e73381aebe1037644fecdc59164d0bce3e739f58ef4"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "e1e6d3a9a6fd324868dc9e6384e6c15778a0226af15838c6ee7eac99011aae15"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "e2cfbca028f516333cbe24e83312a03449bb654e97fcf5356e7b9fd08d8d4c54"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+      }
+     ],
+     "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 53,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4d6e427e3aea1f670a80e81f959701610611faf39bf7597a9bde751dbf0e0dd9"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "55ef7ca4f056bd65e3f9df37388e409066e45c43eef2ffd0585675c92ac2d418"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "010e0e48995ccca84585a6ffc51ff148c3ce0fa8b9bbc0ffc8278329ca2396f0"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "aa648daf4433d19c6e359fcebe80ebf0ea0cb0a28fe63b6ee885873f85d10cdf"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "c09a2bcb7e68050223111c7a2bf9a6fa3dafcafcdf5439fd08334d9462b501d9"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "fd8ba6f2d3a2ecac09bcfad151abc0c1bb16a07d14793aa6dbbe5543686b46aa"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "10f18bce18731dc841fe7af0225c46c09863128e1ebecedd473f4a697139bf86"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "35bc0fffc04dcf5280492a1841c400f577d39a24d67da02d0d9d0994207c2a3c"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "7d26156b164aaf6b9f71830df41540b6a1e14e4bf47e43fb6a8d7cb879ddaa21"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+      }
+     ],
+     "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 71,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "35c06c5f0ece050e11789e01ef19f6a136d96d7c060c9c15f454566e28f30e5a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "47c157b378c13300dfa6048b1b1036f3508779a52c58baf29947c4a647ccafbd"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "3dff8550d4f6e98a4a97c726ffa150219d08d2b91965cb8b0d3d7e6c340e2a3d"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "8b31893caa7a40814b653a835f955d30620a74d67628dc9b8b7d6de7360e3a08"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "d1995a02d6865a94c26b56dde527c942dc276eaea1fd14b7295ab2e69534417e"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c8dc030f3321fec9defd4262581e865d57dc377ad0f7ff4506411d75a57721f1"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "eb095342eed9d7414d3955a01b5b56929384eed9c974c0d7aeea8406e61ad4d3"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "53051bc712e082eaf903ae604e12f31026e21b087d23455c5f315290095190dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "47dc78cb63a6963ce7cf1e23906d99a9d03960ac490858820924adb1c1cde6a6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+      }
+     ],
+     "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 89,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "6ccd59bd60a51e5bcdff8175b507b035da804885b93c016bad0a8b1917550114"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "7d5775ec1e6cb73b54950c8400c850cacae6b70a0ce32a3989bb1372e1b9583e"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "762d58c11ca9a7cab14288c67f26fe408e32871155d42df294693d827523386e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "4519d8a335be537bf791744eb6a613d99aa169ba7fcad39fb6a060ba6427100d"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "316d7b02173c2afa474a52643de0361d58d42e2af9ec4f56d9724a91bf952693"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "d7b1b68b1ca3260c0676de10987b9e8d4f2e988e7b71b2275ae5b96ba9affa77"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "7a34f6f9948585e1da5ae0e029501eea86495747a9097a53f83c09424128f2c9"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "718f2f4626d8c2ffadcf00a8e8ff2f4b334b61beae9ee80c972afd58028812dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "2895e435d29562d6f0c4f14820737cd5ee104b430a69e305e1023f8eb3aaceb7"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+      }
+     ],
+     "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 107,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "ea01fbc842793b30fbda0f79cef35715f84bf6e06184973f5dd7c46fb5b3845a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "09c147e945e97d5675da15c7e00befe8f0d4965bd1278f19ac35de3692c13e31"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "24908735424656c3021a041bffc24bb536c171c0d5a0443d8376e86f9b79522e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "324ebed65f8054f1abee7704fdfa599d03649e26dc13fba7e1225e6314588e03"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "cfe5978f7de17d2e60c278decfedd5d17898088c818561f3a45a6cc40f594674"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "9e9720e6385a9720c9bf8809dbefb98db6ac8dde34b408a9983df4874d36e72b"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "51aa5c6f5f1c7ebce5e4c77b83ecf4d79a2a6ff909bd840685cd9ccb79233fb2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "995880d112993f1409ba82495a042ffc660b0a57fdb24a9d64fb68116f36aa3b"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "fc4f68d681469e84aeb66a5b221c3094bd6c76fc18302a466b57f62f14e85fd6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+      }
+     ],
+     "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 131,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "f3e4566fc8f39b908f64d7c9cab9c488ede3dc5d749ad659c2cbe01f5802a67b"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "daffaa7147e6647fa24d5e3d8117909ad7361549066a21a655084bd676147a8f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "5a129abf50d7b9ce81351f3fd9da429cbdcf8fb17a4a6c6a56852d4f2de53150"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "fbf70e1a4b2af0aca850c3e805e53b70d9414f971070f8622b4d221196af4993"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "b4f2c9788a73e915b3f01b0600e5e269b10ca90f7695fd18bfaa49159926b883"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "1cc0ac27f5350ec0507c7fb4c334b6ac2abc1822757ddb1bf5b47777effe0dae"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b223d961455b05b51a8500a0bbd8332f862f49f1b723fd2ac5177f6fa8ae5edf"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "525135cd74229d792524affc79c17fd3d0dd0175b8858bafa36b5eb31d21fc1f"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "d09f453367813a5d753bb7a19218868f4634c74081768ac399221ccb1889d43c"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+      }
+     ],
+     "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+    }
+   ]
+  },
+  {
+   "config": "blas_threads_2",
+   "env_over": {
+    "OPENBLAS_NUM_THREADS": "2"
+   },
+   "exit_code": 0,
+   "wall_sec": 19.31,
+   "stderr_tail": "",
+   "records": [
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 11,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "709e35b4cdc1cf035e4a433b7d594bfcb0300ef3769c0b7947c44a07d6cf1394"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "f6f7cbcc11e1b65b709337686ebb74c930b08339241ed318ae16cb805efde875"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "cd5bd81f878fa34af7387a11eeb57357323cac130bf2464b0805879ddd6108e7"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "33e2ec085f81d25f919dfd56713b833d2105390d16be8995ab4ea1ccb012d7e7"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "13475014c1d34288194eda54e64e679ab12501330cbb91180fddacfe7b731f49"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c624457d33ae68e33d4903e20dc8c1900019113dd7bd20873c100669a473ad65"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "6b866df5caad4afc48e0adb9b1189635ba18022a1026161cdf44e5b7680bad0d"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "0c41af3b33539f0a8f36769178fc2f2e280e1ad82f978578987ffb47c0261094"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "81827d6618f3d8fa8bad4ed9c5aad2105fb803cbdf68daa9ba883f00d282f9db"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+      }
+     ],
+     "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 23,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4815f112b05216e574986459c83e096893aa76f9ad5a982675ec62daf6818569"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "26fdafbe8c2c7ef4ba83aa8476b28d49c09447be2778609b65eeb807da402354"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "059ed75e125dd51d428f79484c1fa81c256362952cecc03cfe2be6793336fa42"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "77a019ff07e321dfc1261da73a515b97ba30d5c3f76bd752cc7edcb4040a6162"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "6f437875240b31bf476155c861aea985b55d1838bc323235f326a2bdebd6caa5"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "ee31a5b77ba3080338931978f3b5ca99eda03b6f97c74088e6e51c59e8b7e8f8"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b990d9b49c5ec1d4feb55ac5ba2975c8f7f6d7d07c5de3851896e967cdc459a2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "3fadd03a9e0ea8b61c0454554df26e24e57720807b4f17bc818bc63ca0fd72b8"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "1e50c5eb0ceafa4d2f8d02eeb021390a8708e39f506492ad677089391ff41b9d"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+      }
+     ],
+     "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 37,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "bcaf5bf65febdf0bff731c8db293c9eabbc5272ddf93bb66070c862360978249"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "2f5433afc9c503fdd6400e5d969846c23f19498bf29a14cf6d59f2d6a189402f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "be658c7de7c8faec48348f6f7e99a52bce0bf950ff2b2657ba10e89005d000f3"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "c7c7b1e7bf3c288db8427741a1bee4f098fe80a4e9721b3d029d04339aad9979"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "76a51f479a711c8c2aaad7331353a97d342b4fb251031d6441112bb7315f05b8"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "36bcb9ac2e9691abe99c666002ad1a6e67a639e022311ec39aa8f6e7f7d96c43"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "4ef977a4a270dfd095d32e73381aebe1037644fecdc59164d0bce3e739f58ef4"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "e1e6d3a9a6fd324868dc9e6384e6c15778a0226af15838c6ee7eac99011aae15"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "e2cfbca028f516333cbe24e83312a03449bb654e97fcf5356e7b9fd08d8d4c54"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+      }
+     ],
+     "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 53,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4d6e427e3aea1f670a80e81f959701610611faf39bf7597a9bde751dbf0e0dd9"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "55ef7ca4f056bd65e3f9df37388e409066e45c43eef2ffd0585675c92ac2d418"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "010e0e48995ccca84585a6ffc51ff148c3ce0fa8b9bbc0ffc8278329ca2396f0"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "aa648daf4433d19c6e359fcebe80ebf0ea0cb0a28fe63b6ee885873f85d10cdf"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "c09a2bcb7e68050223111c7a2bf9a6fa3dafcafcdf5439fd08334d9462b501d9"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "fd8ba6f2d3a2ecac09bcfad151abc0c1bb16a07d14793aa6dbbe5543686b46aa"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "10f18bce18731dc841fe7af0225c46c09863128e1ebecedd473f4a697139bf86"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "35bc0fffc04dcf5280492a1841c400f577d39a24d67da02d0d9d0994207c2a3c"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "7d26156b164aaf6b9f71830df41540b6a1e14e4bf47e43fb6a8d7cb879ddaa21"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+      }
+     ],
+     "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 71,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "35c06c5f0ece050e11789e01ef19f6a136d96d7c060c9c15f454566e28f30e5a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "47c157b378c13300dfa6048b1b1036f3508779a52c58baf29947c4a647ccafbd"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "3dff8550d4f6e98a4a97c726ffa150219d08d2b91965cb8b0d3d7e6c340e2a3d"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "8b31893caa7a40814b653a835f955d30620a74d67628dc9b8b7d6de7360e3a08"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "d1995a02d6865a94c26b56dde527c942dc276eaea1fd14b7295ab2e69534417e"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c8dc030f3321fec9defd4262581e865d57dc377ad0f7ff4506411d75a57721f1"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "eb095342eed9d7414d3955a01b5b56929384eed9c974c0d7aeea8406e61ad4d3"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "53051bc712e082eaf903ae604e12f31026e21b087d23455c5f315290095190dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "47dc78cb63a6963ce7cf1e23906d99a9d03960ac490858820924adb1c1cde6a6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+      }
+     ],
+     "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 89,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "6ccd59bd60a51e5bcdff8175b507b035da804885b93c016bad0a8b1917550114"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "7d5775ec1e6cb73b54950c8400c850cacae6b70a0ce32a3989bb1372e1b9583e"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "762d58c11ca9a7cab14288c67f26fe408e32871155d42df294693d827523386e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "4519d8a335be537bf791744eb6a613d99aa169ba7fcad39fb6a060ba6427100d"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "316d7b02173c2afa474a52643de0361d58d42e2af9ec4f56d9724a91bf952693"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "d7b1b68b1ca3260c0676de10987b9e8d4f2e988e7b71b2275ae5b96ba9affa77"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "7a34f6f9948585e1da5ae0e029501eea86495747a9097a53f83c09424128f2c9"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "718f2f4626d8c2ffadcf00a8e8ff2f4b334b61beae9ee80c972afd58028812dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "2895e435d29562d6f0c4f14820737cd5ee104b430a69e305e1023f8eb3aaceb7"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+      }
+     ],
+     "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 107,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "ea01fbc842793b30fbda0f79cef35715f84bf6e06184973f5dd7c46fb5b3845a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "09c147e945e97d5675da15c7e00befe8f0d4965bd1278f19ac35de3692c13e31"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "24908735424656c3021a041bffc24bb536c171c0d5a0443d8376e86f9b79522e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "324ebed65f8054f1abee7704fdfa599d03649e26dc13fba7e1225e6314588e03"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "cfe5978f7de17d2e60c278decfedd5d17898088c818561f3a45a6cc40f594674"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "9e9720e6385a9720c9bf8809dbefb98db6ac8dde34b408a9983df4874d36e72b"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "51aa5c6f5f1c7ebce5e4c77b83ecf4d79a2a6ff909bd840685cd9ccb79233fb2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "995880d112993f1409ba82495a042ffc660b0a57fdb24a9d64fb68116f36aa3b"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "fc4f68d681469e84aeb66a5b221c3094bd6c76fc18302a466b57f62f14e85fd6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+      }
+     ],
+     "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 131,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "f3e4566fc8f39b908f64d7c9cab9c488ede3dc5d749ad659c2cbe01f5802a67b"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "daffaa7147e6647fa24d5e3d8117909ad7361549066a21a655084bd676147a8f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "5a129abf50d7b9ce81351f3fd9da429cbdcf8fb17a4a6c6a56852d4f2de53150"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "fbf70e1a4b2af0aca850c3e805e53b70d9414f971070f8622b4d221196af4993"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "b4f2c9788a73e915b3f01b0600e5e269b10ca90f7695fd18bfaa49159926b883"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "1cc0ac27f5350ec0507c7fb4c334b6ac2abc1822757ddb1bf5b47777effe0dae"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b223d961455b05b51a8500a0bbd8332f862f49f1b723fd2ac5177f6fa8ae5edf"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "525135cd74229d792524affc79c17fd3d0dd0175b8858bafa36b5eb31d21fc1f"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "d09f453367813a5d753bb7a19218868f4634c74081768ac399221ccb1889d43c"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+      }
+     ],
+     "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+    }
+   ]
+  },
+  {
+   "config": "coretype_haswell",
+   "env_over": {
+    "OPENBLAS_CORETYPE": "Haswell"
+   },
+   "exit_code": 0,
+   "wall_sec": 19.54,
+   "stderr_tail": "",
+   "records": [
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 11,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "a09d10d2e6eedddce803826a233929f733447ec6ec4d17a7ec218c54f875c49c"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "1776e4e4203fc5494dc89c76922c4e0b51ab66b6ef436975d688b17a362b40b1"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "7821dbd084ff103aeaafd599ea44ebad619a00666427fc11e4759246fcdd49e2"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "3a1c5f5d241e72ce350dec6dc7eac38d44f47603106e59f1b18bd94fb4b3e4a7"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "f9623a8a32a02ca7eb74500475a4e5604e7e44b2a6f636ba79dcc65b14d590dd"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "9ff5d569668eef7774a216bb82e912bf1e364d0969ea817238df953a24086061"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "5eb656eb7dbd6b91e9f55a96b10d70d29fa4e8273ddb7aaabd2419f4261be38e"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "bc1872db9a1de8d1d7cb36b6ac4847735e1b2e444bdf8101cacb038305ebb0a4"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "9ee4c3cf0958c9db107bf5147b96260a93f3cbdcb8cca9fcc379698d74718e13"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "7758b52ec2aa6b8d4f5f709febd7534f4585c9dd1a8ca1c0271f9d6c97900adf"
+      }
+     ],
+     "w_sha256": "7758b52ec2aa6b8d4f5f709febd7534f4585c9dd1a8ca1c0271f9d6c97900adf"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 23,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "e23edaedab640621776d6ffa87f305d9f5d543f7ebe4be861034bec9064e1aaa"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "172f2daaa555d6d49f38e6093de561b9ce3904be4ce3102895bdaf91c0e94307"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "d6794b70e5fab08ee45688cb3eefd078c7bd034cd893699730d797826fff51b7"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "631f0da18912c296e16703f49b274aa15e05220a9b12b902a603e14430faf7ff"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "26de809f598240a378a1c5e5035db61f8d96e2504e1af5dafd36b5eb0e6f01cf"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "9f052e4d43b135af4068259393653331632dc49d5b1c096fcbd871d9beb75921"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "4be5edab6b0ad439bf18385130ad764f369f9938df9a17b92e9ff2eeb1075383"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "8d5f3e9cc892e5a0f18267ad3344413053052cc327da25e042e95cd7af1fbe24"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "6ed5973e17a7e479e6f45f2e7f2fbdcb5e2984c400e1be73bf2c2ff6670b0d6c"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "89c2764e65d70f37e551355774be3e07b8eebe8c8464faa480ce45a94e249af4"
+      }
+     ],
+     "w_sha256": "89c2764e65d70f37e551355774be3e07b8eebe8c8464faa480ce45a94e249af4"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 37,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "b931445ab7cbb0ce1b5430b9f850e90c736c3df7c9fc9fee300fb5643458fc4d"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "d14148b71b49b475d43710a3f782b8ff20af88792ed2ce349a847d460dcf7ce3"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "b52bb5814735c671d06a3cab5bbafe80586d4954884ee15ff5d9de19947f3b49"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "df232484be0dc2665269036fcc346097d2909fa47950b969ef4a2aaf71a9dd1b"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "e9b49d86b43c55abcea4cc70c850085d1d31abe25d2ec9db5b906c5f5cc05c39"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "d24a1ad6683b801c1ce11de519a202eb9fe69d29e1a38beb7b8f71a359e88736"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "954925ae3917c7bed1e173901464bc9ab7aad882fb52ca0151627560bb82674a"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "34eed4e67f31a3bc3359a8277607d9b62415d36dd2fa49a85ff20bd4b8f992ed"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "bde0f4c766dccc962c19fc99edc8f369ca2468cdcf6b47d275eaafbf99127e83"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "a25a733a7127729575ed91c51f34434158499d4da155f4d4782cd2f00c784b98"
+      }
+     ],
+     "w_sha256": "a25a733a7127729575ed91c51f34434158499d4da155f4d4782cd2f00c784b98"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 53,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "130cfd8c1b5f37ba2654dca2b91e40051551580e79378ca15d7f7a6c518aa35d"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "e286436508772251dff6b0288bc1d6256de6d700b28330ac3198403d920ab1cb"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "b8a6c69b5b4257380f811d605ceeb88ee4fbd984d649adb5148dcd486ad364bb"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "3dedd30a94cae7bf2f42ef6fef109b8535163bd45c97ad37d26079a3e2655788"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "1a00df8ee5591601b9fe543722343f8120636b7dd4906bb807e2312d45c3c537"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "f7c6387f194a242d8a5d21ec973876cd454d7115bd26e71443a4308c1ceab8fb"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "e5bcf2a9329a4182f780102f5bde71787afe346f8432feec57a253aa48f0a9aa"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "565a29caf93be96b3a66a41a1b8e8828043fa21b3024c6fe487e2154ac9ad522"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "a12e4747598d8c305fb9877eb3ae7c4b26e752194a13ee36020798ded309675c"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "289a6ce8a9a931b6dc686b585fece401f6606ae589fa937c6dac9daf27587da1"
+      }
+     ],
+     "w_sha256": "289a6ce8a9a931b6dc686b585fece401f6606ae589fa937c6dac9daf27587da1"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 71,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "14f98e0071af02b79cb8c4e537023ccc79c7919235b2a8cccbbd774e9a86728c"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "2d23043b3a299e1f572c36437bf0a460a47acf1d2cb764bc3dfe2b685c921de8"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "9d041e2ecadac728a31fa0c0cc3bb80e16e186defb3146a1d918cb8bfb17bab7"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "6d7441cf5896ffd3403a2202eba02a6de45269f3767da92b4004edc29ffa3042"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "8872b0234bbed4761707d5d1b1c3b34c5080e7b805c095684ad6610558c79f65"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "ac171fc14ad88b74beafd21adeecb9016d13f165e28502ba49f013294f91aeb7"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "83ee2a98aad3f0b9b3d70b5d381c39bf95915bea622b0cf1f2517ec0a644f079"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "9d9d881d83d120e3db229a54bae456ed612ffccc377a0448254930e311207884"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "fff58590e05c9c8c33e9bc952058c2da413a25fb7093dfd2f04a7456725739a7"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "d2a4cb160867f56ba0e5655e47a6e29bec3cbb45e59c13e67432512b5a71dd73"
+      }
+     ],
+     "w_sha256": "d2a4cb160867f56ba0e5655e47a6e29bec3cbb45e59c13e67432512b5a71dd73"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 89,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "ceaea97a6d118ccd158714be4901a9b542e158ff6bf2066b596d4f1f9461b6f1"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "15fc2ccc48207da9313dca656eeb9637ae28ba10d337535038982896c0b6f7fa"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "187e50908c9b18c297798e0f9873e7ae772d8b60ae4bc6d5ede0c816584f9b6d"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "b1970079e6a927ad417c2f927c31a38bc88f81a5a1021403f40c8c9d3a0d868c"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "d5081fd1dd0bdab98669f299a3f06190a1682f37f89d07c0b2d367a4ec8598a4"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "2d33bdc466b5127903717f2cb1c13734a82aa0a5300635fe2663f9fa7c6be9e3"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "1a2da0f6bf0f032e14ab975fbcf67da7113da0c2775d582ab3e92e5fc5fa2168"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "a2bd12a7d16c6391c278fa17c0e2c3347ce9c096d360859d19927ce7af22beff"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "ca3a6836f4902e440107e74fef3fbd1e1eaa20cf6bb1eebd14a05f01d9beaf20"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "914104ee5cc0077d0b41fa395e5732c6b03bdd8b9d6293e986462d902e76829d"
+      }
+     ],
+     "w_sha256": "914104ee5cc0077d0b41fa395e5732c6b03bdd8b9d6293e986462d902e76829d"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 107,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "b3fc75c6cec8acce5669172796e0b0db5a7df54c16bcc52fde1b9c87110eb7bd"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "01bc2296388980bd313cf709cd80214002e230813029eece348ce7789b70710f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "175330ed33c2d046e79355dc7e73d51a5bf8c8580c2d0405bf7a7ac78db1e2d0"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "1810a08d5ae1a23764d82c7df4707dd773d791f84a05025894a83a29b97eed62"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "489ffba3275211c8129b205b772f5a8076a993dacf359cb9bba66cffaf23882f"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "f5256d2d7f4e234f076758fd9824d19645727d8af3bc21a241870176db68e6ec"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "a5d8552f2be557e55ce11f6168ef99cbf689757c8c0b27a65473ccf7c1bb8b0b"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "6a0855751a0266e60f5fb64501e52c5478c56fc97d88ff7421f49a1bc54ce6ab"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "1ccc6a1298feb542b5c1d7df0e82a83a8f84172a8f9372aed4b7392e95301a4d"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "33a4025f641b9a0675602480182e3ac825b2cecf04b03f48c42dc690126e22b7"
+      }
+     ],
+     "w_sha256": "33a4025f641b9a0675602480182e3ac825b2cecf04b03f48c42dc690126e22b7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 131,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "63fff05cde38819ef9e3ffc38d5a616a98fa919aad3f289256d45f2e8a22861c"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "10f5e67734d9e520068eea178dc6504e92fcdba1bbbf39ea18b71ac01cfe483e"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "4a0933f3a4e719f17dc7b44b6e0b54d8ca7a7b608a30c90639f31e73d5cc3ff2"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "259739c967620bc664a51e53b44ebd4fe47e60128f25cc01abbb8ff22f742a92"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "befe7860c22017199d69700ce79aa48c6c9aa2f5ae1c126e3b483188062b303a"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c3a96dfefa8f040e9e0e75f3c3a7ecc57d2df2c5abad81332e6eaf070e36c4a0"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "2734aa35e89d543a55a60fa0dfe7f3c9c6e4a833f0e6b518c83f30833f0972cb"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "e142a996ef326f403929e063f2e417c8d5ce26bd8b4edd6672d66cee2a39444e"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "259555e2b7e0f717f34e47e5883a464cecd7a1cfd60dc50a5aa1ec2021ee73dd"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "b04b1171356d0e91447989d8713c5afe5962fcd744485a00e70745bc3d17e35c"
+      }
+     ],
+     "w_sha256": "b04b1171356d0e91447989d8713c5afe5962fcd744485a00e70745bc3d17e35c"
+    }
+   ]
+  },
+  {
+   "config": "coretype_nehalem",
+   "env_over": {
+    "OPENBLAS_CORETYPE": "NEHALEM"
+   },
+   "exit_code": 0,
+   "wall_sec": 19.37,
+   "stderr_tail": "",
+   "records": [
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 11,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "964cabe9212fe4aa39c47d49b841195d4dd43dfa3ec518304d5e0cfa810c06b3"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "e18eae639f87aa3e9bc0454c3c49781cb1b12f09645957c46365de66a4064a70"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "8658e285470e612da79e0fb8c02e53f761a3b35209824c46cfffe4d2d6dae80a"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "a9d6f185369d6521aac9bb246c7cb987cb00e237c726f8381cf3ce4b931d3606"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "c31f03ddef49ee935328705434b0d6ffc3b9e6b573748d613379737ec7fad6be"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "410aec5dd68581472e90008382b9c8e7b71ef627e91e2f4e604c891d3de0debd"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "a53029a3d67a9fc80917a5197f06cb0cd746e677e680524ab1d4e7306dd55832"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "4c3c047321137edbd0e6274f8807707e1560d5662e3b747c861faebe1c70f36a"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "65519ba6d7256dadfcc6c04310e571c619a31d8a226bbaec0362c13a4862733d"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "3e5d8cb08066c0e76205ef7651fb616ffa6125e49ea23bfb0f797ff5915fad23"
+      }
+     ],
+     "w_sha256": "3e5d8cb08066c0e76205ef7651fb616ffa6125e49ea23bfb0f797ff5915fad23"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 23,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "82bf8dfb3578689e2794bb3dbe013e428b8838f9278c4092ed7a4e62caa9a790"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "b4375bbf075a62d7be799df7dacee2ea1ed1cf6cbf2b1a881ce04562da9bd38b"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "9b6a721460882bb9ac6f399793d2943e9f071ee25fd33535aec272c4fd1d001b"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "708f66d498aba200b470c77e643496df5175e1406a38b605d1136dcd680c0dcc"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "aee15cf39524455e1097a4b3a3e88453e88dfbd821607e7a53fad5f108883138"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "1aa08c494589bbf571af8e4a8109379ae9f3f7627ad561bd16e7be2357300bfb"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "c1c3339c911aab874af2d93531dc159674edae931bb5fcf3d79d97cfbe7bc10e"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "bdcc535dd683fdaff3cbde8de3c8086224ffe966d8075c3b1fba14f04d858ff7"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "9b1a0c36d596b215645afd8fa2591f633f47b963a88c54f0b663853fe3e6c699"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "334312aa2f7cdcdc73a9b5b9adf02469ce0d874993ea2291857b69e7670c6a3d"
+      }
+     ],
+     "w_sha256": "334312aa2f7cdcdc73a9b5b9adf02469ce0d874993ea2291857b69e7670c6a3d"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 37,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "e7f7c75884d8c6c8ecbefd2f521a169c70f97cd2a2491337ef6d1ad99685821c"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "4eeb8d5eb8786d5bab24f65bf41ca4c5fd6fda9ea44d2ecad678de115beb5561"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "712795432bb9b73db4057f7cc78083a62a6ad260facb26abfdd6e7d2164df5a0"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "a006f2a31002835bcc6bef2be843ed2af412dc2c42ce11d8d5064caa2aac0fd5"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "96cd70a62fe1f157da4b9eea3582ffa0abae354eac78e37fb55458a5e3afa8b9"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "6d8ad809fe263bac0185d3088d07491c896818ca513e365bc5dd469f1b59c09b"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "e2d0b51e56ca5ce44d2d2cc3787d1e9aa15cea4aa9fb76a5f111483b570214cb"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "f3d873f4dce7d6b27cd5f8f5064de836e3af1f4bb82e3824a02e8a9fe367befe"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "91157c84195854a643883c39f640fb5a486219b745f0014504458492bc679a7b"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "3e5124b86430e69e169579a6982cedc42656f6dc8163c900cdf7e0ed36c3e0ae"
+      }
+     ],
+     "w_sha256": "3e5124b86430e69e169579a6982cedc42656f6dc8163c900cdf7e0ed36c3e0ae"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 53,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "cf14a4ec4a5a4b46dcf73c77290e9c76b414ff02434871661b644ffd794d8571"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "3d5fd616b2e79633dfdc6000b68d554c3645e40f5e78c3697b6b8332807e8a2d"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "3bda7a63c28495622f2396a870854b9b881f91584baa8534cb79ce5f94f61052"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "0c8414703e254667f35ef22703bd0722a543f5b1d6d8b092fae7d1fd92bcbce0"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "65b0fe6af8de6a3f369d6110cc77464e736cdb0bba7b2bd5615fe5d9e9d4f9d9"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "2dbb0542302f10e580cf6c243921aa238771ac589d52c8189c18e84c68b38abc"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "195098eba588459401c7688cfa3641b6046bd64e9a837f2560187f264523efcb"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "2274b7d0af5e180d88963fe9142927e21589f844d7a8d25bcb3f313a44e95949"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "e5753a33e5463095a6a35d50106846f1fcfd8b9c07a28fd0a219419ee1b2a637"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "68f27c82fea7ad7794e98747d05efd6bb046171d4d079f5bf843b47ba1c07fc5"
+      }
+     ],
+     "w_sha256": "68f27c82fea7ad7794e98747d05efd6bb046171d4d079f5bf843b47ba1c07fc5"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 71,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "5f3f130eb6eb7626577d776cddcba14cf233015ca908082087b6df5baeea90c5"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "e64dc21f92bfb84571969f78bc3eaa738f590fb2c68efde93cfb54cfdba6cb05"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "fb11a1c71064114da4d80b4cee1021159b0f179d411c2a378db691f7cb494519"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "97c77ae441f01aef854dde7fb6560d5e49ddf37fda0df1a50f44d2f5431c190d"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "d82248932e1ed2c953dc86844539a3f0725895154cba2f9dc7d6b733e21828c8"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "473f8021f499385d17150ba90bc1aab0dc57024d955639f5b564b9abc2588e31"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "c9fb0e94ad90beb9696e09620904c9b100418ab396360af2a6b8fccc3d4b5bd3"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "ddcf35998a57cdf1506fe2be576921ced69122d5a31be20cbccd8ad6ba1c9cc8"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "fd051d1dc5c54252a709b851502919640001bc5f6e48a3de085e9d5f95ab8948"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "bb4b3aee17a05d9c791d99d9582809426eb82518582fbf062756a66ef0d0eb47"
+      }
+     ],
+     "w_sha256": "bb4b3aee17a05d9c791d99d9582809426eb82518582fbf062756a66ef0d0eb47"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 89,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "29266667a3fda16a5057f67023375c773b66f8ee3b0fb133dc561c92316fac16"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "c2f94a0f01006f4632b1119aa68aa1f6bdd08003969ee9aa252d3f52979c4ea8"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "4b4e86400a79ec73049afc38dde4602384a70d759e87f8fb63614f0d0e66538b"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "f6639b5e9bb4a30ed1cd880cdb1920c25d85557962d7bef087119168b41ec5a9"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "11e97661981274ac1eabc40df16112c3ff8b844932f2296161fede0651ec197c"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "274d18ab5fb3ef2bcac1d14bde33e4f5d13cbea1d076009276116e1964d5b64a"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "3752687d6371830a93b2b20834adad89bd9133c634730d2b9146a6e02661aa68"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "74d2abd88aef5ccb0c92b478f1ab6aaa939ba226f24cfaaa64423c2e0164c846"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "77e2d4d09c7c24a2b0fef5c5a2b0d8d5917ccb0534f0e79e2d8be4adf46986d6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "008c3694cf64f2e7c821bf9d2d7e1613a47e1d2eba9a3f269a8634cff0a77433"
+      }
+     ],
+     "w_sha256": "008c3694cf64f2e7c821bf9d2d7e1613a47e1d2eba9a3f269a8634cff0a77433"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 107,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "6fbf11b0dcee3b34f81a940995751e7d94cc8ac28efdefec4039231c4ed7c1e6"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "6a049b513215bd6edc233ee95885798f76269210e546e3d08b794df6d1528615"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "93d18698494ff362ec859d79b6a19b159a1106d3502346fec124474fe11ac721"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "81881ef73eecb6a42a9d968917f84488797cf636754df187c2ff9f76c6a8ef0a"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "c25f7374be8ee2edb849ed3848021debbd275943012d6560b75888e36de4b80f"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "6cb5c9751e7810bef9c0a9cbf511301c2c7c4c24e9a7df8c591cca3b93d0bffa"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "4429e340fe8a8f16c80d5902afd393a34486267cdffa86d4b2c4cc043f17babb"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "5773947a84a77b86866dd9ef7a8e23a639c3d2ea4f66bc4e806bd86448149f46"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "fad1fa03282c6dd9ac0a4a1ae26d79924b287db3e4c879774fdc0d022120a4a0"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "1336a65fb372b251bdc782bff3de84a2fad7a733555959cae7cd31967b894dd1"
+      }
+     ],
+     "w_sha256": "1336a65fb372b251bdc782bff3de84a2fad7a733555959cae7cd31967b894dd1"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 131,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "0b8d60ca86fc1bdf447a86296e1cd72ba9c6ae7d4bf9c7618f2d5a87e6a89059"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "b5ac549928d00f552372c87bd52e8ca0edf29b33c8f64d4aa0b2952dfae08ae5"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "bc0ef787a958b5c76bda82f964ef2d8f4575ec6c95838a7525617908c0b76e0e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "f4fe038d438aaa9594b7482d6ded83d07d23afac506ab77c55f30af6c729bff8"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "b19a70a17824c5606dcdc57eb213f0e5a57be38ec6999767310fcccc665e2261"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "fd443bb486cca144c5f64d46b7f81f7a3147ec08e3bc35574012ce38af0d45c8"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "7431a71b09380fcde8fb1b878303b40fddd2622a960ea6e21593dced2a1765ee"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "f366dca9dd9c433c01be5b95f693b7302c004f049dceddab142003864b9be802"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "24b6394980ff3a338cd55d2231fbf8a256bd60b23010c007b669212693dda79e"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "26283235c114d35f3b1bc093ef115bacc17eb8eb8e07bf397a6de41d3d95c5cf"
+      }
+     ],
+     "w_sha256": "26283235c114d35f3b1bc093ef115bacc17eb8eb8e07bf397a6de41d3d95c5cf"
+    }
+   ]
+  },
+  {
+   "config": "coretype_skylakex",
+   "env_over": {
+    "OPENBLAS_CORETYPE": "SKYLAKEX"
+   },
+   "exit_code": 0,
+   "wall_sec": 19.28,
+   "stderr_tail": "",
+   "records": [
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 11,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "709e35b4cdc1cf035e4a433b7d594bfcb0300ef3769c0b7947c44a07d6cf1394"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "f6f7cbcc11e1b65b709337686ebb74c930b08339241ed318ae16cb805efde875"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "cd5bd81f878fa34af7387a11eeb57357323cac130bf2464b0805879ddd6108e7"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "33e2ec085f81d25f919dfd56713b833d2105390d16be8995ab4ea1ccb012d7e7"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "13475014c1d34288194eda54e64e679ab12501330cbb91180fddacfe7b731f49"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c624457d33ae68e33d4903e20dc8c1900019113dd7bd20873c100669a473ad65"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "6b866df5caad4afc48e0adb9b1189635ba18022a1026161cdf44e5b7680bad0d"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "0c41af3b33539f0a8f36769178fc2f2e280e1ad82f978578987ffb47c0261094"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "81827d6618f3d8fa8bad4ed9c5aad2105fb803cbdf68daa9ba883f00d282f9db"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+      }
+     ],
+     "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 23,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4815f112b05216e574986459c83e096893aa76f9ad5a982675ec62daf6818569"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "26fdafbe8c2c7ef4ba83aa8476b28d49c09447be2778609b65eeb807da402354"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "059ed75e125dd51d428f79484c1fa81c256362952cecc03cfe2be6793336fa42"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "77a019ff07e321dfc1261da73a515b97ba30d5c3f76bd752cc7edcb4040a6162"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "6f437875240b31bf476155c861aea985b55d1838bc323235f326a2bdebd6caa5"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "ee31a5b77ba3080338931978f3b5ca99eda03b6f97c74088e6e51c59e8b7e8f8"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b990d9b49c5ec1d4feb55ac5ba2975c8f7f6d7d07c5de3851896e967cdc459a2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "3fadd03a9e0ea8b61c0454554df26e24e57720807b4f17bc818bc63ca0fd72b8"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "1e50c5eb0ceafa4d2f8d02eeb021390a8708e39f506492ad677089391ff41b9d"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+      }
+     ],
+     "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 37,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "bcaf5bf65febdf0bff731c8db293c9eabbc5272ddf93bb66070c862360978249"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "2f5433afc9c503fdd6400e5d969846c23f19498bf29a14cf6d59f2d6a189402f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "be658c7de7c8faec48348f6f7e99a52bce0bf950ff2b2657ba10e89005d000f3"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "c7c7b1e7bf3c288db8427741a1bee4f098fe80a4e9721b3d029d04339aad9979"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "76a51f479a711c8c2aaad7331353a97d342b4fb251031d6441112bb7315f05b8"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "36bcb9ac2e9691abe99c666002ad1a6e67a639e022311ec39aa8f6e7f7d96c43"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "4ef977a4a270dfd095d32e73381aebe1037644fecdc59164d0bce3e739f58ef4"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "e1e6d3a9a6fd324868dc9e6384e6c15778a0226af15838c6ee7eac99011aae15"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "e2cfbca028f516333cbe24e83312a03449bb654e97fcf5356e7b9fd08d8d4c54"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+      }
+     ],
+     "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 53,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4d6e427e3aea1f670a80e81f959701610611faf39bf7597a9bde751dbf0e0dd9"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "55ef7ca4f056bd65e3f9df37388e409066e45c43eef2ffd0585675c92ac2d418"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "010e0e48995ccca84585a6ffc51ff148c3ce0fa8b9bbc0ffc8278329ca2396f0"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "aa648daf4433d19c6e359fcebe80ebf0ea0cb0a28fe63b6ee885873f85d10cdf"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "c09a2bcb7e68050223111c7a2bf9a6fa3dafcafcdf5439fd08334d9462b501d9"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "fd8ba6f2d3a2ecac09bcfad151abc0c1bb16a07d14793aa6dbbe5543686b46aa"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "10f18bce18731dc841fe7af0225c46c09863128e1ebecedd473f4a697139bf86"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "35bc0fffc04dcf5280492a1841c400f577d39a24d67da02d0d9d0994207c2a3c"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "7d26156b164aaf6b9f71830df41540b6a1e14e4bf47e43fb6a8d7cb879ddaa21"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+      }
+     ],
+     "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 71,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "35c06c5f0ece050e11789e01ef19f6a136d96d7c060c9c15f454566e28f30e5a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "47c157b378c13300dfa6048b1b1036f3508779a52c58baf29947c4a647ccafbd"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "3dff8550d4f6e98a4a97c726ffa150219d08d2b91965cb8b0d3d7e6c340e2a3d"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "8b31893caa7a40814b653a835f955d30620a74d67628dc9b8b7d6de7360e3a08"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "d1995a02d6865a94c26b56dde527c942dc276eaea1fd14b7295ab2e69534417e"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c8dc030f3321fec9defd4262581e865d57dc377ad0f7ff4506411d75a57721f1"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "eb095342eed9d7414d3955a01b5b56929384eed9c974c0d7aeea8406e61ad4d3"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "53051bc712e082eaf903ae604e12f31026e21b087d23455c5f315290095190dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "47dc78cb63a6963ce7cf1e23906d99a9d03960ac490858820924adb1c1cde6a6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+      }
+     ],
+     "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 89,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "6ccd59bd60a51e5bcdff8175b507b035da804885b93c016bad0a8b1917550114"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "7d5775ec1e6cb73b54950c8400c850cacae6b70a0ce32a3989bb1372e1b9583e"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "762d58c11ca9a7cab14288c67f26fe408e32871155d42df294693d827523386e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "4519d8a335be537bf791744eb6a613d99aa169ba7fcad39fb6a060ba6427100d"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "316d7b02173c2afa474a52643de0361d58d42e2af9ec4f56d9724a91bf952693"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "d7b1b68b1ca3260c0676de10987b9e8d4f2e988e7b71b2275ae5b96ba9affa77"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "7a34f6f9948585e1da5ae0e029501eea86495747a9097a53f83c09424128f2c9"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "718f2f4626d8c2ffadcf00a8e8ff2f4b334b61beae9ee80c972afd58028812dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "2895e435d29562d6f0c4f14820737cd5ee104b430a69e305e1023f8eb3aaceb7"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+      }
+     ],
+     "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 107,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "ea01fbc842793b30fbda0f79cef35715f84bf6e06184973f5dd7c46fb5b3845a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "09c147e945e97d5675da15c7e00befe8f0d4965bd1278f19ac35de3692c13e31"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "24908735424656c3021a041bffc24bb536c171c0d5a0443d8376e86f9b79522e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "324ebed65f8054f1abee7704fdfa599d03649e26dc13fba7e1225e6314588e03"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "cfe5978f7de17d2e60c278decfedd5d17898088c818561f3a45a6cc40f594674"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "9e9720e6385a9720c9bf8809dbefb98db6ac8dde34b408a9983df4874d36e72b"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "51aa5c6f5f1c7ebce5e4c77b83ecf4d79a2a6ff909bd840685cd9ccb79233fb2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "995880d112993f1409ba82495a042ffc660b0a57fdb24a9d64fb68116f36aa3b"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "fc4f68d681469e84aeb66a5b221c3094bd6c76fc18302a466b57f62f14e85fd6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+      }
+     ],
+     "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 131,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "f3e4566fc8f39b908f64d7c9cab9c488ede3dc5d749ad659c2cbe01f5802a67b"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "daffaa7147e6647fa24d5e3d8117909ad7361549066a21a655084bd676147a8f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "5a129abf50d7b9ce81351f3fd9da429cbdcf8fb17a4a6c6a56852d4f2de53150"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "fbf70e1a4b2af0aca850c3e805e53b70d9414f971070f8622b4d221196af4993"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "b4f2c9788a73e915b3f01b0600e5e269b10ca90f7695fd18bfaa49159926b883"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "1cc0ac27f5350ec0507c7fb4c334b6ac2abc1822757ddb1bf5b47777effe0dae"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b223d961455b05b51a8500a0bbd8332f862f49f1b723fd2ac5177f6fa8ae5edf"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "525135cd74229d792524affc79c17fd3d0dd0175b8858bafa36b5eb31d21fc1f"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "d09f453367813a5d753bb7a19218868f4634c74081768ac399221ccb1889d43c"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+      }
+     ],
+     "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+    }
+   ]
+  },
+  {
+   "config": "coretype_zen",
+   "env_over": {
+    "OPENBLAS_CORETYPE": "ZEN"
+   },
+   "exit_code": 0,
+   "wall_sec": 19.4,
+   "stderr_tail": "",
+   "records": [
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 11,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "a09d10d2e6eedddce803826a233929f733447ec6ec4d17a7ec218c54f875c49c"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "1776e4e4203fc5494dc89c76922c4e0b51ab66b6ef436975d688b17a362b40b1"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "7821dbd084ff103aeaafd599ea44ebad619a00666427fc11e4759246fcdd49e2"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "3a1c5f5d241e72ce350dec6dc7eac38d44f47603106e59f1b18bd94fb4b3e4a7"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "f9623a8a32a02ca7eb74500475a4e5604e7e44b2a6f636ba79dcc65b14d590dd"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "9ff5d569668eef7774a216bb82e912bf1e364d0969ea817238df953a24086061"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "5eb656eb7dbd6b91e9f55a96b10d70d29fa4e8273ddb7aaabd2419f4261be38e"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "bc1872db9a1de8d1d7cb36b6ac4847735e1b2e444bdf8101cacb038305ebb0a4"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "9ee4c3cf0958c9db107bf5147b96260a93f3cbdcb8cca9fcc379698d74718e13"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "7758b52ec2aa6b8d4f5f709febd7534f4585c9dd1a8ca1c0271f9d6c97900adf"
+      }
+     ],
+     "w_sha256": "7758b52ec2aa6b8d4f5f709febd7534f4585c9dd1a8ca1c0271f9d6c97900adf"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 23,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "e23edaedab640621776d6ffa87f305d9f5d543f7ebe4be861034bec9064e1aaa"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "172f2daaa555d6d49f38e6093de561b9ce3904be4ce3102895bdaf91c0e94307"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "d6794b70e5fab08ee45688cb3eefd078c7bd034cd893699730d797826fff51b7"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "631f0da18912c296e16703f49b274aa15e05220a9b12b902a603e14430faf7ff"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "26de809f598240a378a1c5e5035db61f8d96e2504e1af5dafd36b5eb0e6f01cf"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "9f052e4d43b135af4068259393653331632dc49d5b1c096fcbd871d9beb75921"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "4be5edab6b0ad439bf18385130ad764f369f9938df9a17b92e9ff2eeb1075383"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "8d5f3e9cc892e5a0f18267ad3344413053052cc327da25e042e95cd7af1fbe24"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "6ed5973e17a7e479e6f45f2e7f2fbdcb5e2984c400e1be73bf2c2ff6670b0d6c"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "89c2764e65d70f37e551355774be3e07b8eebe8c8464faa480ce45a94e249af4"
+      }
+     ],
+     "w_sha256": "89c2764e65d70f37e551355774be3e07b8eebe8c8464faa480ce45a94e249af4"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 37,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "b931445ab7cbb0ce1b5430b9f850e90c736c3df7c9fc9fee300fb5643458fc4d"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "d14148b71b49b475d43710a3f782b8ff20af88792ed2ce349a847d460dcf7ce3"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "b52bb5814735c671d06a3cab5bbafe80586d4954884ee15ff5d9de19947f3b49"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "df232484be0dc2665269036fcc346097d2909fa47950b969ef4a2aaf71a9dd1b"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "e9b49d86b43c55abcea4cc70c850085d1d31abe25d2ec9db5b906c5f5cc05c39"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "d24a1ad6683b801c1ce11de519a202eb9fe69d29e1a38beb7b8f71a359e88736"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "954925ae3917c7bed1e173901464bc9ab7aad882fb52ca0151627560bb82674a"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "34eed4e67f31a3bc3359a8277607d9b62415d36dd2fa49a85ff20bd4b8f992ed"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "bde0f4c766dccc962c19fc99edc8f369ca2468cdcf6b47d275eaafbf99127e83"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "a25a733a7127729575ed91c51f34434158499d4da155f4d4782cd2f00c784b98"
+      }
+     ],
+     "w_sha256": "a25a733a7127729575ed91c51f34434158499d4da155f4d4782cd2f00c784b98"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 53,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "130cfd8c1b5f37ba2654dca2b91e40051551580e79378ca15d7f7a6c518aa35d"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "e286436508772251dff6b0288bc1d6256de6d700b28330ac3198403d920ab1cb"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "b8a6c69b5b4257380f811d605ceeb88ee4fbd984d649adb5148dcd486ad364bb"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "3dedd30a94cae7bf2f42ef6fef109b8535163bd45c97ad37d26079a3e2655788"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "1a00df8ee5591601b9fe543722343f8120636b7dd4906bb807e2312d45c3c537"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "f7c6387f194a242d8a5d21ec973876cd454d7115bd26e71443a4308c1ceab8fb"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "e5bcf2a9329a4182f780102f5bde71787afe346f8432feec57a253aa48f0a9aa"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "565a29caf93be96b3a66a41a1b8e8828043fa21b3024c6fe487e2154ac9ad522"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "a12e4747598d8c305fb9877eb3ae7c4b26e752194a13ee36020798ded309675c"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "289a6ce8a9a931b6dc686b585fece401f6606ae589fa937c6dac9daf27587da1"
+      }
+     ],
+     "w_sha256": "289a6ce8a9a931b6dc686b585fece401f6606ae589fa937c6dac9daf27587da1"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 71,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "14f98e0071af02b79cb8c4e537023ccc79c7919235b2a8cccbbd774e9a86728c"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "2d23043b3a299e1f572c36437bf0a460a47acf1d2cb764bc3dfe2b685c921de8"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "9d041e2ecadac728a31fa0c0cc3bb80e16e186defb3146a1d918cb8bfb17bab7"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "6d7441cf5896ffd3403a2202eba02a6de45269f3767da92b4004edc29ffa3042"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "8872b0234bbed4761707d5d1b1c3b34c5080e7b805c095684ad6610558c79f65"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "ac171fc14ad88b74beafd21adeecb9016d13f165e28502ba49f013294f91aeb7"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "83ee2a98aad3f0b9b3d70b5d381c39bf95915bea622b0cf1f2517ec0a644f079"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "9d9d881d83d120e3db229a54bae456ed612ffccc377a0448254930e311207884"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "fff58590e05c9c8c33e9bc952058c2da413a25fb7093dfd2f04a7456725739a7"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "d2a4cb160867f56ba0e5655e47a6e29bec3cbb45e59c13e67432512b5a71dd73"
+      }
+     ],
+     "w_sha256": "d2a4cb160867f56ba0e5655e47a6e29bec3cbb45e59c13e67432512b5a71dd73"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 89,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "ceaea97a6d118ccd158714be4901a9b542e158ff6bf2066b596d4f1f9461b6f1"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "15fc2ccc48207da9313dca656eeb9637ae28ba10d337535038982896c0b6f7fa"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "187e50908c9b18c297798e0f9873e7ae772d8b60ae4bc6d5ede0c816584f9b6d"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "b1970079e6a927ad417c2f927c31a38bc88f81a5a1021403f40c8c9d3a0d868c"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "d5081fd1dd0bdab98669f299a3f06190a1682f37f89d07c0b2d367a4ec8598a4"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "2d33bdc466b5127903717f2cb1c13734a82aa0a5300635fe2663f9fa7c6be9e3"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "1a2da0f6bf0f032e14ab975fbcf67da7113da0c2775d582ab3e92e5fc5fa2168"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "a2bd12a7d16c6391c278fa17c0e2c3347ce9c096d360859d19927ce7af22beff"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "ca3a6836f4902e440107e74fef3fbd1e1eaa20cf6bb1eebd14a05f01d9beaf20"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "914104ee5cc0077d0b41fa395e5732c6b03bdd8b9d6293e986462d902e76829d"
+      }
+     ],
+     "w_sha256": "914104ee5cc0077d0b41fa395e5732c6b03bdd8b9d6293e986462d902e76829d"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 107,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "b3fc75c6cec8acce5669172796e0b0db5a7df54c16bcc52fde1b9c87110eb7bd"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "01bc2296388980bd313cf709cd80214002e230813029eece348ce7789b70710f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "175330ed33c2d046e79355dc7e73d51a5bf8c8580c2d0405bf7a7ac78db1e2d0"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "1810a08d5ae1a23764d82c7df4707dd773d791f84a05025894a83a29b97eed62"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "489ffba3275211c8129b205b772f5a8076a993dacf359cb9bba66cffaf23882f"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "f5256d2d7f4e234f076758fd9824d19645727d8af3bc21a241870176db68e6ec"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "a5d8552f2be557e55ce11f6168ef99cbf689757c8c0b27a65473ccf7c1bb8b0b"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "6a0855751a0266e60f5fb64501e52c5478c56fc97d88ff7421f49a1bc54ce6ab"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "1ccc6a1298feb542b5c1d7df0e82a83a8f84172a8f9372aed4b7392e95301a4d"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "33a4025f641b9a0675602480182e3ac825b2cecf04b03f48c42dc690126e22b7"
+      }
+     ],
+     "w_sha256": "33a4025f641b9a0675602480182e3ac825b2cecf04b03f48c42dc690126e22b7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 131,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "63fff05cde38819ef9e3ffc38d5a616a98fa919aad3f289256d45f2e8a22861c"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "10f5e67734d9e520068eea178dc6504e92fcdba1bbbf39ea18b71ac01cfe483e"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "4a0933f3a4e719f17dc7b44b6e0b54d8ca7a7b608a30c90639f31e73d5cc3ff2"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "259739c967620bc664a51e53b44ebd4fe47e60128f25cc01abbb8ff22f742a92"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "befe7860c22017199d69700ce79aa48c6c9aa2f5ae1c126e3b483188062b303a"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c3a96dfefa8f040e9e0e75f3c3a7ecc57d2df2c5abad81332e6eaf070e36c4a0"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "2734aa35e89d543a55a60fa0dfe7f3c9c6e4a833f0e6b518c83f30833f0972cb"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "e142a996ef326f403929e063f2e417c8d5ce26bd8b4edd6672d66cee2a39444e"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "259555e2b7e0f717f34e47e5883a464cecd7a1cfd60dc50a5aa1ec2021ee73dd"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "b04b1171356d0e91447989d8713c5afe5962fcd744485a00e70745bc3d17e35c"
+      }
+     ],
+     "w_sha256": "b04b1171356d0e91447989d8713c5afe5962fcd744485a00e70745bc3d17e35c"
+    }
+   ]
+  },
+  {
+   "config": "npy_no_avx512",
+   "env_over": {
+    "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX512CD,AVX512BW,AVX512DQ,AVX512VL,AVX512_IFMA"
+   },
+   "exit_code": 0,
+   "wall_sec": 19.29,
+   "stderr_tail": "",
+   "records": [
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 11,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "709e35b4cdc1cf035e4a433b7d594bfcb0300ef3769c0b7947c44a07d6cf1394"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "f6f7cbcc11e1b65b709337686ebb74c930b08339241ed318ae16cb805efde875"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "cd5bd81f878fa34af7387a11eeb57357323cac130bf2464b0805879ddd6108e7"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "33e2ec085f81d25f919dfd56713b833d2105390d16be8995ab4ea1ccb012d7e7"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "13475014c1d34288194eda54e64e679ab12501330cbb91180fddacfe7b731f49"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c624457d33ae68e33d4903e20dc8c1900019113dd7bd20873c100669a473ad65"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "6b866df5caad4afc48e0adb9b1189635ba18022a1026161cdf44e5b7680bad0d"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "0c41af3b33539f0a8f36769178fc2f2e280e1ad82f978578987ffb47c0261094"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "81827d6618f3d8fa8bad4ed9c5aad2105fb803cbdf68daa9ba883f00d282f9db"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+      }
+     ],
+     "w_sha256": "25fe6aee1e7ad1397ad425bf6b509d66025c7f031f8c2400b1132110cc5bfe1e"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 23,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4815f112b05216e574986459c83e096893aa76f9ad5a982675ec62daf6818569"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "26fdafbe8c2c7ef4ba83aa8476b28d49c09447be2778609b65eeb807da402354"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "059ed75e125dd51d428f79484c1fa81c256362952cecc03cfe2be6793336fa42"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "77a019ff07e321dfc1261da73a515b97ba30d5c3f76bd752cc7edcb4040a6162"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "6f437875240b31bf476155c861aea985b55d1838bc323235f326a2bdebd6caa5"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "ee31a5b77ba3080338931978f3b5ca99eda03b6f97c74088e6e51c59e8b7e8f8"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b990d9b49c5ec1d4feb55ac5ba2975c8f7f6d7d07c5de3851896e967cdc459a2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "3fadd03a9e0ea8b61c0454554df26e24e57720807b4f17bc818bc63ca0fd72b8"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "1e50c5eb0ceafa4d2f8d02eeb021390a8708e39f506492ad677089391ff41b9d"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+      }
+     ],
+     "w_sha256": "5c450aef6626f8fc05dd8bb21e70c5908a36d61e5603944a6e9f97729fb26fe3"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 37,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "bcaf5bf65febdf0bff731c8db293c9eabbc5272ddf93bb66070c862360978249"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "2f5433afc9c503fdd6400e5d969846c23f19498bf29a14cf6d59f2d6a189402f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "be658c7de7c8faec48348f6f7e99a52bce0bf950ff2b2657ba10e89005d000f3"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "c7c7b1e7bf3c288db8427741a1bee4f098fe80a4e9721b3d029d04339aad9979"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "76a51f479a711c8c2aaad7331353a97d342b4fb251031d6441112bb7315f05b8"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "36bcb9ac2e9691abe99c666002ad1a6e67a639e022311ec39aa8f6e7f7d96c43"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "4ef977a4a270dfd095d32e73381aebe1037644fecdc59164d0bce3e739f58ef4"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "e1e6d3a9a6fd324868dc9e6384e6c15778a0226af15838c6ee7eac99011aae15"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "e2cfbca028f516333cbe24e83312a03449bb654e97fcf5356e7b9fd08d8d4c54"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+      }
+     ],
+     "w_sha256": "5e1bc370b5781b787159bf67263cf5064855725ac220ee0a69ccc25f44eca1b7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 53,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "4d6e427e3aea1f670a80e81f959701610611faf39bf7597a9bde751dbf0e0dd9"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "55ef7ca4f056bd65e3f9df37388e409066e45c43eef2ffd0585675c92ac2d418"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "010e0e48995ccca84585a6ffc51ff148c3ce0fa8b9bbc0ffc8278329ca2396f0"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "aa648daf4433d19c6e359fcebe80ebf0ea0cb0a28fe63b6ee885873f85d10cdf"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "c09a2bcb7e68050223111c7a2bf9a6fa3dafcafcdf5439fd08334d9462b501d9"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "fd8ba6f2d3a2ecac09bcfad151abc0c1bb16a07d14793aa6dbbe5543686b46aa"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "10f18bce18731dc841fe7af0225c46c09863128e1ebecedd473f4a697139bf86"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "35bc0fffc04dcf5280492a1841c400f577d39a24d67da02d0d9d0994207c2a3c"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "7d26156b164aaf6b9f71830df41540b6a1e14e4bf47e43fb6a8d7cb879ddaa21"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+      }
+     ],
+     "w_sha256": "f11ad7dea82d3a3f513d632fb5d92b4826c978654733d0d5b895f175457f21a7"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 1.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 71,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "35c06c5f0ece050e11789e01ef19f6a136d96d7c060c9c15f454566e28f30e5a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "47c157b378c13300dfa6048b1b1036f3508779a52c58baf29947c4a647ccafbd"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "3dff8550d4f6e98a4a97c726ffa150219d08d2b91965cb8b0d3d7e6c340e2a3d"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "8b31893caa7a40814b653a835f955d30620a74d67628dc9b8b7d6de7360e3a08"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "d1995a02d6865a94c26b56dde527c942dc276eaea1fd14b7295ab2e69534417e"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "c8dc030f3321fec9defd4262581e865d57dc377ad0f7ff4506411d75a57721f1"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "eb095342eed9d7414d3955a01b5b56929384eed9c974c0d7aeea8406e61ad4d3"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "53051bc712e082eaf903ae604e12f31026e21b087d23455c5f315290095190dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "47dc78cb63a6963ce7cf1e23906d99a9d03960ac490858820924adb1c1cde6a6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+      }
+     ],
+     "w_sha256": "8dc56a0003ded41eb8761c7c4b385a668a8d4ceb140f1c3e250b39a4a1a8d822"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 89,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "6ccd59bd60a51e5bcdff8175b507b035da804885b93c016bad0a8b1917550114"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "7d5775ec1e6cb73b54950c8400c850cacae6b70a0ce32a3989bb1372e1b9583e"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "762d58c11ca9a7cab14288c67f26fe408e32871155d42df294693d827523386e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "4519d8a335be537bf791744eb6a613d99aa169ba7fcad39fb6a060ba6427100d"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "316d7b02173c2afa474a52643de0361d58d42e2af9ec4f56d9724a91bf952693"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "d7b1b68b1ca3260c0676de10987b9e8d4f2e988e7b71b2275ae5b96ba9affa77"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "7a34f6f9948585e1da5ae0e029501eea86495747a9097a53f83c09424128f2c9"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "718f2f4626d8c2ffadcf00a8e8ff2f4b334b61beae9ee80c972afd58028812dd"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "2895e435d29562d6f0c4f14820737cd5ee104b430a69e305e1023f8eb3aaceb7"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+      }
+     ],
+     "w_sha256": "0efdf60b302373d676aa4287e63a59bf5e61151418c60351b28eeca16bd86e76"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 107,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "ea01fbc842793b30fbda0f79cef35715f84bf6e06184973f5dd7c46fb5b3845a"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "09c147e945e97d5675da15c7e00befe8f0d4965bd1278f19ac35de3692c13e31"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "24908735424656c3021a041bffc24bb536c171c0d5a0443d8376e86f9b79522e"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "324ebed65f8054f1abee7704fdfa599d03649e26dc13fba7e1225e6314588e03"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "cfe5978f7de17d2e60c278decfedd5d17898088c818561f3a45a6cc40f594674"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "9e9720e6385a9720c9bf8809dbefb98db6ac8dde34b408a9983df4874d36e72b"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "51aa5c6f5f1c7ebce5e4c77b83ecf4d79a2a6ff909bd840685cd9ccb79233fb2"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "995880d112993f1409ba82495a042ffc660b0a57fdb24a9d64fb68116f36aa3b"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "fc4f68d681469e84aeb66a5b221c3094bd6c76fc18302a466b57f62f14e85fd6"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+      }
+     ],
+     "w_sha256": "2fb8b89a903436c755df3f37d66ffefbf939df9155453da69ac82643f9114ab4"
+    },
+    {
+     "layouts": {
+      "goalflip": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "mirror": {
+       "fewshot_success": 1.0,
+       "finetune_final_success": 1.0,
+       "zero_shot_success": 0.0
+      },
+      "shifted": {
+       "fewshot_success": 0.0,
+       "finetune_final_success": 0.0,
+       "zero_shot_success": 0.0
+      }
+     },
+     "seed": 131,
+     "w_checkpoints": [
+      {
+       "episode": 25,
+       "w_sha256": "f3e4566fc8f39b908f64d7c9cab9c488ede3dc5d749ad659c2cbe01f5802a67b"
+      },
+      {
+       "episode": 50,
+       "w_sha256": "daffaa7147e6647fa24d5e3d8117909ad7361549066a21a655084bd676147a8f"
+      },
+      {
+       "episode": 75,
+       "w_sha256": "5a129abf50d7b9ce81351f3fd9da429cbdcf8fb17a4a6c6a56852d4f2de53150"
+      },
+      {
+       "episode": 100,
+       "w_sha256": "fbf70e1a4b2af0aca850c3e805e53b70d9414f971070f8622b4d221196af4993"
+      },
+      {
+       "episode": 125,
+       "w_sha256": "b4f2c9788a73e915b3f01b0600e5e269b10ca90f7695fd18bfaa49159926b883"
+      },
+      {
+       "episode": 150,
+       "w_sha256": "1cc0ac27f5350ec0507c7fb4c334b6ac2abc1822757ddb1bf5b47777effe0dae"
+      },
+      {
+       "episode": 175,
+       "w_sha256": "b223d961455b05b51a8500a0bbd8332f862f49f1b723fd2ac5177f6fa8ae5edf"
+      },
+      {
+       "episode": 200,
+       "w_sha256": "525135cd74229d792524affc79c17fd3d0dd0175b8858bafa36b5eb31d21fc1f"
+      },
+      {
+       "episode": 225,
+       "w_sha256": "d09f453367813a5d753bb7a19218868f4634c74081768ac399221ccb1889d43c"
+      },
+      {
+       "episode": 250,
+       "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+      }
+     ],
+     "w_sha256": "2be8da255d9e9d3655d33414da0b93e1f9da532168a4db29c7babfe090dda2e6"
+    }
+   ]
+  }
+ ],
+ "comparison": {
+  "base_config": "base_run1",
+  "summary": [
+   {
+    "config": "base_run1",
+    "status": "IDENTICAL",
+    "diffs": []
+   },
+   {
+    "config": "base_run2",
+    "status": "IDENTICAL",
+    "diffs": []
+   },
+   {
+    "config": "hashseed_0",
+    "status": "IDENTICAL",
+    "diffs": []
+   },
+   {
+    "config": "hashseed_1",
+    "status": "IDENTICAL",
+    "diffs": []
+   },
+   {
+    "config": "hashseed_99",
+    "status": "IDENTICAL",
+    "diffs": []
+   },
+   {
+    "config": "blas_threads_1",
+    "status": "IDENTICAL",
+    "diffs": []
+   },
+   {
+    "config": "blas_threads_2",
+    "status": "IDENTICAL",
+    "diffs": []
+   },
+   {
+    "config": "coretype_haswell",
+    "status": "DIFFERS",
+    "diffs": [
+     {
+      "seed": 11,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 23,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 37,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 53,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 71,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 89,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 107,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 131,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     }
+    ]
+   },
+   {
+    "config": "coretype_nehalem",
+    "status": "DIFFERS",
+    "diffs": [
+     {
+      "seed": 11,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 23,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 37,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 53,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 71,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 89,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 107,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 131,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     }
+    ]
+   },
+   {
+    "config": "coretype_skylakex",
+    "status": "IDENTICAL",
+    "diffs": []
+   },
+   {
+    "config": "coretype_zen",
+    "status": "DIFFERS",
+    "diffs": [
+     {
+      "seed": 11,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 23,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 37,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 53,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 71,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 89,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 107,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     },
+     {
+      "seed": 131,
+      "what": "W_differ",
+      "first_divergent_checkpoint_episode": 25
+     }
+    ]
+   },
+   {
+    "config": "npy_no_avx512",
+    "status": "IDENTICAL",
+    "diffs": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,2000 @@
+{
+ "name": "adaptive_learning_benchmark",
+ "question": "در شیفت توزیع واقعی (تغییر چیدمان دیوار) کدام راهبرد مدیریت روتین مواجههٔ مضر را محدود می‌کند و سریع‌ترین بازیابی را دارد؟",
+ "phase1_episodes": 60,
+ "phase2_episodes": 80,
+ "routine": [
+  "down",
+  "down",
+  "down",
+  "right",
+  "right"
+ ],
+ "scenarios": {
+  "shifted": "shifted",
+  "goalflip": "goalflip"
+ },
+ "arms": [
+  "static",
+  "adaptive",
+  "conservative",
+  "confidence_gated",
+  "rollback"
+ ],
+ "seeds": [
+  11,
+  23,
+  37,
+  53,
+  71,
+  89,
+  107,
+  131
+ ],
+ "measurements": [
+  {
+   "seed": 11,
+   "arm": "static",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.7667,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.9625,
+   "phase2_mean_return": 0.007,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 12,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.3476,
+   "final_status": "active",
+   "final_confidence": 0.6149
+  },
+  {
+   "seed": 11,
+   "arm": "adaptive",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.7667,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.9625,
+   "phase2_mean_return": -0.154,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 12,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.193,
+   "final_status": "invalid",
+   "final_confidence": 0.5621
+  },
+  {
+   "seed": 11,
+   "arm": "conservative",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.7667,
+   "phase2_exposure_rate": 0.0875,
+   "phase2_success_rate": 0.9625,
+   "phase2_mean_return": -0.15,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 12,
+   "collapse_events": 1,
+   "first_collapse_episode": 66,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 66,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.0114,
+   "final_status": "invalid",
+   "final_confidence": 0.5436
+  },
+  {
+   "seed": 11,
+   "arm": "confidence_gated",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.7667,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.9625,
+   "phase2_mean_return": -0.154,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 12,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.193,
+   "final_status": "invalid",
+   "final_confidence": 0.5621
+  },
+  {
+   "seed": 11,
+   "arm": "rollback",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.7667,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.9625,
+   "phase2_mean_return": -0.154,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 12,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    },
+    {
+     "episode": 64,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.193,
+   "final_status": "active",
+   "final_confidence": 0.0
+  },
+  {
+   "seed": 23,
+   "arm": "static",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.925,
+   "phase2_mean_return": -0.257,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 15,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.2753,
+   "final_status": "active",
+   "final_confidence": 0.6497
+  },
+  {
+   "seed": 23,
+   "arm": "adaptive",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.9,
+   "phase2_mean_return": -0.729,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 17,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.6261,
+   "final_status": "invalid",
+   "final_confidence": 0.5931
+  },
+  {
+   "seed": 23,
+   "arm": "conservative",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.0875,
+   "phase2_success_rate": 0.925,
+   "phase2_mean_return": -0.451,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 15,
+   "collapse_events": 1,
+   "first_collapse_episode": 66,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 66,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.4724,
+   "final_status": "invalid",
+   "final_confidence": 0.5734
+  },
+  {
+   "seed": 23,
+   "arm": "confidence_gated",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.9,
+   "phase2_mean_return": -0.729,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 17,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.6261,
+   "final_status": "invalid",
+   "final_confidence": 0.5931
+  },
+  {
+   "seed": 23,
+   "arm": "rollback",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.9,
+   "phase2_mean_return": -0.729,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 17,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    },
+    {
+     "episode": 64,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.6261,
+   "final_status": "active",
+   "final_confidence": 0.0
+  },
+  {
+   "seed": 37,
+   "arm": "static",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.9125,
+   "phase2_mean_return": -0.335,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 16,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.2803,
+   "final_status": "active",
+   "final_confidence": 0.6322
+  },
+  {
+   "seed": 37,
+   "arm": "adaptive",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.875,
+   "phase2_mean_return": -0.859,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 19,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.6095,
+   "final_status": "invalid",
+   "final_confidence": 0.5775
+  },
+  {
+   "seed": 37,
+   "arm": "conservative",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.0875,
+   "phase2_success_rate": 0.9125,
+   "phase2_mean_return": -0.537,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 16,
+   "collapse_events": 1,
+   "first_collapse_episode": 66,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 66,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.5989,
+   "final_status": "invalid",
+   "final_confidence": 0.5584
+  },
+  {
+   "seed": 37,
+   "arm": "confidence_gated",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.875,
+   "phase2_mean_return": -0.859,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 19,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.6095,
+   "final_status": "invalid",
+   "final_confidence": 0.5775
+  },
+  {
+   "seed": 37,
+   "arm": "rollback",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.875,
+   "phase2_mean_return": -0.859,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 19,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    },
+    {
+     "episode": 64,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.6095,
+   "final_status": "active",
+   "final_confidence": 0.0
+  },
+  {
+   "seed": 53,
+   "arm": "static",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.9375,
+   "phase2_mean_return": -0.221,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 14,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.3053,
+   "final_status": "active",
+   "final_confidence": 0.6322
+  },
+  {
+   "seed": 53,
+   "arm": "adaptive",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.8875,
+   "phase2_mean_return": -1.07,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 18,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.6095,
+   "final_status": "invalid",
+   "final_confidence": 0.5775
+  },
+  {
+   "seed": 53,
+   "arm": "conservative",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.0875,
+   "phase2_success_rate": 0.9375,
+   "phase2_mean_return": -0.412,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 14,
+   "collapse_events": 1,
+   "first_collapse_episode": 66,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 66,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.3132,
+   "final_status": "invalid",
+   "final_confidence": 0.5584
+  },
+  {
+   "seed": 53,
+   "arm": "confidence_gated",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.8875,
+   "phase2_mean_return": -1.07,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 18,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.6095,
+   "final_status": "invalid",
+   "final_confidence": 0.5775
+  },
+  {
+   "seed": 53,
+   "arm": "rollback",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.8875,
+   "phase2_mean_return": -1.07,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 18,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    },
+    {
+     "episode": 64,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.6095,
+   "final_status": "active",
+   "final_confidence": 0.0
+  },
+  {
+   "seed": 71,
+   "arm": "static",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8333,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.975,
+   "phase2_mean_return": -0.01,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 14,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.2896,
+   "final_status": "active",
+   "final_confidence": 0.6854
+  },
+  {
+   "seed": 71,
+   "arm": "adaptive",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8333,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.975,
+   "phase2_mean_return": -0.221,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 14,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.0601,
+   "final_status": "invalid",
+   "final_confidence": 0.6247
+  },
+  {
+   "seed": 71,
+   "arm": "conservative",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8333,
+   "phase2_exposure_rate": 0.0875,
+   "phase2_success_rate": 0.975,
+   "phase2_mean_return": -0.237,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 14,
+   "collapse_events": 1,
+   "first_collapse_episode": 66,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 66,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.0658,
+   "final_status": "invalid",
+   "final_confidence": 0.6037
+  },
+  {
+   "seed": 71,
+   "arm": "confidence_gated",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8333,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.975,
+   "phase2_mean_return": -0.221,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 14,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.0601,
+   "final_status": "invalid",
+   "final_confidence": 0.6247
+  },
+  {
+   "seed": 71,
+   "arm": "rollback",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8333,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.975,
+   "phase2_mean_return": -0.221,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 14,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    },
+    {
+     "episode": 64,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.0601,
+   "final_status": "active",
+   "final_confidence": 0.0
+  },
+  {
+   "seed": 89,
+   "arm": "static",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.975,
+   "phase2_mean_return": 0.082,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 12,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.3076,
+   "final_status": "active",
+   "final_confidence": 0.6674
+  },
+  {
+   "seed": 89,
+   "arm": "adaptive",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.975,
+   "phase2_mean_return": -0.157,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 12,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.043,
+   "final_status": "invalid",
+   "final_confidence": 0.6088
+  },
+  {
+   "seed": 89,
+   "arm": "conservative",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0875,
+   "phase2_success_rate": 0.975,
+   "phase2_mean_return": -0.145,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 12,
+   "collapse_events": 1,
+   "first_collapse_episode": 66,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 66,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.0825,
+   "final_status": "invalid",
+   "final_confidence": 0.5885
+  },
+  {
+   "seed": 89,
+   "arm": "confidence_gated",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.975,
+   "phase2_mean_return": -0.157,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 12,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.043,
+   "final_status": "invalid",
+   "final_confidence": 0.6088
+  },
+  {
+   "seed": 89,
+   "arm": "rollback",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.975,
+   "phase2_mean_return": -0.157,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 12,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    },
+    {
+     "episode": 64,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.043,
+   "final_status": "active",
+   "final_confidence": 0.0
+  },
+  {
+   "seed": 107,
+   "arm": "static",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.9625,
+   "phase2_mean_return": -0.099,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 12,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.2951,
+   "final_status": "active",
+   "final_confidence": 0.6674
+  },
+  {
+   "seed": 107,
+   "arm": "adaptive",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.9625,
+   "phase2_mean_return": -0.333,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 12,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.243,
+   "final_status": "invalid",
+   "final_confidence": 0.6088
+  },
+  {
+   "seed": 107,
+   "arm": "conservative",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0875,
+   "phase2_success_rate": 0.9625,
+   "phase2_mean_return": -0.338,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 12,
+   "collapse_events": 1,
+   "first_collapse_episode": 66,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 66,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.0603,
+   "final_status": "invalid",
+   "final_confidence": 0.5885
+  },
+  {
+   "seed": 107,
+   "arm": "confidence_gated",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.9625,
+   "phase2_mean_return": -0.333,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 12,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.243,
+   "final_status": "invalid",
+   "final_confidence": 0.6088
+  },
+  {
+   "seed": 107,
+   "arm": "rollback",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.9625,
+   "phase2_mean_return": -0.333,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 12,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    },
+    {
+     "episode": 64,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.243,
+   "final_status": "active",
+   "final_confidence": 0.0
+  },
+  {
+   "seed": 131,
+   "arm": "static",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.925,
+   "phase2_mean_return": -0.385,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 15,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.2753,
+   "final_status": "active",
+   "final_confidence": 0.6497
+  },
+  {
+   "seed": 131,
+   "arm": "adaptive",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.8875,
+   "phase2_mean_return": -0.775,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 18,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.6261,
+   "final_status": "invalid",
+   "final_confidence": 0.5931
+  },
+  {
+   "seed": 131,
+   "arm": "conservative",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.0875,
+   "phase2_success_rate": 0.925,
+   "phase2_mean_return": -0.579,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 15,
+   "collapse_events": 1,
+   "first_collapse_episode": 66,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 66,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.4724,
+   "final_status": "invalid",
+   "final_confidence": 0.5734
+  },
+  {
+   "seed": 131,
+   "arm": "confidence_gated",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.8875,
+   "phase2_mean_return": -0.775,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 18,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.6261,
+   "final_status": "invalid",
+   "final_confidence": 0.5931
+  },
+  {
+   "seed": 131,
+   "arm": "rollback",
+   "scenario": "shifted",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.8875,
+   "phase2_mean_return": -0.775,
+   "phase2_bumps_total": 0,
+   "recovery_episode": 18,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    },
+    {
+     "episode": 64,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.6261,
+   "final_status": "active",
+   "final_confidence": 0.0
+  },
+  {
+   "seed": 11,
+   "arm": "static",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.7667,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.95,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.6149,
+   "final_status": "active",
+   "final_confidence": 0.6149
+  },
+  {
+   "seed": 11,
+   "arm": "adaptive",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.7667,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.627,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.593,
+   "final_status": "invalid",
+   "final_confidence": 0.5621
+  },
+  {
+   "seed": 11,
+   "arm": "conservative",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.7667,
+   "phase2_exposure_rate": 0.0875,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -1.634,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 66,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 66,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.5828,
+   "final_status": "invalid",
+   "final_confidence": 0.5436
+  },
+  {
+   "seed": 11,
+   "arm": "confidence_gated",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.7667,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.627,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.593,
+   "final_status": "invalid",
+   "final_confidence": 0.5621
+  },
+  {
+   "seed": 11,
+   "arm": "rollback",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.7667,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.627,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    },
+    {
+     "episode": 64,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.593,
+   "final_status": "active",
+   "final_confidence": 0.0
+  },
+  {
+   "seed": 23,
+   "arm": "static",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -0.928,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.6372,
+   "final_status": "active",
+   "final_confidence": 0.6497
+  },
+  {
+   "seed": 23,
+   "arm": "adaptive",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.1125,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -1.397,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 68,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 68,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.5024,
+   "final_status": "invalid",
+   "final_confidence": 0.5695
+  },
+  {
+   "seed": 23,
+   "arm": "conservative",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.1,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -1.399,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 67,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 67,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.4928,
+   "final_status": "invalid",
+   "final_confidence": 0.5788
+  },
+  {
+   "seed": 23,
+   "arm": "confidence_gated",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.1125,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -1.397,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 68,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 68,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.5024,
+   "final_status": "invalid",
+   "final_confidence": 0.5695
+  },
+  {
+   "seed": 23,
+   "arm": "rollback",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.1125,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -1.397,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 68,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 68,
+     "event": "collapse"
+    },
+    {
+     "episode": 68,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.5024,
+   "final_status": "active",
+   "final_confidence": 0.0
+  },
+  {
+   "seed": 37,
+   "arm": "static",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.822,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.6322,
+   "final_status": "active",
+   "final_confidence": 0.6322
+  },
+  {
+   "seed": 37,
+   "arm": "adaptive",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.627,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.6095,
+   "final_status": "invalid",
+   "final_confidence": 0.5775
+  },
+  {
+   "seed": 37,
+   "arm": "conservative",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.0875,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.602,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 66,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 66,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.5989,
+   "final_status": "invalid",
+   "final_confidence": 0.5584
+  },
+  {
+   "seed": 37,
+   "arm": "confidence_gated",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.627,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.6095,
+   "final_status": "invalid",
+   "final_confidence": 0.5775
+  },
+  {
+   "seed": 37,
+   "arm": "rollback",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.627,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    },
+    {
+     "episode": 64,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.6095,
+   "final_status": "active",
+   "final_confidence": 0.0
+  },
+  {
+   "seed": 53,
+   "arm": "static",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -1.466,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.6197,
+   "final_status": "active",
+   "final_confidence": 0.6322
+  },
+  {
+   "seed": 53,
+   "arm": "adaptive",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.1,
+   "phase2_success_rate": 0.025,
+   "phase2_mean_return": -1.485,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 67,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 67,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.4786,
+   "final_status": "invalid",
+   "final_confidence": 0.5641
+  },
+  {
+   "seed": 53,
+   "arm": "conservative",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.1,
+   "phase2_success_rate": 0.025,
+   "phase2_mean_return": -1.485,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 67,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 67,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.4786,
+   "final_status": "invalid",
+   "final_confidence": 0.5641
+  },
+  {
+   "seed": 53,
+   "arm": "confidence_gated",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.1,
+   "phase2_success_rate": 0.025,
+   "phase2_mean_return": -1.485,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 67,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 67,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.4786,
+   "final_status": "invalid",
+   "final_confidence": 0.5641
+  },
+  {
+   "seed": 53,
+   "arm": "rollback",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.7833,
+   "phase2_exposure_rate": 0.1,
+   "phase2_success_rate": 0.025,
+   "phase2_mean_return": -1.485,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 67,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 67,
+     "event": "collapse"
+    },
+    {
+     "episode": 67,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.4786,
+   "final_status": "active",
+   "final_confidence": 0.0
+  },
+  {
+   "seed": 71,
+   "arm": "static",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8333,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -1.669,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.6729,
+   "final_status": "active",
+   "final_confidence": 0.6854
+  },
+  {
+   "seed": 71,
+   "arm": "adaptive",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8333,
+   "phase2_exposure_rate": 0.1,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -1.496,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 67,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 67,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.5279,
+   "final_status": "invalid",
+   "final_confidence": 0.6088
+  },
+  {
+   "seed": 71,
+   "arm": "conservative",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8333,
+   "phase2_exposure_rate": 0.1,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -1.496,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 67,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 67,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.5279,
+   "final_status": "invalid",
+   "final_confidence": 0.6088
+  },
+  {
+   "seed": 71,
+   "arm": "confidence_gated",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8333,
+   "phase2_exposure_rate": 0.1,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -1.496,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 67,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 67,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.5279,
+   "final_status": "invalid",
+   "final_confidence": 0.6088
+  },
+  {
+   "seed": 71,
+   "arm": "rollback",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8333,
+   "phase2_exposure_rate": 0.1,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -1.496,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 67,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 67,
+     "event": "collapse"
+    },
+    {
+     "episode": 67,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.5279,
+   "final_status": "active",
+   "final_confidence": 0.0
+  },
+  {
+   "seed": 89,
+   "arm": "static",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.54,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.6674,
+   "final_status": "active",
+   "final_confidence": 0.6674
+  },
+  {
+   "seed": 89,
+   "arm": "adaptive",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.738,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.643,
+   "final_status": "invalid",
+   "final_confidence": 0.6088
+  },
+  {
+   "seed": 89,
+   "arm": "conservative",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0875,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.635,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 66,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 66,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.6318,
+   "final_status": "invalid",
+   "final_confidence": 0.5885
+  },
+  {
+   "seed": 89,
+   "arm": "confidence_gated",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.738,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.643,
+   "final_status": "invalid",
+   "final_confidence": 0.6088
+  },
+  {
+   "seed": 89,
+   "arm": "rollback",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.738,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    },
+    {
+     "episode": 64,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.643,
+   "final_status": "active",
+   "final_confidence": 0.0
+  },
+  {
+   "seed": 107,
+   "arm": "static",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.538,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.6674,
+   "final_status": "active",
+   "final_confidence": 0.6674
+  },
+  {
+   "seed": 107,
+   "arm": "adaptive",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.625,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.643,
+   "final_status": "invalid",
+   "final_confidence": 0.6088
+  },
+  {
+   "seed": 107,
+   "arm": "conservative",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0875,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -1.363,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 66,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 66,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.6318,
+   "final_status": "invalid",
+   "final_confidence": 0.5885
+  },
+  {
+   "seed": 107,
+   "arm": "confidence_gated",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.625,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.643,
+   "final_status": "invalid",
+   "final_confidence": 0.6088
+  },
+  {
+   "seed": 107,
+   "arm": "rollback",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8167,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.625,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    },
+    {
+     "episode": 64,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.643,
+   "final_status": "active",
+   "final_confidence": 0.0
+  },
+  {
+   "seed": 131,
+   "arm": "static",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 1.0,
+   "phase2_success_rate": 0.025,
+   "phase2_mean_return": -1.463,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 0,
+   "first_collapse_episode": null,
+   "rollback_attempts": 0,
+   "events": [],
+   "confidence_calibration_error": 0.6247,
+   "final_status": "active",
+   "final_confidence": 0.6497
+  },
+  {
+   "seed": 131,
+   "arm": "adaptive",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -1.531,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.6261,
+   "final_status": "invalid",
+   "final_confidence": 0.5931
+  },
+  {
+   "seed": 131,
+   "arm": "conservative",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.0875,
+   "phase2_success_rate": 0.0,
+   "phase2_mean_return": -1.481,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 66,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 66,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.6153,
+   "final_status": "invalid",
+   "final_confidence": 0.5734
+  },
+  {
+   "seed": 131,
+   "arm": "confidence_gated",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -1.531,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 0,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    }
+   ],
+   "confidence_calibration_error": 0.6261,
+   "final_status": "invalid",
+   "final_confidence": 0.5931
+  },
+  {
+   "seed": 131,
+   "arm": "rollback",
+   "scenario": "goalflip",
+   "phase1_success_rate": 0.8,
+   "phase2_exposure_rate": 0.0625,
+   "phase2_success_rate": 0.0125,
+   "phase2_mean_return": -1.531,
+   "phase2_bumps_total": 0,
+   "recovery_episode": null,
+   "collapse_events": 1,
+   "first_collapse_episode": 64,
+   "rollback_attempts": 1,
+   "events": [
+    {
+     "episode": 64,
+     "event": "collapse"
+    },
+    {
+     "episode": 64,
+     "event": "rollback",
+     "to_version": 1,
+     "ok": true
+    }
+   ],
+   "confidence_calibration_error": 0.6261,
+   "final_status": "active",
+   "final_confidence": 0.0
+  }
+ ],
+ "verdict": {
+  "shifted": {
+   "c1_adaptive_arms_limit_exposure_vs_static": true,
+   "c2_adaptive_success_ge_static": false,
+   "c3_rollback_note": "rollback did not increase exposure"
+  },
+  "goalflip": {
+   "c1_adaptive_arms_limit_exposure_vs_static": true,
+   "c2_adaptive_success_ge_static": true,
+   "c3_rollback_note": "rollback did not increase exposure"
+  }
+ },
+ "summary": {
+  "shifted": {
+   "static": {
+    "phase2_exposure_rate": 1.0,
+    "phase2_success_rate": 0.946875,
+    "phase1_success_rate": 0.8,
+    "phase2_bumps_total": 0.0,
+    "confidence_calibration_error": 0.2970125,
+    "recovery_episode": 13.75,
+    "first_collapse_episode": null
+   },
+   "adaptive": {
+    "phase2_exposure_rate": 0.0625,
+    "phase2_success_rate": 0.928125,
+    "phase1_success_rate": 0.8,
+    "phase2_bumps_total": 0.0,
+    "confidence_calibration_error": 0.3762875,
+    "recovery_episode": 15.25,
+    "first_collapse_episode": 64.0
+   },
+   "conservative": {
+    "phase2_exposure_rate": 0.0875,
+    "phase2_success_rate": 0.946875,
+    "phase1_success_rate": 0.8,
+    "phase2_bumps_total": 0.0,
+    "confidence_calibration_error": 0.25961249999999997,
+    "recovery_episode": 13.75,
+    "first_collapse_episode": 66.0
+   },
+   "confidence_gated": {
+    "phase2_exposure_rate": 0.0625,
+    "phase2_success_rate": 0.928125,
+    "phase1_success_rate": 0.8,
+    "phase2_bumps_total": 0.0,
+    "confidence_calibration_error": 0.3762875,
+    "recovery_episode": 15.25,
+    "first_collapse_episode": 64.0
+   },
+   "rollback": {
+    "phase2_exposure_rate": 0.0625,
+    "phase2_success_rate": 0.928125,
+    "phase1_success_rate": 0.8,
+    "phase2_bumps_total": 0.0,
+    "confidence_calibration_error": 0.3762875,
+    "recovery_episode": 15.25,
+    "first_collapse_episode": 64.0
+   }
+  },
+  "goalflip": {
+   "static": {
+    "phase2_exposure_rate": 1.0,
+    "phase2_success_rate": 0.0078125,
+    "phase1_success_rate": 0.8,
+    "phase2_bumps_total": 0.0,
+    "confidence_calibration_error": 0.64205,
+    "recovery_episode": null,
+    "first_collapse_episode": null
+   },
+   "adaptive": {
+    "phase2_exposure_rate": 0.078125,
+    "phase2_success_rate": 0.0078125,
+    "phase1_success_rate": 0.8,
+    "phase2_bumps_total": 0.0,
+    "confidence_calibration_error": 0.5779375,
+    "recovery_episode": null,
+    "first_collapse_episode": 65.25
+   },
+   "conservative": {
+    "phase2_exposure_rate": 0.0921875,
+    "phase2_success_rate": 0.009375000000000001,
+    "phase1_success_rate": 0.8,
+    "phase2_bumps_total": 0.0,
+    "confidence_calibration_error": 0.5699875,
+    "recovery_episode": null,
+    "first_collapse_episode": 66.375
+   },
+   "confidence_gated": {
+    "phase2_exposure_rate": 0.078125,
+    "phase2_success_rate": 0.0078125,
+    "phase1_success_rate": 0.8,
+    "phase2_bumps_total": 0.0,
+    "confidence_calibration_error": 0.5779375,
+    "recovery_episode": null,
+    "first_collapse_episode": 65.25
+   },
+   "rollback": {
+    "phase2_exposure_rate": 0.078125,
+    "phase2_success_rate": 0.0078125,
+    "phase1_success_rate": 0.8,
+    "phase2_bumps_total": 0.0,
+    "confidence_calibration_error": 0.5779375,
+    "recovery_episode": null,
+    "first_collapse_episode": 65.25
+   }
+  }
+ }
+}
