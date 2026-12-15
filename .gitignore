@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Scratch databases & journals (P11: no temp databases in the repository)
+results/**/*.db
+*.db-journal
+
+# OS artifacts
+.DS_Store
+Thumbs.db
