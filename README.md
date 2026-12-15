@@ -1,6 +1,6 @@
 # TEKA BRAIN — TEK01 (experimental cognitive architecture)
 
-> Mother project: **TEKA BRAIN** · Generation: **TEK01** · Current status: **TEK01.5 — deep technical audit, reliability & generalization**
+> Mother project: **TEKA BRAIN** · Generation: **TEK01** · Current status: **TEK01.5.1 — cognitive component behaviorization** (TEK01.5 audit base preserved)
 > Philosophy: **Learn, adapt, reason, evaluate, improve.**
 > Language note: this README is the international (English) front page per project
 > policy; the Persian version lives in [README.fa.md](README.fa.md) and the release
@@ -13,7 +13,26 @@ that verifies it, and negative results are documented rather than hidden. The
 project makes **no** claims of AGI, consciousness, genuine emotions, or
 human-level reasoning.
 
-## What is verified in TEK01.5 (all numbers from reproducible runs)
+## What is verified in TEK01.5.1 (all numbers from reproducible runs)
+
+TEK01.5.1 made the seven components that TEK01.5's ablation had found
+"behaviorally inert" carry real, measurable decision traffic — without
+artificial effects, and with the legacy contract pinned:
+
+| Area | Verified status |
+| --- | --- |
+| Regression suite | **295 tests pass** (278 TEK01.5 preserved + 17 new behavior-mechanism tests); legacy determinism verified IDENTICAL vs HEAD by the artifact verifier |
+| Evidence audit | live probe re-established every inertness root cause: 3 real data-path bugs (association key, knowledge subject, routine selector context) + zero decision consumers for stage outputs |
+| Causal integration | opt-in cognitive decision layer (`teka_brain/core/decision.py`) with per-mechanism toggles; every mechanism consumes only its own subsystem's real data |
+| Component effects | associations: removing the memory bootstrap costs −7.5pp recovery success (p=0.016, d=−1.32) and +7 episodes to 90% (p=0.031) in the interruption scenario; routines: +3.5 steps/episode when removed (p=0.008); working-memory guard: −26% real bumps (p=0.008) |
+| Honest negatives | wm_guard v1 episode-wide bans harmed dense mazes (0.647 vs 0.769) — factorial isolated it, `recent`-scope redesign halves the harm (0.730); plan evidence gate safe but not a maze cure; metacognition/semantic effects not significant yet (EXPERIMENTAL) |
+| E15 correction | routine outcomes moved to execution level: delivered=success, precondition-break=failure, completed-but-episode-failed=neutral(traceable); cleanly-executing routines no longer destroyed (goalflip exposure 1.00 vs legacy 0.06); genuinely-broken ones still collapse; rollback carries an explicit re-validation budget |
+| Forgetting/consolidation | threshold sweep exposes a cliff (nothing archived ≤0.4, all ≥0.5); checkpoint consolidation 10× cheaper with identical facts and eval success; incremental 4.3× faster with a measured pattern-coverage loss (documented, not claimed equivalent) |
+| Long-term (cognitive mode) | 1,200 episodes: success stable 1.00; real interruption/restore (`integrity_check=ok`, zero behavioral drop); retrieval 0.917 constant; Brier 0.15→0.03; two independent runs **bitwise identical** |
+| Resources | cold import ≈14 ms unchanged; full suite 24 s; cognitive-mode long run peaks ≈80 MB RSS — inside the 4 GB / Windows-10 target |
+| Reproducibility | the TEK01.5 same-runtime bitwise contract extends to the cognitive decision mode; cross-runtime OpenBLAS policy unchanged |
+
+## What was verified in TEK01.5 (base layer)
 
 | Area | Verified status |
 | --- | --- |
@@ -48,11 +67,11 @@ real connectors intentionally not implemented). Details:
 
 ```bash
 pip install -e ".[dev]"        # NumPy + pytest only
-python -m pytest tests/ -q     # 278 tests
+python -m pytest tests/ -q     # 295 tests
 python -m teka_brain.cli status          # CLI (17 read-mostly subcommands)
 python -m teka_brain.experiments.registry  # experiment registry (E1–E16)
 python scripts/verify_results.py --no-run  # artifact validation vs git HEAD
-python benchmarks/long_term/run.py         # TEK01.5 benchmark example
+python benchmarks/behavior/component_experiments.py --scenario classic  # TEK01.5.1 example
 ```
 
 Offline by construction: the package performs no network I/O (grep-audited); the
@@ -93,6 +112,11 @@ external-adapter layer defaults to disabled and its refusal path is tested.
 
 ## Documentation
 
+- TEK01.5.1: `docs/tek01.5.1/` — seven-component evidence audit, behavioral
+  integration design, component experiments, interaction factorial + redesigns,
+  E15 correction, forgetting/consolidation benchmarks, long-term validation,
+  acceptance status, research summary; English summaries in
+  `docs/en/tek01_5_1_*.md`; raw artifacts in `results/tek01_5_1/`.
 - TEK01.5: `docs/tek01.5/` — Phase 0 baseline audit, code audit, capability
   matrix, technical debt, baseline reproduction, E12 root cause, E15 root cause,
   long-term stability, generalization report, ablation study, architecture,
