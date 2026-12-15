@@ -1,10 +1,21 @@
 # TEK01.6 — TEKA BRAIN: Cognitive Architecture Reinforcement & Research Integration
 
-> **Status: PLANNED — spec committed as the roadmap for the next generation.**
-> Committed on 2026-12-15 from the verified TEK01.5.1 baseline (`main`).
-> As of this commit, **none of the phases below are implemented**. Implementation will
-> proceed on the dedicated `tek01.6-dev` branch, phase by phase, with focused commits,
-> controlled experiments and honest reporting. Existing baselines (TEK01.2 → TEK01.5.1),
+> **Status: IN PROGRESS — Phases 0–2 implemented and verified on `tek01.6-dev`.**
+> Spec committed on 2026-12-15 from the verified TEK01.5.1 baseline (`main`) as the
+> roadmap for the next generation. Implementation proceeds on the dedicated
+> `tek01.6-dev` branch, phase by phase, with focused commits, controlled experiments
+> and honest reporting.
+>
+> - **Phase 0 (forensic baseline)** — IMPLEMENTED AND VERIFIED
+>   (`docs/tek01.6/PHASE_00_BASELINE.md`).
+> - **Phase 1 (trust boundary, action-mask contract, weighted WM guard)** —
+>   IMPLEMENTED AND VERIFIED.
+> - **Phase 2 (cognitive arbitration engine)** — IMPLEMENTED AND VERIFIED.
+> - **Phase 3 (memory intelligence)** — IN IMPLEMENTATION.
+> - Phases 4–10 — NOT IMPLEMENTED (planned, unchanged below).
+>
+> Per-phase evidence and honest negative results live in
+> `docs/tek01.6/ACCEPTANCE_STATUS.md`. Existing baselines (TEK01.2 → TEK01.5.1),
 > their tests and their release tags remain untouched.
 
 ## Mission
