@@ -63,6 +63,19 @@
 - دسترسی GitHub در محیط اجرا در دسترس نبود (بدون gh CLI/credential/remote)؛
   همهٔ commitها به‌صورت محلی حفظ شدند؛ سناریوی انتشار: scripts/publish_github.sh
 
+### انتشار GitHub — تکمیل فاز ۱۱ (2026-12-15)
+- مخزن رسمی: `TEKAweb/TEKA-BRAIN` — https://github.com/TEKAweb/TEKA-BRAIN (خصوصی)
+- push تأییدشده با GitHub API: شاخه‌های `main`، `tek01.2-baseline`، `tek01.3-dev`،
+  `tek01.4-dev`، `tek01.4.1-dev` + تگ‌های `v0.2.0-tek01.2`، `tek01.3-release`،
+  `tek01.4-release`
+- تاریخ انتشار با `git subtree split` از زیردرخت پروژه بازساخته شد؛ هش‌های عمومی
+  با هش‌های محلی متفاوت‌اند (نقشهٔ نگاشت: `docs/23_github_publish_fa.md`)
+- اصلاحات انتشاری: ادغام commit ممیزی فاز ۱ که هنگام ادامهٔ فاز ۲–۱۲ روی `main`
+  بدون ادغام مانده بود؛ حذف ۲۱ پایگاه‌دادهٔ موقتِ بازگشته از snapshotهای مکانیکی؛
+  افزودن `LICENSE` (MIT)، `CONTRIBUTING` (FA+EN)، `.gitignore`؛ اصلاح regex
+  جست‌وجوی رمز در `publish_github.sh`
+- راستی‌آزمایی روز انتشار در خود مخزن انتشار: ۲۶۹/۲۶۹ آزمون PASS (۹٫۷s، اوج RAM ۱۰۲٫۹MB)
+
 ## 0.4.0 — TEK01.4 (2026-12-14)
 
 ### راستی‌آزمایی پایه (Phase 1)
