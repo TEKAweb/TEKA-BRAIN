@@ -1,10 +1,10 @@
-name: TEK01.5 CI
+name: TEKA BRAIN CI — TEK01.6
 
 on:
   push:
-    branches: [tek01.5-dev, main]
+    branches: [main, tek01.5-dev, tek01.6-dev]
   pull_request:
-    branches: [main, tek01.5-dev]
+    branches: [main, tek01.5-dev, tek01.6-dev]
 
 jobs:
   tests:
@@ -27,7 +27,7 @@ jobs:
         run: python scripts/secret_scan.py
       - name: Architecture boundary check
         run: python scripts/check_boundaries.py
-      - name: Full test suite (regression + reproducibility + TEK01.5 fixes)
+      - name: Full test suite (regression + reproducibility + TEK01.6 phases)
         run: python -m pytest tests/ -q
       - name: Experiment artifact validation (tracked results parse + presence)
         run: python scripts/verify_results.py --no-run --expected-diff results/tek01_4_1/tek01_4_1_resources_results.json
