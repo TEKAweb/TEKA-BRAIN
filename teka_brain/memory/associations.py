@@ -177,6 +177,21 @@ class AssociationEngine:
         cue = [(e.id, 1.0 - 0.05 * i) for i, e in enumerate(rows)]
         return self.activate(cue, spread=spread, k=k)
 
+    def retrieve_for_state(self, state: int, context: str = "",
+                           spread: int = 2, k: int = 10) -> List[Tuple[str, float]]:
+        """بازیابی با کلید ساخت‌یافتهٔ درست (ترمیم TEK01.5.1-A2).
+
+        ریشهٔ بی‌اثری (ممیزی فاز ۰): ``retrieve_from_state_key(str(state))``
+        کلید خام ``"5"`` را می‌پرسید در حالی‌که تجربه‌ها با
+        ``"<context>|s5"`` ذخیره شده‌اند — cue همیشه تهی بود. این متد کلید را
+        با همان فرمت ``EpisodicMemory.state_key`` می‌سازد تا گراف موجود
+        (که TD-17 آن را پر کرده) واقعاً بازیابی شود.
+        """
+        key = f"{context}|s{int(state)}"
+        rows = self.store.query_experiences(state_key=key, limit=20)
+        cue = [(e.id, 1.0 - 0.05 * i) for i, e in enumerate(rows)]
+        return self.activate(cue, spread=spread, k=k)
+
     # ---------- الگویابی ----------
     def frequent_pairs(self, min_support: int = 3, limit: int = 50) -> List[Dict[str, Any]]:
         """الگوهای هم‌رخدادی مکرر: یال‌هایی با support >= آستانه."""

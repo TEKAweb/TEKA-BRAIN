@@ -63,6 +63,16 @@ class SemanticMemory:
         """همهٔ ادعاهای رقیب یک (subject, predicate) - تناقض پنهان نمی‌ماند."""
         return self.query(subject=subject, predicate=predicate, include_superseded=True)
 
+    def facts_for_state(self, state: int, limit: int = 20) -> List[Dict[str, Any]]:
+        """واقعیت‌های تجمیع‌شدهٔ یک وضعیت (ترمیم TEK01.5.1-A3).
+
+        ریشهٔ بی‌اثری (ممیزی فاز ۰): KnowledgeStage با subject زمینه
+        (``gridworld:classic``) می‌پرسید در حالی‌که تثبیت با subject
+        ``state:<s>`` می‌نویسد — خروجی همیشه تهی بود. این متد پرسشِ
+        هم‌فرمت با تثبیت را استاندارد می‌کند.
+        """
+        return self.query(subject=f"state:{int(state)}", limit=limit)
+
     # ---------- تناقض ----------
     def detect_contradictions(self) -> List[Dict[str, Any]]:
         """فهرست جفت‌ادعاهای متناقض (همان subject+predicate، object متفاوت)."""

@@ -21,6 +21,7 @@ from typing import Any, Callable, Dict, List, Optional, Protocol
 import numpy as np
 
 from teka_brain.config import derive_seed
+from teka_brain.core.decision import CognitiveDecisionPolicy
 from teka_brain.core.planning import LightweightPlanner, Plan
 from teka_brain.core.routine_exec import RoutineExecutor, SYMBOL_TO_ACTION
 from teka_brain.learning.rl.agents import BaseAgent, QLearningAgent
@@ -150,7 +151,12 @@ class WorkingMemoryStage(BaseStage):
 
 
 class AssociativeStage(BaseStage):
-    """۴) بازیابی تداعی از وضعیت فعلی (گراف تداعی)."""
+    """۴) بازیابی تداعی از وضعیت فعلی (گراف تداعی).
+
+    ترمیم TEK01.5.1-A2 (ممیزی فاز ۰): کلید بازیابی با فرمت
+    ``EpisodicMemory.state_key`` ساخته می‌شود (زمینه|sN)؛ نسخهٔ قبلی کلید خام
+    ``str(state)`` را می‌پرسید و cue همیشه تهی بود.
+    """
 
     name = "associative_retrieve"
 
@@ -163,7 +169,8 @@ class AssociativeStage(BaseStage):
         if self.associations is None:
             ctx.associated = []
             return []
-        hits = self.associations.retrieve_from_state_key(str(ctx.state), k=5)
+        hits = self.associations.retrieve_for_state(int(ctx.state),
+                                                    ctx.context_name, k=5)
         ctx.associated = hits
         return hits
 
@@ -186,7 +193,12 @@ class RoutineStage(BaseStage):
 
 
 class KnowledgeStage(BaseStage):
-    """۶) بازیابی دانش معنایی مرتبط با زمینه (دیوارها/راهبرد)."""
+    """۶) بازیابی دانش معنایی مرتبط با زمینه و وضعیت جاری.
+
+    ترمیم TEK01.5.1-A3 (ممیزی فاز ۰): تثبیت واقعیت‌ها را با subject
+    ``state:<s>`` می‌نویسد؛ پرسشِ وضعیت-محور (هم‌فرمت با تثبیت) به پرسشِ
+    زمینه-محور افزوده شد (اولویت با واقعیت‌های زمینه، سقف ۵ حفظ شده).
+    """
 
     name = "knowledge_retrieve"
 
@@ -199,6 +211,7 @@ class KnowledgeStage(BaseStage):
             ctx.knowledge = []
             return []
         facts = self.semantic.query(subject=ctx.context_name)
+        facts = facts + self.semantic.facts_for_state(int(ctx.state))
         ctx.knowledge = facts[:5]
         return ctx.knowledge
 
@@ -225,9 +238,19 @@ class PlanStage(BaseStage):
 
 class ActStage(BaseStage):
     """۸) انتخاب اکشن: اولویت با برنامهٔ روتینِ اعتبارسنجی‌شده،
-    در غیاب آن یا ردِ پیش‌شرط، سیاست عامل (بازگشت امن داخل گام)."""
+    در غیاب آن یا ردِ پیش‌شرط، سیاست عامل (بازگشت امن داخل گام).
+
+    TEK01.5.1: با نصب ``decision`` (سیاست تصمیم شناختی، opt-in) گام‌های
+    policy/explore معنای واقعی می‌گیرند و خروجی مراحل شناختی وارد تصمیم
+    می‌شود؛ در غیاب آن رفتار دقیقاً legacy است.
+    """
 
     name = "act"
+
+    def __init__(self, store=None,
+                 decision: Optional[CognitiveDecisionPolicy] = None) -> None:
+        super().__init__(store)
+        self.decision = decision
 
     def _run(self, ctx: CycleContext) -> int:
         plan = ctx.plan
@@ -246,7 +269,19 @@ class ActStage(BaseStage):
                     inside = 0 <= nr < ctx.env.rows and 0 <= nc < ctx.env.cols
                     if inside and (nr, nc) not in ctx.env.walls:
                         ctx.action = a
+                        if self.decision is not None:
+                            self.decision.note_routine_step(
+                                ctx, ctx.routine_record.routine_id,
+                                len(seq), True)
                         return a
+                    if self.decision is not None:
+                        self.decision.note_routine_step(
+                            ctx, ctx.routine_record.routine_id,
+                            len(seq), False)
+        if self.decision is not None:
+            a, _trace = self.decision.decide(ctx)
+            ctx.action = a
+            return a
         a = ctx.agent.act(ctx.state, greedy=False)
         ctx.action = a
         return a
@@ -267,9 +302,19 @@ class ExecuteStage(BaseStage):
 
 
 class ObserveStage(BaseStage):
-    """۱۰) مشاهدهٔ نتیجه: ارزیابی واقعی در برابر انتظار برنامه."""
+    """۱۰) مشاهدهٔ نتیجه: ارزیابی واقعی در برابر انتظار برنامه.
+
+    TEK01.5.1: برخورد واقعی (عدم جابه‌جایی) با سیاست تصمیم شناختی در
+    حافظهٔ کاری ثبت می‌شود (ورودی سازوکار wm_guard)؛ در حالت legacy
+    هیچ ثبت جدیدی رخ نمی‌دهد.
+    """
 
     name = "observe"
+
+    def __init__(self, store=None,
+                 decision: Optional[CognitiveDecisionPolicy] = None) -> None:
+        super().__init__(store)
+        self.decision = decision
 
     def _run(self, ctx: CycleContext) -> Dict[str, Any]:
         step = ctx.step_result
@@ -280,6 +325,8 @@ class ObserveStage(BaseStage):
             expected_deviation = (i >= len(plan.chosen.steps)
                                   or plan.chosen.steps[i]
                                   != ACTION_TO_SYMBOL.get(ctx.action))
+        if self.decision is not None:
+            self.decision.record_bump(ctx)
         return {"reward": step.reward, "done": step.done,
                 "success": step.success, "plan_deviation": expected_deviation}
 
@@ -415,10 +462,12 @@ class IntegratedCognitiveLoop:
                  executor: Optional[RoutineExecutor] = None,
                  planner: Optional[LightweightPlanner] = None,
                  consolidate_fn: Optional[Callable] = None,
-                 store: Optional[MemoryStore] = None) -> None:
+                 store: Optional[MemoryStore] = None,
+                 decision: Optional[CognitiveDecisionPolicy] = None) -> None:
         self.env = env
         self.agent = agent
         self.store = store
+        self.decision = decision
         self.stage_stats = StageStats()
         self.errors: List[Dict[str, Any]] = []
         # مراحل پیش‌فرض - هر یک جایگزین‌پذیر با نصب نمونهٔ دیگر
@@ -430,15 +479,16 @@ class IntegratedCognitiveLoop:
             RoutineStage(executor, store) if executor else _NullStage("routine_select", store),
             KnowledgeStage(semantic, store),
             PlanStage(planner, store) if planner else _NullStage("plan", store),
-            ActStage(store),
+            ActStage(store, decision),
             ExecuteStage(store),
-            ObserveStage(store),
+            ObserveStage(store, decision),
             StoreStage(episodic, associations, working, store),
             LearnEvaluateStage(store),
             ConsolidateStage(consolidate_fn, store),
             MetacognitionStage(metacog, store),
         ]
         self.episodes_done = 0
+        self.episode_records: List[Dict[str, Any]] = []
 
     def replace_stage(self, name: str, stage: Stage) -> None:
         """جایگزینی صریح یک مرحله (قابلیت تعویض‌پذیری - قرارداد فاز ۴)."""
@@ -474,8 +524,15 @@ class IntegratedCognitiveLoop:
         return results
 
     def run_episode(self) -> Dict[str, Any]:
-        """یک اپیزود کامل: هر گام چرخهٔ ۱۴ مرحله‌ای (پایان اپیزود: ۱۳-۱۴)."""
+        """یک اپیزود کامل: هر گام چرخهٔ ۱۴ مرحله‌ای (پایان اپیزود: ۱۳-۱۴).
+
+        TEK01.5.1: در حالت تصمیم شناختی، ابتدا/انتهای اپیزود قرارداد
+        سیاست تصمیم اجرا می‌شود (تغذیهٔ اطمینان روتین با معناشناسی اصلاح‌شدهٔ
+        E15 + ثبت اثربخشی راهبرد فراشنویت).
+        """
         self.agent.start_episode()
+        if self.decision is not None:
+            self.decision.begin_episode()
         s = self.env.reset()
         total, success = 0.0, False
         # پیش‌بینی اپیزود از Q عامل (صادقانه: برای غیر-Q None => ۰ ثبت نمی‌شود)
@@ -502,13 +559,23 @@ class IntegratedCognitiveLoop:
                 break
         self.episodes_done += 1
         self.agent.end_episode()
+        decision_record = None
+        if self.decision is not None:
+            decision_record = self.decision.after_episode(
+                episode_idx=self.episodes_done - 1,
+                context=f"gridworld:{self.env.cfg.wall_layout}",
+                episode_success=success, episode_return=total)
         if self.store:
             self.store.record_event("loop_v2", "episode_complete", data={
                 "episode": self.episodes_done - 1, "return": round(total, 4),
                 "success": success})
-        return {"return": total, "success": success,
-                "stage_stats": self.stage_stats.to_dict(),
-                "errors": list(self.errors)}
+        out = {"return": total, "success": success,
+               "stage_stats": self.stage_stats.to_dict(),
+               "errors": list(self.errors)}
+        if decision_record is not None:
+            out["decision"] = decision_record
+            self.episode_records.append(decision_record)
+        return out
 
 
 class _NullStage(BaseStage):

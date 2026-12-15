@@ -87,15 +87,27 @@ class PlanMonitorReport:
 
 
 class LightweightPlanner:
-    """برنامه‌ریز سبک با تولید جایگزین، مقایسهٔ شواهد و پایش انحراف."""
+    """برنامه‌ریز سبک با تولید جایگزین، مقایسهٔ شواهد و پایش انحراف.
+
+    TEK01.5.1 (سازوکار meta_steering): با تزریق ``metacog``، امیدِ ریاضی
+    کاندیداهای policy/explore با نرخ موفقیت واقعی همان راهبرد (ثبت‌شدهٔ
+    درون‌حلقه‌ای) تعدیل می‌شود: adj = expected + w × (rate − 0.5)؛ با
+    shrinkage امن (فقط وقتی n ≥ min_n، اطمینان روتین هرگز دست‌نخورده —
+    زنجیرهٔ شواهد خودش را دارد). بدون metacog، رفتار دقیقاً legacy است.
+    """
+
+    META_W = 0.2
+    META_MIN_N = 5
 
     def __init__(self, registry: Optional[RoutineRegistry] = None,
                  selector: Optional[RoutineSelector] = None,
-                 *, horizon: int = 6, max_candidates: int = 3) -> None:
+                 *, horizon: int = 6, max_candidates: int = 3,
+                 metacog: Any = None) -> None:
         self.registry = registry
         self.selector = selector or RoutineSelector()
         self.horizon = horizon
         self.max_candidates = max_candidates
+        self.metacog = metacog
 
     # ---------- تجزیه ----------
     def decompose(self, env: GridWorld, state: int) -> List[Subgoal]:
@@ -172,6 +184,21 @@ class LightweightPlanner:
                              expected_success=0.1, expected_steps=0,
                              evidence={"rationale": "بدون شواهد کافی - اکتشاف"})
 
+    def _meta_adjusted(self, cand: PlanCandidate) -> Tuple[float, Optional[Dict[str, Any]]]:
+        """تعدیل فراشنویتی امید ریاضی کاندیدا (policy/explore؛ روتین مستثنی)."""
+        if self.metacog is None or cand.strategy == "routine":
+            return cand.expected_success, None
+        try:
+            eff = self.metacog.strategy_effectiveness().get(cand.strategy)
+        except Exception:  # noqa: BLE001 - فراشنویت گزینه است نه وابستگی حیاتی
+            eff = None
+        if not eff or int(eff.get("n", 0)) < self.META_MIN_N:
+            return cand.expected_success, None
+        rate = float(eff.get("success_rate", 0.5))
+        adj = cand.expected_success + self.META_W * (rate - 0.5)
+        return adj, {"meta_rate": round(rate, 4), "meta_n": int(eff["n"]),
+                     "meta_adjusted": round(adj, 4)}
+
     def generate(self, env: GridWorld, agent: BaseAgent, state: int,
                  context: str = "gridworld") -> Plan:
         """تولید جایگزین‌ها، مقایسهٔ شواهد، انتخاب شفاف."""
@@ -183,9 +210,16 @@ class LightweightPlanner:
         if cp.steps:
             cands.append(cp)
         cands.append(self._candidate_explore())
-        cands.sort(key=lambda c: -c.expected_success)
-        chosen = cands[0]
-        plan = Plan(chosen=chosen, alternatives=cands[1:self.max_candidates],
+        scored: List[Tuple[float, PlanCandidate]] = []
+        for c in cands:
+            adj, meta = self._meta_adjusted(c)
+            if meta is not None:
+                c.evidence = {**c.evidence, **meta}
+            scored.append((adj, c))
+        scored.sort(key=lambda t: -t[0])
+        chosen = scored[0][1]
+        plan = Plan(chosen=chosen,
+                    alternatives=[c for _, c in scored[1:self.max_candidates]],
                     subgoals=self.decompose(env, state),
                     decided_at=time.time())
         return plan

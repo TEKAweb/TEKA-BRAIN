@@ -134,18 +134,43 @@ class QLearningAgent(BaseAgent):
         """اکشن حریصانه با تای‌بریک قطعی (کمترین اندیس) - مبنای مشترک act و قطع واتکینز."""
         return int(np.argmax(self.Q[state]))
 
-    def act(self, state: int, greedy: bool = False) -> int:
+    def act(self, state: int, greedy: bool = False,
+            exclude: Optional["Any"] = None) -> int:
+        """انتخاب اکشن؛ greedy=True فقط در ارزیابی استفاده می‌شود.
+
+        TEK01.5.1 (سازوکار نگهبان تکرار حافظهٔ کاری): ``exclude`` مجموعه‌ای از
+        اکشن‌های ممنوع برای همین گام است (مثلاً برخوردی که همین اپیزود در همین
+        وضعیت رخ داده). وقتی ``exclude`` تهی/None باشد، مسیر اجرا و جریان RNG
+        دقیقاً همان رفتار legacy است (قرارداد بازتولیدپذیری حفظ می‌شود).
+        """
         if not (0 <= state < self.n_states):
             raise AgentError(f"حالت خارج از بازه: {state}")
+        banned = {int(a) for a in exclude} if exclude else set()
+        allowed = [a for a in range(self.n_actions) if a not in banned]
         if greedy:
             # ترمیم B2: در ارزیابی هیچ مصرفی از RNG عامل رخ نمی‌دهد.
+            if banned:
+                q = self.Q[state]
+                best_a, best_v = None, None
+                for a in allowed:          # تای‌بریک قطعی کمترین اندیس مجاز
+                    v = float(q[a])
+                    if best_v is None or v > best_v:
+                        best_a, best_v = a, v
+                if best_a is not None:
+                    return best_a
             return self.greedy_action(state)
         if self.rng.random() < self.epsilon:
+            if banned and allowed:
+                return int(allowed[self.rng.integers(0, len(allowed))])
             return int(self.rng.integers(0, self.n_actions))
         q = self.Q[state]
-        best = float(np.max(q))
-        # تای‌بریک تصادفی بین اکشن‌های برتر (تنوع اکتشاف)
-        ties = np.flatnonzero(np.isclose(q, best))
+        if banned and allowed:
+            best = float(max(q[a] for a in allowed))
+            ties = [a for a in allowed if np.isclose(q[a], best)]
+        else:
+            best = float(np.max(q))
+            # تای‌بریک تصادفی بین اکشن‌های برتر (تنوع اکتشاف)
+            ties = np.flatnonzero(np.isclose(q, best))
         return int(self.rng.choice(ties))
 
     def learn(self, s: int, a: int, r: float, s2: int, done: bool, a2: int | None = None) -> None:
