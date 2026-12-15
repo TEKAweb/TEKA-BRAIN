@@ -1,0 +1,29 @@
+{
+ "name": "resources_tek01_5",
+ "environment": {
+  "python": "3.12.16",
+  "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41",
+  "numpy": "2.1.3",
+  "blas": "scipy-openblas",
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "pythonhashseed": "<unset=random>"
+ },
+ "cold_import_sec_median": 0.015,
+ "cold_import_sec_all": [
+  0.043,
+  0.016,
+  0.015,
+  0.014,
+  0.014
+ ],
+ "cli_status_sec_median": 0.088,
+ "pytest_suite_wall_sec": 25.9,
+ "pytest_child_peak_rss_mb": 103.0,
+ "pytest_summary": "..............................................................           [100%]",
+ "tracked_files": 241,
+ "tracked_size_mb": 19.0,
+ "runtime_dependencies": [
+  "numpy>=1.22"
+ ],
+ "target_env_note": "declared target: Windows 10 / ~4 GB RAM / no GPU; all measured workloads stay under 100 MB RSS"
+}

@@ -1,0 +1,1707 @@
+{
+ "name": "generalization_benchmark",
+ "environment": {
+  "python": "3.12.16",
+  "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41",
+  "numpy": "2.1.3",
+  "blas": "scipy-openblas",
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "pythonhashseed": "<unset=random>"
+ },
+ "question": "آیا هستهٔ شناختی دانش آموخته‌شده را به وظایف واقعاً ناآشنا (چیدمان تازه، ترکیب تازه، پاداش و پویایی متفاوت) منتقل می‌کند؟",
+ "leakage_control": {
+  "pretrain_seeds": [
+   11,
+   53
+  ],
+  "eval_seeds": [
+   211,
+   229
+  ],
+  "training_layout": "classic only",
+  "note": "eval seeds and layouts/combinations are disjoint from training"
+ },
+ "variant_optimal_lengths": {
+  "ring": 16,
+  "two_rooms": 16,
+  "slalom": 16,
+  "shifted_goalflip": 8,
+  "sparse_reward": 16,
+  "slip0.1": 16
+ },
+ "arms": [
+  "random",
+  "tabular",
+  "feature",
+  "feature_partial",
+  "episodic",
+  "loop"
+ ],
+ "budgets": {
+  "zero_shot_eps": 0,
+  "fewshot_eps": 15,
+  "scratch_eps": 150,
+  "eval_episodes": 30
+ },
+ "aggregate": {
+  "random": {
+   "ring": {
+    "zero_shot": 0.3,
+    "fewshot": null,
+    "scratch": null
+   },
+   "two_rooms": {
+    "zero_shot": 0.2,
+    "fewshot": null,
+    "scratch": null
+   },
+   "slalom": {
+    "zero_shot": 0.3,
+    "fewshot": null,
+    "scratch": null
+   },
+   "shifted_goalflip": {
+    "zero_shot": 0.4833,
+    "fewshot": null,
+    "scratch": null
+   },
+   "sparse_reward": {
+    "zero_shot": 0.2167,
+    "fewshot": null,
+    "scratch": null
+   },
+   "slip0.1": {
+    "zero_shot": 0.15,
+    "fewshot": null,
+    "scratch": null
+   }
+  },
+  "tabular": {
+   "ring": {
+    "zero_shot": 1.0,
+    "fewshot": 1.0,
+    "scratch": 1.0
+   },
+   "two_rooms": {
+    "zero_shot": 0.0,
+    "fewshot": 0.25,
+    "scratch": 1.0
+   },
+   "slalom": {
+    "zero_shot": 0.0,
+    "fewshot": 0.5,
+    "scratch": 1.0
+   },
+   "shifted_goalflip": {
+    "zero_shot": 0.0,
+    "fewshot": 0.0,
+    "scratch": 1.0
+   },
+   "sparse_reward": {
+    "zero_shot": 1.0,
+    "fewshot": 1.0,
+    "scratch": 1.0
+   },
+   "slip0.1": {
+    "zero_shot": 1.0,
+    "fewshot": 1.0,
+    "scratch": 1.0
+   }
+  },
+  "feature": {
+   "ring": {
+    "zero_shot": 1.0,
+    "fewshot": 0.75,
+    "scratch": 1.0
+   },
+   "two_rooms": {
+    "zero_shot": 0.0,
+    "fewshot": 0.0,
+    "scratch": 1.0
+   },
+   "slalom": {
+    "zero_shot": 0.0,
+    "fewshot": 0.25,
+    "scratch": 1.0
+   },
+   "shifted_goalflip": {
+    "zero_shot": 0.0,
+    "fewshot": 1.0,
+    "scratch": 1.0
+   },
+   "sparse_reward": {
+    "zero_shot": 1.0,
+    "fewshot": 1.0,
+    "scratch": 1.0
+   },
+   "slip0.1": {
+    "zero_shot": 0.9833,
+    "fewshot": 0.7417,
+    "scratch": 1.0
+   }
+  },
+  "feature_partial": {
+   "ring": {
+    "zero_shot": 0.0,
+    "fewshot": 0.5,
+    "scratch": 1.0
+   },
+   "two_rooms": {
+    "zero_shot": 0.0,
+    "fewshot": 0.0,
+    "scratch": 1.0
+   },
+   "slalom": {
+    "zero_shot": 0.0,
+    "fewshot": 1.0,
+    "scratch": 1.0
+   },
+   "shifted_goalflip": {
+    "zero_shot": 0.0,
+    "fewshot": 0.75,
+    "scratch": 1.0
+   },
+   "sparse_reward": {
+    "zero_shot": 0.0,
+    "fewshot": 0.0,
+    "scratch": 1.0
+   },
+   "slip0.1": {
+    "zero_shot": 0.0,
+    "fewshot": 0.9833,
+    "scratch": 1.0
+   }
+  },
+  "episodic": {
+   "ring": {
+    "zero_shot": 1.0,
+    "fewshot": 1.0,
+    "scratch": 1.0
+   },
+   "two_rooms": {
+    "zero_shot": 0.0,
+    "fewshot": 0.75,
+    "scratch": 1.0
+   },
+   "slalom": {
+    "zero_shot": 0.0,
+    "fewshot": 1.0,
+    "scratch": 1.0
+   },
+   "shifted_goalflip": {
+    "zero_shot": 0.0,
+    "fewshot": 0.0,
+    "scratch": 1.0
+   },
+   "sparse_reward": {
+    "zero_shot": 1.0,
+    "fewshot": 1.0,
+    "scratch": 1.0
+   },
+   "slip0.1": {
+    "zero_shot": 1.0,
+    "fewshot": 1.0,
+    "scratch": 1.0
+   }
+  },
+  "loop": {
+   "ring": {
+    "zero_shot": 0.9917,
+    "fewshot": null,
+    "scratch": null
+   },
+   "two_rooms": {
+    "zero_shot": 0.9583,
+    "fewshot": null,
+    "scratch": null
+   },
+   "slalom": {
+    "zero_shot": 0.925,
+    "fewshot": null,
+    "scratch": null
+   },
+   "shifted_goalflip": {
+    "zero_shot": 0.2917,
+    "fewshot": null,
+    "scratch": null
+   },
+   "sparse_reward": {
+    "zero_shot": 1.0,
+    "fewshot": null,
+    "scratch": null
+   },
+   "slip0.1": {
+    "zero_shot": 1.0,
+    "fewshot": null,
+    "scratch": null
+   }
+  }
+ },
+ "measurements": [
+  {
+   "arm": "random",
+   "variant": "ring",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.3333333333333333,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "tabular",
+   "variant": "ring",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature",
+   "variant": "ring",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "ring",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "episodic",
+   "variant": "ring",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "loop",
+   "variant": "ring",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "random",
+   "variant": "ring",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.26666666666666666,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "tabular",
+   "variant": "ring",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature",
+   "variant": "ring",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "ring",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "episodic",
+   "variant": "ring",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "loop",
+   "variant": "ring",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.9667,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "random",
+   "variant": "two_rooms",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.2,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "tabular",
+   "variant": "two_rooms",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature",
+   "variant": "two_rooms",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "two_rooms",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "episodic",
+   "variant": "two_rooms",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "loop",
+   "variant": "two_rooms",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.9333,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "random",
+   "variant": "two_rooms",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.2,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "tabular",
+   "variant": "two_rooms",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature",
+   "variant": "two_rooms",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "two_rooms",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "episodic",
+   "variant": "two_rooms",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "loop",
+   "variant": "two_rooms",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.9667,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "random",
+   "variant": "slalom",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.36666666666666664,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "tabular",
+   "variant": "slalom",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature",
+   "variant": "slalom",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "slalom",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "episodic",
+   "variant": "slalom",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "loop",
+   "variant": "slalom",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "random",
+   "variant": "slalom",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.23333333333333334,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "tabular",
+   "variant": "slalom",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature",
+   "variant": "slalom",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "slalom",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "episodic",
+   "variant": "slalom",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "loop",
+   "variant": "slalom",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.9667,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "random",
+   "variant": "shifted_goalflip",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.36666666666666664,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "tabular",
+   "variant": "shifted_goalflip",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature",
+   "variant": "shifted_goalflip",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "shifted_goalflip",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "episodic",
+   "variant": "shifted_goalflip",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "loop",
+   "variant": "shifted_goalflip",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.4667,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "random",
+   "variant": "shifted_goalflip",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.6,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "tabular",
+   "variant": "shifted_goalflip",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature",
+   "variant": "shifted_goalflip",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "shifted_goalflip",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "episodic",
+   "variant": "shifted_goalflip",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "loop",
+   "variant": "shifted_goalflip",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.4333,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "random",
+   "variant": "sparse_reward",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.2,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "tabular",
+   "variant": "sparse_reward",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature",
+   "variant": "sparse_reward",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "sparse_reward",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "episodic",
+   "variant": "sparse_reward",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "loop",
+   "variant": "sparse_reward",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "random",
+   "variant": "sparse_reward",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.23333333333333334,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "tabular",
+   "variant": "sparse_reward",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature",
+   "variant": "sparse_reward",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "sparse_reward",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "episodic",
+   "variant": "sparse_reward",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "loop",
+   "variant": "sparse_reward",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "random",
+   "variant": "slip0.1",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.13333333333333333,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "tabular",
+   "variant": "slip0.1",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature",
+   "variant": "slip0.1",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "slip0.1",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "episodic",
+   "variant": "slip0.1",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "loop",
+   "variant": "slip0.1",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "random",
+   "variant": "slip0.1",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.16666666666666666,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "tabular",
+   "variant": "slip0.1",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature",
+   "variant": "slip0.1",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.9666666666666667,
+   "fewshot": 0.9666666666666667,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "slip0.1",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.9333333333333333,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "episodic",
+   "variant": "slip0.1",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "loop",
+   "variant": "slip0.1",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 11
+  },
+  {
+   "arm": "random",
+   "variant": "ring",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.3333333333333333,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "tabular",
+   "variant": "ring",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature",
+   "variant": "ring",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "ring",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "episodic",
+   "variant": "ring",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "loop",
+   "variant": "ring",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "random",
+   "variant": "ring",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.26666666666666666,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "tabular",
+   "variant": "ring",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature",
+   "variant": "ring",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "ring",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "episodic",
+   "variant": "ring",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "loop",
+   "variant": "ring",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "random",
+   "variant": "two_rooms",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.2,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "tabular",
+   "variant": "two_rooms",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature",
+   "variant": "two_rooms",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "two_rooms",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "episodic",
+   "variant": "two_rooms",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "loop",
+   "variant": "two_rooms",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "random",
+   "variant": "two_rooms",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.2,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "tabular",
+   "variant": "two_rooms",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature",
+   "variant": "two_rooms",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "two_rooms",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "episodic",
+   "variant": "two_rooms",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "loop",
+   "variant": "two_rooms",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.9333,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "random",
+   "variant": "slalom",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.36666666666666664,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "tabular",
+   "variant": "slalom",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature",
+   "variant": "slalom",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "slalom",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "episodic",
+   "variant": "slalom",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "loop",
+   "variant": "slalom",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.8333,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "random",
+   "variant": "slalom",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.23333333333333334,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "tabular",
+   "variant": "slalom",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature",
+   "variant": "slalom",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "slalom",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "episodic",
+   "variant": "slalom",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "loop",
+   "variant": "slalom",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.9,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "random",
+   "variant": "shifted_goalflip",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.36666666666666664,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "tabular",
+   "variant": "shifted_goalflip",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature",
+   "variant": "shifted_goalflip",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "shifted_goalflip",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "episodic",
+   "variant": "shifted_goalflip",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "loop",
+   "variant": "shifted_goalflip",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "random",
+   "variant": "shifted_goalflip",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.6,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "tabular",
+   "variant": "shifted_goalflip",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature",
+   "variant": "shifted_goalflip",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "shifted_goalflip",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "episodic",
+   "variant": "shifted_goalflip",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "loop",
+   "variant": "shifted_goalflip",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.2667,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "random",
+   "variant": "sparse_reward",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.2,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "tabular",
+   "variant": "sparse_reward",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature",
+   "variant": "sparse_reward",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "sparse_reward",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "episodic",
+   "variant": "sparse_reward",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "loop",
+   "variant": "sparse_reward",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "random",
+   "variant": "sparse_reward",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.23333333333333334,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "tabular",
+   "variant": "sparse_reward",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature",
+   "variant": "sparse_reward",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "sparse_reward",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 0.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "episodic",
+   "variant": "sparse_reward",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "loop",
+   "variant": "sparse_reward",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "random",
+   "variant": "slip0.1",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.13333333333333333,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "tabular",
+   "variant": "slip0.1",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature",
+   "variant": "slip0.1",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "slip0.1",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "episodic",
+   "variant": "slip0.1",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "loop",
+   "variant": "slip0.1",
+   "eval_seed": 211,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "random",
+   "variant": "slip0.1",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.16666666666666666,
+   "fewshot": null,
+   "scratch": null,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "tabular",
+   "variant": "slip0.1",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature",
+   "variant": "slip0.1",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.9666666666666667,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "feature_partial",
+   "variant": "slip0.1",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 0.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "episodic",
+   "variant": "slip0.1",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": 1.0,
+   "scratch": 1.0,
+   "pretrain_seed": 53
+  },
+  {
+   "arm": "loop",
+   "variant": "slip0.1",
+   "eval_seed": 229,
+   "compatible": true,
+   "zero_shot": 1.0,
+   "fewshot": null,
+   "scratch": null,
+   "note": "loop operational episodes (epsilon-greedy)",
+   "pretrain_seed": 53
+  }
+ ],
+ "wall_sec": 49.4
+}

@@ -1,0 +1,484 @@
+{
+ "name": "ablation_study",
+ "environment": {
+  "python": "3.12.16",
+  "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41",
+  "numpy": "2.1.3",
+  "blas": "scipy-openblas",
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "pythonhashseed": "<unset=random>"
+ },
+ "question": "کدام مؤلفه واقعاً عملکرد را بهبود می‌دهد؟ هر مؤلفه جدا غیرفعال می‌شود؛ همهٔ چیزهای دیگر یکسان نگه داشته می‌شود.",
+ "budgets": {
+  "train_episodes": 200,
+  "shift_episodes": 50
+ },
+ "seeds": [
+  11,
+  23,
+  37,
+  53
+ ],
+ "aggregate": {
+  "full": {
+   "train_success_rate": 0.935,
+   "episodes_to_90_median": 30,
+   "shift_recovery_success": 0.82,
+   "loop_errors_total": 0,
+   "wall_sec_mean": 14.9,
+   "experiences_mean": 7778.2
+  },
+  "no_working_memory": {
+   "train_success_rate": 0.935,
+   "episodes_to_90_median": 30,
+   "shift_recovery_success": 0.82,
+   "loop_errors_total": 0,
+   "wall_sec_mean": 15.0,
+   "experiences_mean": 7778.2
+  },
+  "no_associations": {
+   "train_success_rate": 0.935,
+   "episodes_to_90_median": 30,
+   "shift_recovery_success": 0.82,
+   "loop_errors_total": 0,
+   "wall_sec_mean": 17.45,
+   "experiences_mean": 7778.2
+  },
+  "no_semantic": {
+   "train_success_rate": 0.935,
+   "episodes_to_90_median": 30,
+   "shift_recovery_success": 0.82,
+   "loop_errors_total": 0,
+   "wall_sec_mean": 20.44,
+   "experiences_mean": 7778.2
+  },
+  "no_routines": {
+   "train_success_rate": 0.935,
+   "episodes_to_90_median": 30,
+   "shift_recovery_success": 0.82,
+   "loop_errors_total": 0,
+   "wall_sec_mean": 20.36,
+   "experiences_mean": 7778.2
+  },
+  "no_planner": {
+   "train_success_rate": 0.935,
+   "episodes_to_90_median": 30,
+   "shift_recovery_success": 0.82,
+   "loop_errors_total": 0,
+   "wall_sec_mean": 20.18,
+   "experiences_mean": 7778.2
+  },
+  "no_metacognition": {
+   "train_success_rate": 0.935,
+   "episodes_to_90_median": 30,
+   "shift_recovery_success": 0.82,
+   "loop_errors_total": 0,
+   "wall_sec_mean": 20.91,
+   "experiences_mean": 7778.2
+  },
+  "no_consolidation": {
+   "train_success_rate": 0.935,
+   "episodes_to_90_median": 30,
+   "shift_recovery_success": 0.82,
+   "loop_errors_total": 0,
+   "wall_sec_mean": 5.79,
+   "experiences_mean": 7778.2
+  },
+  "no_experience_store": {
+   "train_success_rate": 0.935,
+   "episodes_to_90_median": 30,
+   "shift_recovery_success": 0.82,
+   "loop_errors_total": 0,
+   "wall_sec_mean": 4.02,
+   "experiences_mean": 1612.8
+  }
+ },
+ "replay_pair": {
+  "no_replay_mean": 1.0,
+  "replay_mean": 1.0,
+  "per_seed": [
+   {
+    "seed": 11,
+    "no_replay_success": 1.0,
+    "replay_success": 1.0
+   },
+   {
+    "seed": 23,
+    "no_replay_success": 1.0,
+    "replay_success": 1.0
+   },
+   {
+    "seed": 37,
+    "no_replay_success": 1.0,
+    "replay_success": 1.0
+   },
+   {
+    "seed": 53,
+    "no_replay_success": 1.0,
+    "replay_success": 1.0
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "ablation": "full",
+   "seed": 11,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.74,
+   "loop_errors": 0,
+   "wall_sec": 15.52,
+   "experiences_stored": 8174
+  },
+  {
+   "ablation": "full",
+   "seed": 23,
+   "train_success_rate": 0.94,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.88,
+   "loop_errors": 0,
+   "wall_sec": 14.45,
+   "experiences_stored": 7344
+  },
+  {
+   "ablation": "full",
+   "seed": 37,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 31,
+   "shift_recovery_success": 0.8,
+   "loop_errors": 0,
+   "wall_sec": 14.66,
+   "experiences_stored": 7772
+  },
+  {
+   "ablation": "full",
+   "seed": 53,
+   "train_success_rate": 0.93,
+   "episodes_to_90": 28,
+   "shift_recovery_success": 0.86,
+   "loop_errors": 0,
+   "wall_sec": 14.99,
+   "experiences_stored": 7823
+  },
+  {
+   "ablation": "no_working_memory",
+   "seed": 11,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.74,
+   "loop_errors": 0,
+   "wall_sec": 16.2,
+   "experiences_stored": 8174
+  },
+  {
+   "ablation": "no_working_memory",
+   "seed": 23,
+   "train_success_rate": 0.94,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.88,
+   "loop_errors": 0,
+   "wall_sec": 14.23,
+   "experiences_stored": 7344
+  },
+  {
+   "ablation": "no_working_memory",
+   "seed": 37,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 31,
+   "shift_recovery_success": 0.8,
+   "loop_errors": 0,
+   "wall_sec": 14.71,
+   "experiences_stored": 7772
+  },
+  {
+   "ablation": "no_working_memory",
+   "seed": 53,
+   "train_success_rate": 0.93,
+   "episodes_to_90": 28,
+   "shift_recovery_success": 0.86,
+   "loop_errors": 0,
+   "wall_sec": 14.86,
+   "experiences_stored": 7823
+  },
+  {
+   "ablation": "no_associations",
+   "seed": 11,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.74,
+   "loop_errors": 0,
+   "wall_sec": 17.29,
+   "experiences_stored": 8174
+  },
+  {
+   "ablation": "no_associations",
+   "seed": 23,
+   "train_success_rate": 0.94,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.88,
+   "loop_errors": 0,
+   "wall_sec": 18.81,
+   "experiences_stored": 7344
+  },
+  {
+   "ablation": "no_associations",
+   "seed": 37,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 31,
+   "shift_recovery_success": 0.8,
+   "loop_errors": 0,
+   "wall_sec": 14.71,
+   "experiences_stored": 7772
+  },
+  {
+   "ablation": "no_associations",
+   "seed": 53,
+   "train_success_rate": 0.93,
+   "episodes_to_90": 28,
+   "shift_recovery_success": 0.86,
+   "loop_errors": 0,
+   "wall_sec": 19.01,
+   "experiences_stored": 7823
+  },
+  {
+   "ablation": "no_semantic",
+   "seed": 11,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.74,
+   "loop_errors": 0,
+   "wall_sec": 20.86,
+   "experiences_stored": 8174
+  },
+  {
+   "ablation": "no_semantic",
+   "seed": 23,
+   "train_success_rate": 0.94,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.88,
+   "loop_errors": 0,
+   "wall_sec": 19.95,
+   "experiences_stored": 7344
+  },
+  {
+   "ablation": "no_semantic",
+   "seed": 37,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 31,
+   "shift_recovery_success": 0.8,
+   "loop_errors": 0,
+   "wall_sec": 20.15,
+   "experiences_stored": 7772
+  },
+  {
+   "ablation": "no_semantic",
+   "seed": 53,
+   "train_success_rate": 0.93,
+   "episodes_to_90": 28,
+   "shift_recovery_success": 0.86,
+   "loop_errors": 0,
+   "wall_sec": 20.8,
+   "experiences_stored": 7823
+  },
+  {
+   "ablation": "no_routines",
+   "seed": 11,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.74,
+   "loop_errors": 0,
+   "wall_sec": 21.04,
+   "experiences_stored": 8174
+  },
+  {
+   "ablation": "no_routines",
+   "seed": 23,
+   "train_success_rate": 0.94,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.88,
+   "loop_errors": 0,
+   "wall_sec": 19.31,
+   "experiences_stored": 7344
+  },
+  {
+   "ablation": "no_routines",
+   "seed": 37,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 31,
+   "shift_recovery_success": 0.8,
+   "loop_errors": 0,
+   "wall_sec": 19.74,
+   "experiences_stored": 7772
+  },
+  {
+   "ablation": "no_routines",
+   "seed": 53,
+   "train_success_rate": 0.93,
+   "episodes_to_90": 28,
+   "shift_recovery_success": 0.86,
+   "loop_errors": 0,
+   "wall_sec": 21.36,
+   "experiences_stored": 7823
+  },
+  {
+   "ablation": "no_planner",
+   "seed": 11,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.74,
+   "loop_errors": 0,
+   "wall_sec": 20.82,
+   "experiences_stored": 8174
+  },
+  {
+   "ablation": "no_planner",
+   "seed": 23,
+   "train_success_rate": 0.94,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.88,
+   "loop_errors": 0,
+   "wall_sec": 19.87,
+   "experiences_stored": 7344
+  },
+  {
+   "ablation": "no_planner",
+   "seed": 37,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 31,
+   "shift_recovery_success": 0.8,
+   "loop_errors": 0,
+   "wall_sec": 19.55,
+   "experiences_stored": 7772
+  },
+  {
+   "ablation": "no_planner",
+   "seed": 53,
+   "train_success_rate": 0.93,
+   "episodes_to_90": 28,
+   "shift_recovery_success": 0.86,
+   "loop_errors": 0,
+   "wall_sec": 20.46,
+   "experiences_stored": 7823
+  },
+  {
+   "ablation": "no_metacognition",
+   "seed": 11,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.74,
+   "loop_errors": 0,
+   "wall_sec": 21.7,
+   "experiences_stored": 8174
+  },
+  {
+   "ablation": "no_metacognition",
+   "seed": 23,
+   "train_success_rate": 0.94,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.88,
+   "loop_errors": 0,
+   "wall_sec": 20.34,
+   "experiences_stored": 7344
+  },
+  {
+   "ablation": "no_metacognition",
+   "seed": 37,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 31,
+   "shift_recovery_success": 0.8,
+   "loop_errors": 0,
+   "wall_sec": 20.49,
+   "experiences_stored": 7772
+  },
+  {
+   "ablation": "no_metacognition",
+   "seed": 53,
+   "train_success_rate": 0.93,
+   "episodes_to_90": 28,
+   "shift_recovery_success": 0.86,
+   "loop_errors": 0,
+   "wall_sec": 21.1,
+   "experiences_stored": 7823
+  },
+  {
+   "ablation": "no_consolidation",
+   "seed": 11,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.74,
+   "loop_errors": 0,
+   "wall_sec": 6.28,
+   "experiences_stored": 8174
+  },
+  {
+   "ablation": "no_consolidation",
+   "seed": 23,
+   "train_success_rate": 0.94,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.88,
+   "loop_errors": 0,
+   "wall_sec": 5.26,
+   "experiences_stored": 7344
+  },
+  {
+   "ablation": "no_consolidation",
+   "seed": 37,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 31,
+   "shift_recovery_success": 0.8,
+   "loop_errors": 0,
+   "wall_sec": 5.83,
+   "experiences_stored": 7772
+  },
+  {
+   "ablation": "no_consolidation",
+   "seed": 53,
+   "train_success_rate": 0.93,
+   "episodes_to_90": 28,
+   "shift_recovery_success": 0.86,
+   "loop_errors": 0,
+   "wall_sec": 5.77,
+   "experiences_stored": 7823
+  },
+  {
+   "ablation": "no_experience_store",
+   "seed": 11,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.74,
+   "loop_errors": 0,
+   "wall_sec": 4.41,
+   "experiences_stored": 1900
+  },
+  {
+   "ablation": "no_experience_store",
+   "seed": 23,
+   "train_success_rate": 0.94,
+   "episodes_to_90": 30,
+   "shift_recovery_success": 0.88,
+   "loop_errors": 0,
+   "wall_sec": 3.49,
+   "experiences_stored": 1268
+  },
+  {
+   "ablation": "no_experience_store",
+   "seed": 37,
+   "train_success_rate": 0.935,
+   "episodes_to_90": 31,
+   "shift_recovery_success": 0.8,
+   "loop_errors": 0,
+   "wall_sec": 4.25,
+   "experiences_stored": 1731
+  },
+  {
+   "ablation": "no_experience_store",
+   "seed": 53,
+   "train_success_rate": 0.93,
+   "episodes_to_90": 28,
+   "shift_recovery_success": 0.86,
+   "loop_errors": 0,
+   "wall_sec": 3.91,
+   "experiences_stored": 1552
+  }
+ ]
+}
