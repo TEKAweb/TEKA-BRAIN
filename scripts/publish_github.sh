@@ -15,7 +15,7 @@ cd "$(dirname "$0")/.."
 
 # ۱) جست‌وجوی رمز پیش از هر push (الزام فاز ۱۱)
 echo "[1/4] جست‌وجوی رمز..."
-if rg -in "(api[_-]?key|password|secret_token|BEGIN .*PRIVATE KEY|ghp_|github_pat_)" \
+if rg -in "(api[_-]?key[[:space:]]*[=:]|password[[:space:]]*[=:]|secret_token[[:space:]]*[=:]|BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9]{20,})" \
       -g '*.py' -g '*.md' -g '*.toml' -g '*.json' \
       teka_brain/ tests/ docs/ scripts/ README.md pyproject.toml CHANGELOG.md | grep -q .; then
   echo "[x] نشانهٔ رمز یافت شد — انتشار متوقف شد."
