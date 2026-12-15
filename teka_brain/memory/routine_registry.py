@@ -452,18 +452,45 @@ class RoutineSelector:
 
 
 class AdaptiveRoutineManager:
-    """مدیریت تطبیقی روتین: تغذیه از نتیجه، کهنه‌شماری، تناقض‌یابی، بازگشت."""
+    """مدیریت تطبیقی روتین: تغذیه از نتیجه، کهنه‌شماری، تناقض‌یابی، بازگشت.
+
+    TEK01.5.1 (اصلاح E15 - فاز ۴): ``after_episode`` حالت اصلاح‌شده دارد —
+    وقتی ``routine_completed``/``routine_failed`` صریح داده شوند، نتیجه از
+    سطح روتین ساخته می‌شود نه سطح اپیزود: تحویل+موفقیت اپیزود → success؛
+    شکست پیش‌شرط → failure؛ «کامل ولی اپیزود ناکام» → خنثی (بدون ثبت نتیجه،
+    رویداد قابل‌ردیابی). با بدون‌آن‌ها، رفتار legacy حفظ می‌شود.
+    """
 
     def __init__(self, registry: RoutineRegistry) -> None:
         self.registry = registry
 
     def after_episode(self, *, routine_id: Optional[str], success: bool,
                       context: str, episode_idx: int,
-                      reward: Optional[float] = None) -> None:
+                      reward: Optional[float] = None,
+                      routine_completed: Optional[bool] = None,
+                      routine_failed: Optional[bool] = None) -> Optional[str]:
+        """ثبت نتیجهٔ اپیزود؛ در حالت اصلاح‌شده معناشناسی سطح-روتین اعمال می‌شود.
+
+        خروجی: معناشناسی اعمال‌شده ("success" | "failure" | "neutral" | None)
+        """
         if routine_id is None:
-            return
-        self.registry.record_outcome(routine_id, success=success, context=context,
-                                     episode_idx=episode_idx, reward=reward)
+            return None
+        if routine_completed is None and routine_failed is None:
+            self.registry.record_outcome(routine_id, success=success,
+                                         context=context, episode_idx=episode_idx,
+                                         reward=reward)
+            return "success" if success else "failure"
+        delivered = bool(routine_completed) and not bool(routine_failed) and bool(success)
+        failed = bool(routine_failed)
+        if failed:
+            self.registry.record_outcome(routine_id, success=False, context=context,
+                                         episode_idx=episode_idx, reward=reward)
+            return "failure"
+        if delivered:
+            self.registry.record_outcome(routine_id, success=True, context=context,
+                                         episode_idx=episode_idx, reward=reward)
+            return "success"
+        return "neutral"
 
     def cycle(self, current_episode: int, *, staleness_gap: int = 20
               ) -> Dict[str, Any]:
