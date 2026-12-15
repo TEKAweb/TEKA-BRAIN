@@ -375,3 +375,28 @@ def test_decision_mode_deterministic_same_seed():
                                        store=store, decision=dec)
         return [round(loop.run_episode()["return"], 6) for _ in range(15)]
     assert run_once() == run_once()
+
+
+def test_plan_evidence_gate_blocks_weak_plans():
+    parts = make_parts(seed=23)
+    store, env, agent, working, episodic, assoc, semantic, metacog, reg = parts
+    dec = make_decision(parts, CognitiveDecisionConfig(
+        wm_guard=False, assoc_prior=False, fact_guidance=False,
+        plan_min_evidence=0.5))
+    from teka_brain.core.cognitive_loop_v2 import CycleContext
+    from teka_brain.core.planning import Plan, PlanCandidate
+    s = env.reset()
+    weak = Plan(chosen=PlanCandidate(strategy="policy", steps=["down", "down"],
+                                     expected_success=0.3, expected_steps=2),
+                alternatives=[], subgoals=[])
+    c = CycleContext(env=env, agent=agent, state=s, episode_idx=0, step_idx=0)
+    c.plan = weak
+    a, tr = dec.decide(c)
+    assert tr.source in ("policy_fallback", "wm_guard_active")  # دروازه بست
+    strong = Plan(chosen=PlanCandidate(strategy="policy", steps=["down", "down"],
+                                       expected_success=0.8, expected_steps=2),
+                  alternatives=[], subgoals=[])
+    c2 = CycleContext(env=env, agent=agent, state=s, episode_idx=0, step_idx=0)
+    c2.plan = strong
+    a2, tr2 = dec.decide(c2)
+    assert tr2.source == "plan_policy_step" and a2 == 1   # دروازه باز

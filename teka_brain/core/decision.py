@@ -76,12 +76,25 @@ class CognitiveDecisionConfig:
     meta_min_n: int = 5
     # سقف تجربه‌های بازیابی‌شدهٔ تداعی برای ساخت پیشین
     assoc_k: int = 8
+    # بازطراحی بر پایهٔ شواهد فاز ۲ (نتایج منفی labyrinth): گام‌های برنامهٔ
+    # policy فقط وقتی اجرا می‌شوند که امید ریاضی کاندیدا حداقلِ این شواهد را
+    # داشته باشد؛ زیر آن، مسیر امنِ بازگشت به سیاست عامل (اکتشاف محفوظ).
+    # 0.0 = رفتار v1 اندازه‌گیری‌شده (همیشه-اجرا)؛ 0.35..0.45 = گated.
+    plan_min_evidence: float = 0.0
+    # دامنهٔ ممنوعیت نگهبان برخورد (بازطراحی فاز ۳ بر پایهٔ فکتوریل labyrinth):
+    # "episode" = v1 اندازه‌گیری‌شده — همهٔ برخوردهای همین اپیزود همان وضعیت
+    #   ممنوع می‌مانند؛ در مارپیچ متراکم انباشته و حلقهٔ اجباری می‌سازد
+    #   (موفقیت 0.41 در برابر legacy 0.77 — نتیجهٔ منفی مستند)
+    # "recent" = فقط آخرین برخوردِ هر وضعیت ممنوع است (حداکثر یک اکشن به‌ازای
+    #   وضعیت) — ارزش ضدتکرار فوری حفظ می‌شود، حلقهٔ اجباری نمی‌سازد.
+    wm_ban_scope: str = "episode"
 
     def to_dict(self) -> Dict[str, Any]:
         return {k: getattr(self, k) for k in (
             "wm_guard", "plan_execution", "assoc_prior", "fact_guidance",
             "meta_steering", "q_cold_abs", "fact_failure_confidence",
-            "meta_w", "meta_min_n", "assoc_k")}
+            "meta_w", "meta_min_n", "assoc_k", "plan_min_evidence",
+            "wm_ban_scope")}
 
 
 @dataclass
@@ -146,20 +159,37 @@ class CognitiveDecisionPolicy:
         if step.obs == ctx.state:            # برخورد: مشاهده تغییر نکرد
             self.working.push(
                 {"kind": "bump", "state": int(ctx.state), "action": int(ctx.action),
-                 "episode": int(ctx.episode_idx)},
+                 "episode": int(ctx.episode_idx), "step": int(ctx.step_idx)},
                 salience=0.9, item_id=f"bump:{ctx.episode_idx}:{ctx.step_idx}")
 
     def _wm_excluded(self, ctx: CycleContext) -> Set[int]:
-        """ممنوعیت‌های wm_guard: برخورد همین اپیزود در همین وضعیت."""
+        """ممنوعیت‌های wm_guard بر پایهٔ دامنهٔ پیکربندی.
+
+        "episode": همهٔ برخوردهای همین اپیزود در همین وضعیت (v1).
+        "recent"  : فقط آخرین برخورد هر وضعیت — بازطراحی فاز ۳؛ در مارپیچ
+                    متراکم، دامنهٔ اپیزود-کامل مجموعهٔ ممنوع را آن‌قدر بزرگ
+                    می‌کرد که نمونه‌گیری به حلقهٔ اجباری می‌افتاد.
+        """
         if not self.cfg.wm_guard:
             return set()
+        best: Dict[int, Tuple[int, int]] = {}   # state -> (step, action)
         out: Set[int] = set()
         for it in self.working.items():      # ترتیب ماندگاری نزولی
             c = it.content
-            if (isinstance(c, dict) and c.get("kind") == "bump"
+            if not (isinstance(c, dict) and c.get("kind") == "bump"
                     and c.get("state") == int(ctx.state)
                     and c.get("episode") == int(ctx.episode_idx)):
+                continue
+            if self.cfg.wm_ban_scope == "recent":
+                st_i, a_i = int(c.get("step", 0)), int(c.get("action", -1))
+                prev = best.get(int(ctx.state))
+                if prev is None or st_i > prev[0]:
+                    best[int(ctx.state)] = (st_i, a_i)
+            else:
                 out.add(int(c.get("action", -1)))
+        if self.cfg.wm_ban_scope == "recent":
+            for _s, (_st, a) in best.items():
+                out.add(a)
         return out
 
     # ---------- پیشین‌های حافظه ----------
@@ -239,8 +269,11 @@ class CognitiveDecisionPolicy:
                                      else strat)
 
         # ۲) اجرای گام برنامهٔ policy با پیش‌شرط (سازوکار plan_execution)
+        #    + دروازهٔ شواهد (بازطراحی فاز ۲): فقط وقتی کاندیدای برنامه شواهد
+        #    کافی دارد (expected_success >= plan_min_evidence)
         if (strat == "policy" and self.cfg.plan_execution and plan is not None
-                and ctx.step_idx < len(plan.chosen.steps)):
+                and ctx.step_idx < len(plan.chosen.steps)
+                and plan.chosen.expected_success >= self.cfg.plan_min_evidence):
             sym = plan.chosen.steps[ctx.step_idx]
             a = {"up": 0, "down": 1, "left": 2, "right": 3}.get(sym)
             if a is not None:
@@ -277,6 +310,8 @@ class CognitiveDecisionPolicy:
 
         # ۳) explore واقعی: نمونه‌گیری یکنواخت از مجازها (اکتشاف صادقانه)
         if (strat == "explore" and self.cfg.plan_execution
+                and plan is not None
+                and plan.chosen.expected_success >= self.cfg.plan_min_evidence
                 and isinstance(ctx.agent, QLearningAgent)):
             allowed = [x for x in range(ctx.agent.n_actions) if x not in excluded]
             if allowed:
