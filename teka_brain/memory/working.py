@@ -15,8 +15,8 @@ from __future__ import annotations
 
 import time
 import uuid
-from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional
+from dataclasses import dataclass
+from typing import Any, Callable, Dict, List, Optional
 
 
 @dataclass
@@ -41,13 +41,18 @@ class WorkingItem:
 class WorkingMemory:
     """حافظهٔ کاری با ظرفیت محدود و مدیریت برجستگی."""
 
-    def __init__(self, capacity: int = 12, salience_decay: float = 0.92) -> None:
+    def __init__(self, capacity: int = 12, salience_decay: float = 0.92,
+                 *, now_provider: Optional[Callable[[], float]] = None) -> None:
         if capacity < 1:
             raise ValueError("ظرفیت حافظهٔ کاری باید >= 1 باشد")
         if not (0.0 < salience_decay <= 1.0):
             raise ValueError("salience_decay باید در (0,1] باشد")
         self.capacity = capacity
         self.salience_decay = salience_decay
+        # ترمیم TD-04 (ممیزی TEK01.5): ساعت تزریق‌پذیر — پیش‌فرض همان رفتار
+        # قبلی (time.time) است، اما آزمون‌ها و حلقهٔ یکپارچه می‌توانند ساعت
+        # قطعی تزریق کنند تا ترتیب تخلیه مستقل از سرعت اجرا شود.
+        self._now = now_provider if now_provider is not None else time.time
         self._items: Dict[str, WorkingItem] = {}
         self.stats = {"pushed": 0, "evicted": 0, "rejected": 0}
 
@@ -56,7 +61,7 @@ class WorkingMemory:
         if not (0.0 <= salience <= 1.0):
             self.stats["rejected"] += 1
             raise ValueError("برجستگی باید در [0,1] باشد")
-        now = time.time()
+        now = self._now()
         wid = item_id or uuid.uuid4().hex
         if wid in self._items:  # به‌روزرسانی آیتم موجود
             self._items[wid].content = content
@@ -77,7 +82,7 @@ class WorkingMemory:
         it = self._items.get(item_id)
         if it is None:
             return False
-        it.last_touched = time.time()
+        it.last_touched = self._now()
         it.salience = min(1.0, it.salience + salience_boost)
         return True
 
@@ -87,7 +92,7 @@ class WorkingMemory:
 
     def items(self) -> List[WorkingItem]:
         """آیتم‌ها به ترتیب امتیاز ماندگاری نزولی."""
-        now = time.time()
+        now = self._now()
         return sorted(self._items.values(),
                       key=lambda it: it.effective_score(self.salience_decay, now), reverse=True)
 

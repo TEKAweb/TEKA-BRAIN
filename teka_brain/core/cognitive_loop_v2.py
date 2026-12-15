@@ -307,7 +307,15 @@ class StoreStage(BaseStage):
         self.working.push({"kind": "experience", "id": exp_id, "state": ctx.state},
                           salience=0.7 if step.success else 0.35)
         if self.associations is not None:
-            self.associations.associate_co_occurrence([exp_id])
+            # ترمیم TD-17 (ممیزی TEK01.5): جفت‌سازی تجربهٔ قبلی و فعلی —
+            # فراخوانی تک‌عضوی قبلی هرگز یالی نمی‌ساخت و جدول association
+            # درون حلقه همیشه خالی می‌ماند.
+            prev = getattr(self, "_prev_exp_id", None)
+            if ctx.step_idx == 0 or prev is None:
+                self._prev_exp_id = exp_id
+            else:
+                self.associations.associate_co_occurrence([prev, exp_id])
+                self._prev_exp_id = exp_id
         return {"experience_id": exp_id}
 
 
@@ -442,12 +450,20 @@ class IntegratedCognitiveLoop:
 
     def run_step_cycle(self, ctx: CycleContext, *, episode_end: bool = False
                        ) -> List[StageResult]:
-        """یک دور کامل ۱۴ مرحله‌ای برای گام جاری."""
+        """یک دور کامل ۱۴ مرحله‌ای برای گام جاری.
+
+        قرارداد پایان اپیزود (ترمیم TD-01، ممیزی TEK01.5): در پایان اپیزود فقط
+        مراحل ۱۳–۱۴ (تثبیت/فراشنویت) اجرا می‌شوند؛ مراحل ۱–۱۲ هرگز دوباره اجرا
+        نمی‌شوند (در نسخهٔ قبلی، پایان اپیزود یک گام واقعی اضافی به محیط و حافظه
+        تحمیل می‌کرد).
+        """
         results: List[StageResult] = []
         for stage in self.stages:
-            # مراحل ۱۳-۱۴ فقط در پایان اپیزود
-            if stage.name in ("consolidate", "metacognition") and not episode_end:
-                continue
+            is_end_stage = stage.name in ("consolidate", "metacognition")
+            if is_end_stage and not episode_end:
+                continue          # مراحل ۱۳-۱۴ فقط در پایان اپیزود
+            if episode_end and not is_end_stage:
+                continue          # ترمیم TD-01: پایان اپیزود => فقط ۱۳-۱۴
             res = stage.run(ctx)
             self.stage_stats.add(stage.name, res.duration_ms)
             if not res.ok:

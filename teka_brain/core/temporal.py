@@ -61,9 +61,3 @@ class TemporalIndex:
             out.append({"temporal": TemporalContext.EXPECTED.value,
                         "ts": ts, "state": s, "expected_return": exp_return})
         return out
-
-    def timeline(self, tag: Optional[str] = None, limit: int = 200) -> List[Dict[str, Any]]:
-        """خط زمانی یکپارچه: تجربه‌ها مرتب بر مهر زمانی با برچسب past."""
-        exps = self.store.query_experiences(tag=tag, limit=limit, order="created_at ASC")
-        return [{"ts": e.created_at, "temporal": e.temporal_state,
-                 "state_key": e.state_key, "id": e.id} for e in exps]

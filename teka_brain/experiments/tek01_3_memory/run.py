@@ -36,12 +36,30 @@ from teka_brain.memory.store import MemoryStore
 RESULTS_DIR = REPO_ROOT / "results" / "tek01_3"
 N_SEEDS = [11, 23, 37, 53, 71]          # پنج seed مستقل
 
-import tempfile as _tempfile
+# ---------- ترمیم TD-06 (ممیزی TEK01.5) ----------
+# پایگاه‌های موقت هر اجرا در پوشهٔ موقت اختصاصی ساخته می‌شوند و در پایان
+# اجرا پاک می‌شوند؛ هیچ حالتی بین اجراها باقی نمی‌ماند (قبلاً مسیرهای ثابت
+# زیر results/ بین اجراها ادغام می‌شدند).
+_RUN_DIRS: list = []
+
+def _new_run_dir(label: str) -> Path:
+    import shutil
+    import tempfile as _tf
+    d = Path(_tf.mkdtemp(prefix=f"tek01_3_{label}_"))
+    _RUN_DIRS.append(d)
+    return d
+
+def _cleanup_run_dirs() -> None:
+    import shutil
+    for d in _RUN_DIRS:
+        shutil.rmtree(d, ignore_errors=True)
+    _RUN_DIRS.clear()
+
 
 
 def _scratch() -> Path:
     """پوشهٔ موقت تازه برای پایگاه‌های هر اجرا (جلوگیری از آلودگی بین اجراها)."""
-    d = Path(_tempfile.mkdtemp(prefix="tek01_3_memory_"))
+    d = _new_run_dir("memory_seed")
     return d
 
 # ---------- معیارهای پیش‌ثبت‌شده (پیش از هر اجرا نوشته می‌شوند) ----------
@@ -365,8 +383,11 @@ def run_experiment(log=None) -> bool:
         res.measurements = results
         res.verdict = verdict
 
-    res = run_experiment_shell("tek01_3_memory", "حافظهٔ پایدار، تداعی، نشانهٔ ناقص، تثبیت",
-                               CRITERIA, N_SEEDS, body, log, RESULTS_DIR)
+    try:
+        res = run_experiment_shell("tek01_3_memory", "حافظهٔ پایدار، تداعی، نشانهٔ ناقص، تثبیت",
+                                   CRITERIA, N_SEEDS, body, log, RESULTS_DIR)
+    finally:
+        _cleanup_run_dirs()
     for k, v in res.verdict.items():
         log.info("E=%s | PASS=%s | جزئیات=%s", k, v["PASS"],
                  {kk: vv for kk, vv in v.items() if kk != "stats"})

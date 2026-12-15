@@ -84,10 +84,6 @@ class EpisodicMemory:
     def by_state(self, state: int, context: str = "", limit: int = 50) -> List[Experience]:
         return self.store.query_experiences(state_key=self.state_key(state, context), limit=limit)
 
-    def by_time_range(self, since: float, until: float, limit: int = 100) -> List[Experience]:
-        return self.store.query_experiences(tag=f"episodic:{'*'}" if False else None,
-                                            since=since, until=until, limit=limit)
-
     def recent(self, limit: int = 20) -> List[Experience]:
         return self.store.query_experiences(kind="transition", limit=limit)
 

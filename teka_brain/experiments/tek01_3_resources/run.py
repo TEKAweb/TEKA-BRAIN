@@ -19,6 +19,26 @@ from teka_brain.experiments.common import REPO_ROOT, peak_ram_mb, cpu_seconds
 from teka_brain.learning.rl.gridworld import GridWorld, GridWorldConfig
 from teka_brain.learning.rl.agents import QLearningAgent
 from teka_brain.logging_utils import get_logger
+
+# ---------- ترمیم TD-06 (ممیزی TEK01.5) ----------
+# پایگاه‌های موقت هر اجرا در پوشهٔ موقت اختصاصی ساخته می‌شوند و در پایان
+# اجرا پاک می‌شوند؛ هیچ حالتی بین اجراها باقی نمی‌ماند (قبلاً مسیرهای ثابت
+# زیر results/ بین اجراها ادغام می‌شدند).
+_RUN_DIRS: list = []
+
+def _new_run_dir(label: str) -> Path:
+    import shutil
+    import tempfile as _tf
+    d = Path(_tf.mkdtemp(prefix=f"tek01_3_{label}_"))
+    _RUN_DIRS.append(d)
+    return d
+
+def _cleanup_run_dirs() -> None:
+    import shutil
+    for d in _RUN_DIRS:
+        shutil.rmtree(d, ignore_errors=True)
+    _RUN_DIRS.clear()
+
 from teka_brain.memory.associations import AssociationEngine
 from teka_brain.memory.consolidation import Consolidator
 from teka_brain.memory.episodic import EpisodicMemory
@@ -39,7 +59,7 @@ CRITERIA = {
 
 
 def run_workload(log) -> dict:
-    store = MemoryStore(db_path=RESULTS_DIR / "workload.db")
+    store = MemoryStore(db_path=_new_run_dir("resources") / "workload.db")
     epi = EpisodicMemory(store)
     env = GridWorld(GridWorldConfig(), seed=derive_seed(20260314, "env:train"))
     agent = QLearningAgent(env.n_states, env.n_actions,
@@ -78,23 +98,26 @@ def run_workload(log) -> dict:
 
 def run_experiment(log=None) -> bool:
     log = log or get_logger("tek01.3-resources")
-    cpu0 = cpu_seconds()
-    ram0 = peak_ram_mb()
-    workload = run_workload(log)
-    cpu = cpu_seconds() - cpu0
-    ram = peak_ram_mb()
-    verdict = {
-        "peak_ram_mb": round(ram, 1), "ram_limit": CRITERIA["peak_ram_mb_max"],
-        "cpu_sec": round(cpu, 2), "cpu_limit": CRITERIA["cpu_sec_max"],
-        "workload": workload,
-        "PASS": ram < CRITERIA["peak_ram_mb_max"] and cpu < CRITERIA["cpu_sec_max"],
-    }
-    out = RESULTS_DIR / "resources.json"
-    out.write_text(json.dumps({"criteria": CRITERIA, "verdict": verdict},
-                              ensure_ascii=False, indent=2), "utf-8")
-    log.info("منابع | RAM اوج=%.1f MB | CPU=%.1f s | PASS=%s | خروجی: %s",
-             ram, cpu, verdict["PASS"], out)
-    return bool(verdict["PASS"])
+    try:
+        cpu0 = cpu_seconds()
+        ram0 = peak_ram_mb()
+        workload = run_workload(log)
+        cpu = cpu_seconds() - cpu0
+        ram = peak_ram_mb()
+        verdict = {
+            "peak_ram_mb": round(ram, 1), "ram_limit": CRITERIA["peak_ram_mb_max"],
+            "cpu_sec": round(cpu, 2), "cpu_limit": CRITERIA["cpu_sec_max"],
+            "workload": workload,
+            "PASS": ram < CRITERIA["peak_ram_mb_max"] and cpu < CRITERIA["cpu_sec_max"],
+        }
+        out = RESULTS_DIR / "resources.json"
+        out.write_text(json.dumps({"criteria": CRITERIA, "verdict": verdict},
+                                  ensure_ascii=False, indent=2), "utf-8")
+        log.info("منابع | RAM اوج=%.1f MB | CPU=%.1f s | PASS=%s | خروجی: %s",
+                 ram, cpu, verdict["PASS"], out)
+        return bool(verdict["PASS"])
+    finally:
+        _cleanup_run_dirs()
 
 
 def main() -> int:

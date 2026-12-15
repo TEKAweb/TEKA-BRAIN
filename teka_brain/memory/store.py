@@ -120,6 +120,9 @@ class MemoryStore:
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.allow_recovery = allow_recovery
+        # نگهداری گزینه‌ها برای restore_from (ترمیم TD-10، ممیزی TEK01.5)
+        self._wal_mode = wal_mode
+        self._busy_timeout_ms = busy_timeout_ms
         self.recovery_performed: Optional[str] = None
         try:
             self.conn = sqlite3.connect(str(self.db_path), timeout=busy_timeout_ms / 1000.0)
@@ -1010,9 +1013,10 @@ class MemoryStore:
             side = self.db_path.with_name(self.db_path.name + suffix)
             if side.exists():
                 side.unlink()
-        self.conn = sqlite3.connect(str(self.db_path))
+        self.conn = sqlite3.connect(
+            str(self.db_path), timeout=self._busy_timeout_ms / 1000.0)
         self.conn.row_factory = sqlite3.Row
-        self._apply_pragmas(True, 5000)
+        self._apply_pragmas(self._wal_mode, self._busy_timeout_ms)
         self._migrate()
         if self.integrity_check() != "ok":
             raise MemoryStoreError("پشتیبان بازیابی‌شده از آزمون یکپارچگی نگذشت")

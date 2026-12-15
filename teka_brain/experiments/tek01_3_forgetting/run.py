@@ -8,6 +8,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import sys
 import time
 from typing import Any, Dict, List
@@ -18,6 +20,26 @@ from teka_brain.config import ForgettingConfig, derive_seed
 from teka_brain.experiments.common import (REPO_ROOT, compare_groups,
                                            run_experiment_shell)
 from teka_brain.logging_utils import get_logger
+
+# ---------- ترمیم TD-06 (ممیزی TEK01.5) ----------
+# پایگاه‌های موقت هر اجرا در پوشهٔ موقت اختصاصی ساخته می‌شوند و در پایان
+# اجرا پاک می‌شوند؛ هیچ حالتی بین اجراها باقی نمی‌ماند (قبلاً مسیرهای ثابت
+# زیر results/ بین اجراها ادغام می‌شدند).
+_RUN_DIRS: list = []
+
+def _new_run_dir(label: str) -> Path:
+    import shutil
+    import tempfile as _tf
+    d = Path(_tf.mkdtemp(prefix=f"tek01_3_{label}_"))
+    _RUN_DIRS.append(d)
+    return d
+
+def _cleanup_run_dirs() -> None:
+    import shutil
+    for d in _RUN_DIRS:
+        shutil.rmtree(d, ignore_errors=True)
+    _RUN_DIRS.clear()
+
 from teka_brain.memory.forgetting import AdaptiveForgetting
 from teka_brain.memory.store import Experience, MemoryStore
 
@@ -57,8 +79,7 @@ def _build_memory(seed: int, db_path) -> List[str]:
 
 
 def experiment_e6(seed: int, log) -> Dict[str, Any]:
-    d = RESULTS_DIR / "e6"
-    d.mkdir(parents=True, exist_ok=True)
+    d = _new_run_dir("e6")
     # سیاست سازگار
     store_a, imp_a, use_a = _build_memory(seed, d / f"adaptive_{seed}.db")
     fg_a = AdaptiveForgetting(store_a)
@@ -113,8 +134,11 @@ def run_experiment(log=None) -> bool:
         res.measurements = rows
         res.verdict = verdict
 
-    res = run_experiment_shell("tek01_3_forgetting", CRITERIA["question"], CRITERIA,
-                               N_SEEDS, body, log, RESULTS_DIR)
+    try:
+        res = run_experiment_shell("tek01_3_forgetting", CRITERIA["question"], CRITERIA,
+                                   N_SEEDS, body, log, RESULTS_DIR)
+    finally:
+        _cleanup_run_dirs()
     log.info("E6 | PASS=%s | نگهداشت مهم: سازگار=%.2f ثابت=%.2f",
              res.verdict["PASS"],
              res.verdict["stats_important"]["mean_a"],

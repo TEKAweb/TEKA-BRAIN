@@ -109,11 +109,3 @@ class GoalManager:
         active = self.store.get_goals(status="active")
         ranked = sorted(active, key=lambda g: (-g["priority"], -g["progress"]))
         return ranked
-
-    def stats(self) -> Dict[str, Any]:
-        goals = self.store.get_goals()
-        return {"total": len(goals),
-                "active": sum(1 for g in goals if g["status"] == "active"),
-                "completed": sum(1 for g in goals if g["status"] == "completed"),
-                "external_authorized": sum(1 for g in goals
-                                           if g["authorization"] == "authorized-external")}

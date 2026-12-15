@@ -300,6 +300,11 @@ STREAMS: Tuple[str, ...] = (
     "agent:replay",       # نمونه‌گیری بازپخش
     "experiment:bootstrap",  # بوت‌استرپ آماری
     "memory:generator",   # مولد دادهٔ مصنوعی حافظه
+    # ثبت رسمی نام‌های مصرف‌شدهٔ واقعی (ترمیم TD-11، ممیزی TEK01.5):
+    "error:corrupt",      # سناریوی خرابی عمدی (tek01_4_evaluation)
+    "eval-retention",     # ارزیابی نگه‌داشت (tek01_4_evaluation)
+    "eval-calib",         # ارزیابی کالیبراسیون (tek01_4_evaluation)
+    "rb:semantic",        # بازپخش معنایی (tek01_4_evaluation)
 )
 
 

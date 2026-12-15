@@ -39,10 +39,6 @@ class Explainer:
             actual=actual_str)
         return did
 
-    def complete(self, decision_id: str, actual: float, success: bool, steps: int) -> None:
-        self.store.update_decision_actual(
-            decision_id, f"return={actual:.4f}, success={success}, steps={steps}")
-
     def explain(self, decision_id: str) -> Optional[Dict[str, Any]]:
         for d in self.store.get_decisions(limit=10000):
             if d["id"] == decision_id:

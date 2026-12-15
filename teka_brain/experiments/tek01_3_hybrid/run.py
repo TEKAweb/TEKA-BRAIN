@@ -15,6 +15,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import sys
 from typing import Any, Dict
 
@@ -28,6 +30,26 @@ from teka_brain.learning.rl.agents import QLearningAgent
 from teka_brain.learning.rl.gridworld import GridWorld, GridWorldConfig
 from teka_brain.learning.rl.runner import evaluate, train
 from teka_brain.logging_utils import get_logger
+
+# ---------- ترمیم TD-06 (ممیزی TEK01.5) ----------
+# پایگاه‌های موقت هر اجرا در پوشهٔ موقت اختصاصی ساخته می‌شوند و در پایان
+# اجرا پاک می‌شوند؛ هیچ حالتی بین اجراها باقی نمی‌ماند (قبلاً مسیرهای ثابت
+# زیر results/ بین اجراها ادغام می‌شدند).
+_RUN_DIRS: list = []
+
+def _new_run_dir(label: str) -> Path:
+    import shutil
+    import tempfile as _tf
+    d = Path(_tf.mkdtemp(prefix=f"tek01_3_{label}_"))
+    _RUN_DIRS.append(d)
+    return d
+
+def _cleanup_run_dirs() -> None:
+    import shutil
+    for d in _RUN_DIRS:
+        shutil.rmtree(d, ignore_errors=True)
+    _RUN_DIRS.clear()
+
 from teka_brain.memory.consolidation import Consolidator
 from teka_brain.memory.semantic import SemanticMemory
 from teka_brain.memory.store import MemoryStore
@@ -55,8 +77,7 @@ def _learn(seed: int) -> QLearningAgent:
 
 
 def experiment_e7(seed: int, log) -> Dict[str, Any]:
-    d = RESULTS_DIR / "e7"
-    d.mkdir(parents=True, exist_ok=True)
+    d = _new_run_dir("e7")
 
     # سناریو ۱: هستهٔ صرفاً داخلی (لایهٔ خارجی خاموش)
     agent_offline = _learn(seed)
@@ -133,8 +154,11 @@ def run_experiment(log=None) -> bool:
         res.measurements = rows
         res.verdict = verdict
 
-    res = run_experiment_shell("tek01_3_hybrid", CRITERIA["question"], CRITERIA,
-                               N_SEEDS, body, log, RESULTS_DIR)
+    try:
+        res = run_experiment_shell("tek01_3_hybrid", CRITERIA["question"], CRITERIA,
+                                   N_SEEDS, body, log, RESULTS_DIR)
+    finally:
+        _cleanup_run_dirs()
     log.info("E7 | PASS=%s | نشت بیرونی=%d", res.verdict["PASS"],
              res.verdict["total_external_verified_facts"])
     return bool(res.verdict["PASS"])

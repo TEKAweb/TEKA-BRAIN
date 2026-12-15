@@ -29,7 +29,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 VOLATILE = {"started_at", "duration_sec", "resources", "cpu_sec", "peak_ram_mb",
             "db_size_kb", "wall_sec", "timestamp", "generated_at", "run_at"}
-VOLATILE_RE = re.compile(r"(_sec$|_bytes$|speedup)")
+VOLATILE_RE = re.compile(r"(_sec$|_bytes$|_ms$|speedup)")  # +_ms: ممیزی TEK01.5 — فیلدهای زمانی مرحله باعث DIFFERS کاذب می‌شدند
 
 
 def prune(obj):
@@ -65,8 +65,22 @@ def fresh_blobs() -> dict:
 
 
 def main() -> int:
-    names = [a for a in sys.argv[1:] if a != "--no-run"]
-    run = "--no-run" not in sys.argv[1:]
+    argv = sys.argv[1:]
+    expected = []
+    names = []
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--no-run":
+            i += 1
+            continue
+        if a == "--expected-diff":
+            expected.append(argv[i + 1])
+            i += 2
+            continue
+        names.append(a)
+        i += 1
+    run = "--no-run" not in argv
     sys.path.insert(0, str(REPO))
     from teka_brain.experiments.registry import EXPERIMENTS
 
@@ -94,9 +108,17 @@ def main() -> int:
         if rel not in fresh:
             diffs.append((rel, "MISSING_IN_FRESH"))
 
-    print(json.dumps({r: s for r, s in diffs}, indent=1) if diffs else
-          "all result JSONs IDENTICAL vs HEAD (volatile classes pruned)")
-    det = not diffs
+    # معقول‌سازی ممیزی TEK01.5: تفاوت‌های اعلام‌شده (مثلاً تغییرعمدی calls پس از
+    # ترمیم TD-01) ثبت و شفاف می‌مانند اما مانع CI نمی‌شوند
+    unexpected = [(r, s) for (r, s) in diffs if r not in expected]
+    if diffs:
+        print(json.dumps({r: s for r, s in diffs}, indent=1))
+        for r, s in diffs:
+            if r in expected:
+                print(f"EXPECTED_DIFF (declared): {r} [{s}]")
+    else:
+        print("all result JSONs IDENTICAL vs HEAD (volatile classes pruned)")
+    det = not unexpected
     print("DETERMINISTIC:", "YES" if det else "NO",
           "| RUNS:", "PASS" if ok_all else ("SKIPPED" if not run else "FAIL"))
     return 0 if (det and ok_all) else 1

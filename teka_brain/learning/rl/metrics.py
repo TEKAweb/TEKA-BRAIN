@@ -12,18 +12,9 @@
 from __future__ import annotations
 
 from math import erf, sqrt
-from typing import Callable, Sequence, Tuple
+from typing import Sequence, Tuple
 
 import numpy as np
-
-
-def moving_average(xs: Sequence[float], window: int) -> np.ndarray:
-    """میانگین متحرک ساده برای هموارسازی منحنی یادگیری."""
-    x = np.asarray(xs, dtype=np.float64)
-    if window <= 1 or x.size < window:
-        return x
-    c = np.cumsum(np.insert(x, 0, 0.0))
-    return (c[window:] - c[:-window]) / window
 
 
 def cohens_d(a: Sequence[float], b: Sequence[float]) -> float:
@@ -108,21 +99,6 @@ def wilson_ci(successes: int, n: int, alpha: float = 0.05) -> Tuple[float, float
     center = phat + z*z / (2.0 * n)
     spread = z * sqrt(phat * (1.0 - phat) / n + z*z / (4.0 * n * n))
     return ((center - spread) / denom, (center + spread) / denom)
-
-
-def bootstrap_ci(xs: Sequence[float], stat: Callable[[np.ndarray], float] = np.mean,
-                 n_boot: int = 2000, seed: int = 0, alpha: float = 0.05) -> Tuple[float, float]:
-    """بازهٔ اطمینان بوت‌استرپ percentile برای هر آماره (بازتولیدپذیر با seed)."""
-    x = np.asarray(xs, dtype=np.float64)
-    if x.size == 0:
-        return (0.0, 0.0)
-    rng = np.random.default_rng(seed)
-    boots = np.empty(n_boot, dtype=np.float64)
-    for i in range(n_boot):
-        sample = x[rng.integers(0, x.size, size=x.size)]
-        boots[i] = stat(sample)
-    lo_q, hi_q = 100.0 * (alpha / 2.0), 100.0 * (1.0 - alpha / 2.0)
-    return (float(np.percentile(boots, lo_q)), float(np.percentile(boots, hi_q)))
 
 
 def summarize(label: str, stats) -> str:
