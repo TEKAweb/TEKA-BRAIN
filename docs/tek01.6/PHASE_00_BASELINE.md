@@ -74,3 +74,27 @@ as an acceptance test for the Phase 1.3 weighted redesign.
 - Legacy decision scopes (`wm_ban_scope="episode"/"recent"`) and the unsafe
   trust mode (`fact_direct_trust="any"`) remain available explicitly for
   ablation/reproduction of documented results; they are not defaults.
+
+---
+
+## Appendix (2026-12-16, TEK01.6 Phase 3 Step 0): flaky-test investigation
+
+Re-investigation of the three tests recorded as transient at the Phase 0
+baseline (`test_validation_gate_rules`,
+`test_tek01_2_still_learns_after_repairs`,
+`test_reproducibility_with_independent_seeds_stable`):
+
+- **Method**: repeated isolated runs (3×) under varied `PYTHONHASHSEED`
+  (7777 / 15554 / 23331), full-suite runs, and a margin probe that prints
+  the raw underlying metrics (scripts/flaky_margin_probe.py).
+- **Result at HEAD `4b6ce40`**: all three pass deterministically; the RL
+  thresholds sit at saturation (success 1.00 vs thresholds 0.90 / 0.80),
+  so they are far from the boundary on this environment.
+- **Conclusion**: the Phase-0 run-A failures were environmental transients,
+  not reproducible instability. `test_validation_gate_rules` is pure logic
+  and cannot be seed-sensitive; the two RL tests are fixed-seed and
+  bit-deterministic here. De-flaking hardening (fixed-seed trajectory
+  assertions) remains scheduled for Phase 7; acceptance thresholds were
+  NOT touched.
+- Suite status at Phase 3 start: **326/326 green** (baseline run recorded
+  with pytest JSON report, sha256 prefix `8a7242dc6b469316`).
