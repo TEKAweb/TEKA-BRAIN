@@ -1,0 +1,1498 @@
+{
+ "name": "longterm_cognitive_validation",
+ "environment": {
+  "python": "3.12.16",
+  "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41",
+  "numpy": "2.1.3",
+  "blas": "scipy-openblas",
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "pythonhashseed": "<unset=random>"
+ },
+ "config": {
+  "layout": "classic",
+  "total": 1200,
+  "consolidation": "checkpoint_every_10"
+ },
+ "long_runs": [
+  {
+   "seed": 11,
+   "total_episodes": 1200,
+   "wall_sec": 159.04,
+   "peak_rss_mb": 79.7,
+   "windows": [
+    {
+     "episodes": 100,
+     "window_success_rate": 0.84,
+     "window_mean_return": -2.088,
+     "decision_counts": {
+      "policy_fallback": 4895,
+      "wm_guard_active": 2018
+     },
+     "memory": {
+      "experience_rows": 4982,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 6421,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 0.42
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 0,
+        "confidence_range": [
+         0.0,
+         0.2
+        ],
+        "n": 6,
+        "observed_success_rate": 0.5
+       },
+       {
+        "bin": 1,
+        "confidence_range": [
+         0.2,
+         0.4
+        ],
+        "n": 16,
+        "observed_success_rate": 0.4375
+       },
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 18,
+        "observed_success_rate": 0.7777777777777778
+       },
+       {
+        "bin": 3,
+        "confidence_range": [
+         0.6,
+         0.8
+        ],
+        "n": 40,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 20,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.14874282284807858
+     },
+     "routine_confidence": 0.9103
+    },
+    {
+     "episodes": 200,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.242,
+     "decision_counts": {
+      "policy_fallback": 6316,
+      "wm_guard_active": 2091
+     },
+     "memory": {
+      "experience_rows": 6866,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 8295,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 0.539
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 0,
+        "confidence_range": [
+         0.0,
+         0.2
+        ],
+        "n": 6,
+        "observed_success_rate": 0.5
+       },
+       {
+        "bin": 1,
+        "confidence_range": [
+         0.2,
+         0.4
+        ],
+        "n": 16,
+        "observed_success_rate": 0.4375
+       },
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 18,
+        "observed_success_rate": 0.7777777777777778
+       },
+       {
+        "bin": 3,
+        "confidence_range": [
+         0.6,
+         0.8
+        ],
+        "n": 40,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 120,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.08081959808657294
+     },
+     "routine_confidence": 0.9559
+    },
+    {
+     "episodes": 300,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.352,
+     "decision_counts": {
+      "policy_fallback": 7509,
+      "wm_guard_active": 2117
+     },
+     "memory": {
+      "experience_rows": 8556,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 9911,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 0.658
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 0,
+        "confidence_range": [
+         0.0,
+         0.2
+        ],
+        "n": 6,
+        "observed_success_rate": 0.5
+       },
+       {
+        "bin": 1,
+        "confidence_range": [
+         0.2,
+         0.4
+        ],
+        "n": 16,
+        "observed_success_rate": 0.4375
+       },
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 18,
+        "observed_success_rate": 0.7777777777777778
+       },
+       {
+        "bin": 3,
+        "confidence_range": [
+         0.6,
+         0.8
+        ],
+        "n": 40,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 220,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.05530789271607433
+     },
+     "routine_confidence": 0.9708
+    },
+    {
+     "episodes": 400,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.373,
+     "decision_counts": {
+      "policy_fallback": 8662,
+      "wm_guard_active": 2132
+     },
+     "memory": {
+      "experience_rows": 10208,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 11479,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 0.75
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 0,
+        "confidence_range": [
+         0.0,
+         0.2
+        ],
+        "n": 6,
+        "observed_success_rate": 0.5
+       },
+       {
+        "bin": 1,
+        "confidence_range": [
+         0.2,
+         0.4
+        ],
+        "n": 16,
+        "observed_success_rate": 0.4375
+       },
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 18,
+        "observed_success_rate": 0.7777777777777778
+       },
+       {
+        "bin": 3,
+        "confidence_range": [
+         0.6,
+         0.8
+        ],
+        "n": 40,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 320,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.04201581070988856
+     },
+     "routine_confidence": 0.9782
+    },
+    {
+     "episodes": 500,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.376,
+     "decision_counts": {
+      "policy_fallback": 9803,
+      "wm_guard_active": 2150
+     },
+     "memory": {
+      "experience_rows": 11851,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 13037,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 3.194
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 0,
+        "confidence_range": [
+         0.0,
+         0.2
+        ],
+        "n": 6,
+        "observed_success_rate": 0.5
+       },
+       {
+        "bin": 1,
+        "confidence_range": [
+         0.2,
+         0.4
+        ],
+        "n": 16,
+        "observed_success_rate": 0.4375
+       },
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 18,
+        "observed_success_rate": 0.7777777777777778
+       },
+       {
+        "bin": 3,
+        "confidence_range": [
+         0.6,
+         0.8
+        ],
+        "n": 40,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 420,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.03386922521857638
+     },
+     "routine_confidence": 0.9826
+    },
+    {
+     "episodes": 600,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.366,
+     "decision_counts": {
+      "policy_fallback": 10974,
+      "wm_guard_active": 2164
+     },
+     "memory": {
+      "experience_rows": 13518,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 14621,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 1.013
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 0,
+        "confidence_range": [
+         0.0,
+         0.2
+        ],
+        "n": 6,
+        "observed_success_rate": 0.5
+       },
+       {
+        "bin": 1,
+        "confidence_range": [
+         0.2,
+         0.4
+        ],
+        "n": 16,
+        "observed_success_rate": 0.4375
+       },
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 18,
+        "observed_success_rate": 0.7777777777777778
+       },
+       {
+        "bin": 3,
+        "confidence_range": [
+         0.6,
+         0.8
+        ],
+        "n": 40,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 520,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.028366837551447147
+     },
+     "routine_confidence": 0.9855
+    },
+    {
+     "episodes": 700,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.378,
+     "decision_counts": {
+      "policy_fallback": 1148,
+      "wm_guard_active": 8
+     },
+     "memory": {
+      "experience_rows": 13905,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 15277,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 1.273
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 1,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 99,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.0025
+     },
+     "routine_confidence": 0.9854
+    },
+    {
+     "episodes": 800,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.383,
+     "decision_counts": {
+      "policy_fallback": 2280,
+      "wm_guard_active": 19
+     },
+     "memory": {
+      "experience_rows": 14016,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 15535,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 0.969
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 1,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 199,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.00125
+     },
+     "routine_confidence": 0.9872
+    },
+    {
+     "episodes": 900,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.383,
+     "decision_counts": {
+      "policy_fallback": 3410,
+      "wm_guard_active": 31
+     },
+     "memory": {
+      "experience_rows": 14103,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 15702,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 0.968
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 1,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 299,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.0008333333333333334
+     },
+     "routine_confidence": 0.9886
+    },
+    {
+     "episodes": 1000,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.375,
+     "decision_counts": {
+      "policy_fallback": 4560,
+      "wm_guard_active": 43
+     },
+     "memory": {
+      "experience_rows": 14187,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 15856,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 1.012
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 1,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 399,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.000625
+     },
+     "routine_confidence": 0.9898
+    },
+    {
+     "episodes": 1100,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.381,
+     "decision_counts": {
+      "policy_fallback": 5700,
+      "wm_guard_active": 50
+     },
+     "memory": {
+      "experience_rows": 14296,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 16037,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 1.012
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 1,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 499,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.0005
+     },
+     "routine_confidence": 0.9907
+    },
+    {
+     "episodes": 1200,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.376,
+     "decision_counts": {
+      "policy_fallback": 6850,
+      "wm_guard_active": 60
+     },
+     "memory": {
+      "experience_rows": 14454,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 16300,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 0.961
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 1,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 599,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.0004166666666666667
+     },
+     "routine_confidence": 0.9915
+    }
+   ],
+   "interruption": {
+    "at_episode": 600,
+    "db_integrity_after_reopen": "ok",
+    "agent_restored_from": "agent_snapshot.json",
+    "pre_rows": null
+   },
+   "post_interrupt_success": 1.0,
+   "pre_interrupt_success": 1.0,
+   "behavioral_drop_at_interrupt": 0.0
+  },
+  {
+   "seed": 23,
+   "total_episodes": 1200,
+   "wall_sec": 156.04,
+   "peak_rss_mb": 80.3,
+   "windows": [
+    {
+     "episodes": 100,
+     "window_success_rate": 0.75,
+     "window_mean_return": -2.56,
+     "decision_counts": {
+      "policy_fallback": 5030,
+      "wm_guard_active": 2840
+     },
+     "memory": {
+      "experience_rows": 5296,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 7074,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 0.471
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 0,
+        "confidence_range": [
+         0.0,
+         0.2
+        ],
+        "n": 2,
+        "observed_success_rate": 0.5
+       },
+       {
+        "bin": 1,
+        "confidence_range": [
+         0.2,
+         0.4
+        ],
+        "n": 34,
+        "observed_success_rate": 0.4117647058823529
+       },
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 26,
+        "observed_success_rate": 0.8846153846153846
+       },
+       {
+        "bin": 3,
+        "confidence_range": [
+         0.6,
+         0.8
+        ],
+        "n": 37,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 1,
+        "observed_success_rate": 0.0
+       }
+      ],
+      "brier_score": 0.20279133373002473
+     },
+     "routine_confidence": 0.8831
+    },
+    {
+     "episodes": 200,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.245,
+     "decision_counts": {
+      "policy_fallback": 6436,
+      "wm_guard_active": 2922
+     },
+     "memory": {
+      "experience_rows": 7178,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 8945,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 0.59
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 0,
+        "confidence_range": [
+         0.0,
+         0.2
+        ],
+        "n": 2,
+        "observed_success_rate": 0.5
+       },
+       {
+        "bin": 1,
+        "confidence_range": [
+         0.2,
+         0.4
+        ],
+        "n": 34,
+        "observed_success_rate": 0.4117647058823529
+       },
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 26,
+        "observed_success_rate": 0.8846153846153846
+       },
+       {
+        "bin": 3,
+        "confidence_range": [
+         0.6,
+         0.8
+        ],
+        "n": 62,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 76,
+        "observed_success_rate": 0.9868421052631579
+       }
+      ],
+      "brier_score": 0.11713831008408856
+     },
+     "routine_confidence": 0.9452
+    },
+    {
+     "episodes": 300,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.346,
+     "decision_counts": {
+      "policy_fallback": 7640,
+      "wm_guard_active": 2954
+     },
+     "memory": {
+      "experience_rows": 8878,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 10576,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 0.708
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 0,
+        "confidence_range": [
+         0.0,
+         0.2
+        ],
+        "n": 2,
+        "observed_success_rate": 0.5
+       },
+       {
+        "bin": 1,
+        "confidence_range": [
+         0.2,
+         0.4
+        ],
+        "n": 34,
+        "observed_success_rate": 0.4117647058823529
+       },
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 26,
+        "observed_success_rate": 0.8846153846153846
+       },
+       {
+        "bin": 3,
+        "confidence_range": [
+         0.6,
+         0.8
+        ],
+        "n": 62,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 176,
+        "observed_success_rate": 0.9943181818181818
+       }
+      ],
+      "brier_score": 0.08157892708004758
+     },
+     "routine_confidence": 0.9643
+    },
+    {
+     "episodes": 400,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.376,
+     "decision_counts": {
+      "policy_fallback": 8790,
+      "wm_guard_active": 2964
+     },
+     "memory": {
+      "experience_rows": 10524,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 12134,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 0.827
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 0,
+        "confidence_range": [
+         0.0,
+         0.2
+        ],
+        "n": 2,
+        "observed_success_rate": 0.5
+       },
+       {
+        "bin": 1,
+        "confidence_range": [
+         0.2,
+         0.4
+        ],
+        "n": 34,
+        "observed_success_rate": 0.4117647058823529
+       },
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 26,
+        "observed_success_rate": 0.8846153846153846
+       },
+       {
+        "bin": 3,
+        "confidence_range": [
+         0.6,
+         0.8
+        ],
+        "n": 62,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 276,
+        "observed_success_rate": 0.9963768115942029
+       }
+      ],
+      "brier_score": 0.06249008196245952
+     },
+     "routine_confidence": 0.9735
+    },
+    {
+     "episodes": 500,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.377,
+     "decision_counts": {
+      "policy_fallback": 9935,
+      "wm_guard_active": 2977
+     },
+     "memory": {
+      "experience_rows": 12170,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 13691,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 0.981
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 0,
+        "confidence_range": [
+         0.0,
+         0.2
+        ],
+        "n": 2,
+        "observed_success_rate": 0.5
+       },
+       {
+        "bin": 1,
+        "confidence_range": [
+         0.2,
+         0.4
+        ],
+        "n": 34,
+        "observed_success_rate": 0.4117647058823529
+       },
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 26,
+        "observed_success_rate": 0.8846153846153846
+       },
+       {
+        "bin": 3,
+        "confidence_range": [
+         0.6,
+         0.8
+        ],
+        "n": 62,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 376,
+        "observed_success_rate": 0.9973404255319149
+       }
+      ],
+      "brier_score": 0.050618473408506545
+     },
+     "routine_confidence": 0.9789
+    },
+    {
+     "episodes": 600,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.378,
+     "decision_counts": {
+      "policy_fallback": 11079,
+      "wm_guard_active": 2988
+     },
+     "memory": {
+      "experience_rows": 13810,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 15246,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 3.013
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 0,
+        "confidence_range": [
+         0.0,
+         0.2
+        ],
+        "n": 2,
+        "observed_success_rate": 0.5
+       },
+       {
+        "bin": 1,
+        "confidence_range": [
+         0.2,
+         0.4
+        ],
+        "n": 34,
+        "observed_success_rate": 0.4117647058823529
+       },
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 26,
+        "observed_success_rate": 0.8846153846153846
+       },
+       {
+        "bin": 3,
+        "confidence_range": [
+         0.6,
+         0.8
+        ],
+        "n": 62,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 476,
+        "observed_success_rate": 0.9978991596638656
+       }
+      ],
+      "brier_score": 0.04252992055518483
+     },
+     "routine_confidence": 0.9825
+    },
+    {
+     "episodes": 700,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.382,
+     "decision_counts": {
+      "policy_fallback": 1140,
+      "wm_guard_active": 6
+     },
+     "memory": {
+      "experience_rows": 14325,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 15974,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 3.652
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 1,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 99,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.0025
+     },
+     "routine_confidence": 0.983
+    },
+    {
+     "episodes": 800,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.375,
+     "decision_counts": {
+      "policy_fallback": 2283,
+      "wm_guard_active": 26
+     },
+     "memory": {
+      "experience_rows": 14498,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 16288,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 3.483
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 1,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 199,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.00125
+     },
+     "routine_confidence": 0.9852
+    },
+    {
+     "episodes": 900,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.374,
+     "decision_counts": {
+      "policy_fallback": 3437,
+      "wm_guard_active": 37
+     },
+     "memory": {
+      "experience_rows": 14630,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 16496,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 1.241
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 1,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 299,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.0008333333333333334
+     },
+     "routine_confidence": 0.9868
+    },
+    {
+     "episodes": 1000,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.384,
+     "decision_counts": {
+      "policy_fallback": 4566,
+      "wm_guard_active": 49
+     },
+     "memory": {
+      "experience_rows": 14725,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 16641,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 3.087
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 1,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 399,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.000625
+     },
+     "routine_confidence": 0.9881
+    },
+    {
+     "episodes": 1100,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.38,
+     "decision_counts": {
+      "policy_fallback": 5706,
+      "wm_guard_active": 60
+     },
+     "memory": {
+      "experience_rows": 14822,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 16797,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 1.231
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 1,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 499,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.0005
+     },
+     "routine_confidence": 0.9892
+    },
+    {
+     "episodes": 1200,
+     "window_success_rate": 1.0,
+     "window_mean_return": 0.373,
+     "decision_counts": {
+      "policy_fallback": 6857,
+      "wm_guard_active": 76
+     },
+     "memory": {
+      "experience_rows": 14931,
+      "semantic_active": 2,
+      "semantic_contradicted": 0,
+      "association_edges": 16965,
+      "integrity": "ok",
+      "routine_status": "active"
+     },
+     "retrieval": {
+      "probes": 12,
+      "hit_rate": 0.917,
+      "mean_latency_ms": 3.075
+     },
+     "calibration": {
+      "rows": [
+       {
+        "bin": 2,
+        "confidence_range": [
+         0.4,
+         0.6
+        ],
+        "n": 1,
+        "observed_success_rate": 1.0
+       },
+       {
+        "bin": 4,
+        "confidence_range": [
+         0.8,
+         1.0
+        ],
+        "n": 599,
+        "observed_success_rate": 1.0
+       }
+      ],
+      "brier_score": 0.0004166666666666667
+     },
+     "routine_confidence": 0.9901
+    }
+   ],
+   "interruption": {
+    "at_episode": 600,
+    "db_integrity_after_reopen": "ok",
+    "agent_restored_from": "agent_snapshot.json",
+    "pre_rows": null
+   },
+   "post_interrupt_success": 1.0,
+   "pre_interrupt_success": 1.0,
+   "behavioral_drop_at_interrupt": 0.0
+  }
+ ],
+ "reproducibility": {
+  "episodes": 150,
+  "identical": true,
+  "first_returns_head": [
+   -8.0,
+   -6.6,
+   -8.0,
+   -8.0,
+   -8.0
+  ],
+  "second_returns_head": [
+   -8.0,
+   -6.6,
+   -8.0,
+   -8.0,
+   -8.0
+  ]
+ }
+}
