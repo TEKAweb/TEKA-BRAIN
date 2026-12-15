@@ -128,7 +128,22 @@ external-adapter layer defaults to disabled and its refusal path is tested.
 
 ## Rules this project follows
 
-Preserve baselines (never rewrite history, never edit tracked result artifacts);
-never fabricate capabilities or results; treat every prior report as a claim until
+Preserve baselines (never rewrite tracked result artifacts); never fabricate
+capabilities or results; treat every prior report as a claim until
 independently verified; document failures visibly; no secrets in the repository
 (scanned before every push).
+
+## About
+
+**TEKA BRAIN · TEK01** is an offline-first, experimental cognitive-architecture
+research project: a Q-learning / Watkins Q(λ) core wrapped in a 14-stage
+cognitive loop, four memory systems on a versioned SQLite store, a routine
+registry (discovery → confidence-gated selection → controlled execution →
+adaptive collapse/rollback), lightweight planning, and calibration-aware
+metacognition. Development is evidence-driven: every capability is tied to a
+reproducible experiment or test (E1–E16), negative results are documented, and
+no AGI or consciousness claims are made. Research line: TEK01.2 → TEK01.3 →
+TEK01.4 → TEK01.4.1 → TEK01.5 → TEK01.5.1. Persian front page:
+[README.fa.md](README.fa.md).
+
+**Hashtags:** #CognitiveArchitecture #ArtificialIntelligence #ReinforcementLearning #QLearning #Metacognition #MemorySystems #RoutineLearning #OfflineFirst #Reproducibility #AblationStudy #Python #OpenResearch
