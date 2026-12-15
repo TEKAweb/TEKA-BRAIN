@@ -46,7 +46,7 @@
 - تحقیق معماری‌ها: Soar/ACT-R/OpenCog/Nengo — صفر کد کپی، لایسنس‌ها رعایت
   (docs/tek01.6/research_comparison.md).
 
-### رسانه و پیش‌_page
+### رسانه و پیش‌صفحه
 - README انگلیسی/فارسی: بنر سینمایی تازه + تریلر «THE RISE OF A NEW
   INTELLIGENCE» جاسازی‌شده + بخش TEK01.6 با اعداد واقعی؛
 - `media/brand/teka_trailer_rise.mp4` + `teka_banner_1080x360.jpg`.
