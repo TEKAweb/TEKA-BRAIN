@@ -46,6 +46,7 @@ class ExtendedMetacognition(MetacognitiveMonitor):
         self._strategy_outcomes: Dict[str, deque] = defaultdict(
             lambda: deque(maxlen=100))
         self.retrieval_window = retrieval_window
+        self.memory_quality: Optional[Dict[str, Any]] = None
 
     # ---------- ثبت‌های تازه ----------
     def record_retrieval(self, kind: str, key: str, success: bool) -> None:
@@ -174,4 +175,20 @@ class ExtendedMetacognition(MetacognitiveMonitor):
             "learning_progress": self.learning_progress(),
             "abstention_is_policy_not_feeling": True,
         })
+        if self.memory_quality is not None:
+            base["memory_quality"] = self.memory_quality
         return base
+
+    # ---------- TEK01.6 فاز ۳: کیفیت حافظه (فقط خواندنی) ----------
+    def record_memory_quality(self, quality: Dict[str, Any]) -> None:
+        """Digest of the memory lifecycle quality report (Phase 3.4).
+
+        Read-only consumption: metacognition OBSERVES memory quality
+        (lifecycle state distribution, growth, archived ratio) and may
+        report it; it can never modify memory or bypass trust boundaries.
+        """
+        self.memory_quality = dict(quality)
+
+    def memory_quality_digest(self) -> Optional[Dict[str, Any]]:
+        """Last recorded memory-quality digest (None = never recorded)."""
+        return self.memory_quality

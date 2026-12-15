@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, Optional
 
 EVIDENCE_KINDS = ("fact", "association", "routine_outcome", "q_value",
-                  "metacog", "probe")
+                  "metacog", "probe", "episodic")
 
 
 @dataclass
@@ -86,6 +86,28 @@ def evidence_from_q(state: int, action: int, q_value: float, n_backups: int,
         validation_status="verified", origin="internal",
         context=context, created_step=int(step),
         meta={"n_backups": int(n_backups)})
+
+
+def evidence_from_episodic(exp_id: str, activation: float, reward: float,
+                           validation_status: str = "verified",
+                           origin: str = "internal",
+                           retrieval_confidence: float = 0.5,
+                           *, context: str = "", step: int = 0) -> Evidence:
+    """TEK01.6 فاز ۳ — شواهد بازیابی اپیزودیک (فعال‌سازی ACT-R).
+
+    value = activation (nats، واقعی از مدل فعال‌سازی)؛ confidence از
+    لایهٔ اعتماد فکت + نسبت موفقیت بازیابی (Phase 3.1) می‌آید؛ وضعیت
+    اعتبار از خود تجربه گرفته می‌شود — هرگز از فعال‌سازی ساخته نمی‌شود
+    (اطمینان ≠ اعتبار؛ فعال‌سازی فقط ترتیب بازیابی را می‌سازد).
+    """
+    return Evidence(
+        id=f"ev-episodic:{exp_id}", kind="episodic", source_ref=str(exp_id),
+        value=float(activation),
+        confidence=max(0.0, min(1.0, float(retrieval_confidence))),
+        validation_status=str(validation_status), origin=str(origin),
+        context=context, created_step=int(step),
+        meta={"activation": round(float(activation), 4),
+              "observed_reward": round(float(reward), 4)})
 
 
 def evidence_from_routine(routine_id: str, confidence: float, outcomes: int,

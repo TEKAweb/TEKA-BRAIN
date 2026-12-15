@@ -367,7 +367,14 @@ class AssociationEngine:
 
         Replaces the legacy "positive-reward-only" weighting with a
         provenance-preserving estimator over BOTH positive and negative
-        outcomes:
+        outcomes, collected from two bounded evidence pools:
+
+        - seed pool: direct experiences of this exact state (weight 1.0);
+        - spreading pool (chained recall, legacy contract): experiences
+          linked through the association graph (what happened at
+          connected states), weighted by their delivered activation
+          energy clamped to [0.1, 1.0] — distant links inform but can
+          never dominate direct experience.
 
         - evidence weight: w_i = (1 + Δt_i)^(-d) with Δt_i = t - t_i
           (bounded shifted power law, same decay family d as the ACT-R
@@ -398,27 +405,36 @@ class AssociationEngine:
         cfg = self.cfg
         t_now = float(now) if now is not None else time.time()
         key = f"{context}|s{int(state)}"
-        exps = self.store.query_experiences(state_key=key, kind="transition",
-                                            limit=max(k, 8))
-        if not exps:
+        seeds = self.store.query_experiences(state_key=key, kind="transition",
+                                             limit=max(k, 8))
+        if not seeds:
             return None
         per_action: Dict[int, Dict[str, float]] = defaultdict(
             lambda: {"pos": 0.0, "neg": 0.0, "provenance": 0.0,
                      "w_sum": 0.0, "w_sq": 0.0})
         provenance: List[str] = []
         a0, b0 = cfg.beta_prior
-        for e in exps:
+
+        def _add_evidence(e: Experience, energy_mult: float) -> None:
             if e.action is None:
-                continue
+                return
             trust = {"verified": 1.0}.get(e.validation_status,
                                           cfg.unverified_trust)
             if e.validation_status == "contradicted":
-                continue                      # مرز اعتماد فاز ۱.۱
+                return                        # مرز اعتماد فاز ۱.۱
             r = float(e.reward) if e.reward is not None else 0.0
-            if r == 0.0:
-                continue                      # neutral: no outcome info
+            # Outcome classification (documented, environment-agnostic):
+            # outcome evidence = RESOLVED outcomes only. A terminal step
+            # (done=True) resolves: reward>0 -> success, reward<=0 ->
+            # failure. Non-terminal transitions (e.g., GridWorld step
+            # costs of -0.04) carry NO outcome information and are
+            # excluded — otherwise every living-cost step would be
+            # counted as a failure (measured misclassification, Phase 3).
+            done = bool(e.done) if e.done is not None else False
+            if not done:
+                return                        # unresolved: no outcome info
             w = (1.0 + max(0.0, t_now - e.created_at)) ** (-cfg.outcome_decay)
-            w *= trust
+            w *= trust * energy_mult
             # Dedup semantics: identical transitions merge into one row
             # with occurrences=n — that is n independent observations of
             # the same outcome, i.e. weight n*w with squared mass n*w^2
@@ -433,6 +449,29 @@ class AssociationEngine:
                 bucket["neg"] += n_i * w
             bucket["provenance"] += n_i
             provenance.append(e.id)
+        # Seed evidence: direct experience of this exact state.
+        for e in seeds:
+            _add_evidence(e, 1.0)
+        # Spreading evidence (chained recall, legacy-contract preserved):
+        # experiences linked through the association graph (what happened
+        # at connected states) also carry outcome evidence, weighted by
+        # their bounded delivered activation energy in [0.1, 1.0] so
+        # distant links inform but cannot dominate direct experience.
+        try:
+            spread_hits = self.activate([(e.id, 1.0) for e in seeds],
+                                        spread=2, k=12,
+                                        cue_context=context)
+        except Exception:  # noqa: BLE001 - گراف ناموجود: فقط شواهد مستقیم
+            spread_hits = []
+        seen_ids = {e.id for e in seeds}
+        for node, energy in spread_hits:
+            if node in seen_ids:
+                continue
+            e = self.store.get_experience(node)
+            if e is None:
+                continue
+            seen_ids.add(node)
+            _add_evidence(e, max(0.1, min(1.0, float(energy))))
         if not per_action:
             return None
         stats: Dict[str, Dict[str, float]] = {}

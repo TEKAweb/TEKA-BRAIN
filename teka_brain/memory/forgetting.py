@@ -62,6 +62,16 @@ class AdaptiveForgetting:
         recency = math_exp_decay(age_days, half_life_days=30.0)
         # فایده: لگاریتم بسامد بازیابی واقعی
         usefulness = min(1.0, (exp.access_count / 5.0) if exp.access_count else 0.0)
+        # TEK01.6 Phase 3.4 — retrieval-aware usefulness: the bounded
+        # access history modulates usefulness by its success ratio.
+        # Failed retrievals reduce usefulness up to 50%; unknown history
+        # leaves it untouched. Age alone can never delete an item:
+        # recency is one bounded factor of five and the protection rails
+        # (importance floor, semantic-fact backing) pull the other way.
+        stats = self.store.access_stats(exp.id)
+        if stats["n"] > 0:
+            success_ratio = stats["n_success"] / stats["n"]
+            usefulness *= (0.5 + 0.5 * success_ratio)
         # اهمیت و اطمینان مستقیم از فراداده
         importance = exp.importance
         confidence = exp.confidence
@@ -83,10 +93,14 @@ class AdaptiveForgetting:
 
     # ---------- اجرای فراموشی ----------
     def forget_to_budget(self, keep: int, policy: str = "adaptive",
-                         hard_delete: bool = False) -> ForgettingReport:
-        """کاهش حافظه تا بودجه؛ پیش‌فرض کمانچهٔ بازیابی‌پذیر."""
+                         hard_delete: bool = False,
+                         now: Optional[float] = None) -> ForgettingReport:
+        """کاهش حافظه تا بودجه؛ پیش‌فرض کمانچهٔ بازیابی‌پذیر.
+
+        ``now`` can be injected for deterministic benchmarks (Phase 3.4).
+        """
         report = ForgettingReport(policy=policy)
-        now = time.time()
+        now = now or time.time()
         exps = self.store.query_experiences(kind="transition", limit=100000,
                                             include_archived=False)
         report.considered = len(exps)

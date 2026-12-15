@@ -463,11 +463,19 @@ class IntegratedCognitiveLoop:
                  planner: Optional[LightweightPlanner] = None,
                  consolidate_fn: Optional[Callable] = None,
                  store: Optional[MemoryStore] = None,
-                 decision: Optional[CognitiveDecisionPolicy] = None) -> None:
+                 decision: Optional[CognitiveDecisionPolicy] = None,
+                 lifecycle=None,
+                 lifecycle_every: int = 25) -> None:
         self.env = env
         self.agent = agent
         self.store = store
         self.decision = decision
+        # TEK01.6 فاز ۳.۴: چرخهٔ نگهداشت حافظه (opt-in) — هر
+        # lifecycle_every اپیزود یک بار در پایان اپیزود اجرا می‌شود؛
+        # None = رفتار legacy (هیچ چرخه‌ای درون حلقه اجرا نمی‌شود).
+        self.lifecycle = lifecycle
+        self.lifecycle_every = max(1, int(lifecycle_every))
+        self.last_lifecycle_report = None
         self.stage_stats = StageStats()
         self.errors: List[Dict[str, Any]] = []
         # مراحل پیش‌فرض - هر یک جایگزین‌پذیر با نصب نمونهٔ دیگر
@@ -569,6 +577,20 @@ class IntegratedCognitiveLoop:
             self.store.record_event("loop_v2", "episode_complete", data={
                 "episode": self.episodes_done - 1, "return": round(total, 4),
                 "success": success})
+        # TEK01.6 فاز ۳.۴: چرخهٔ نگهداشت حافظه (opt-in، پایان اپیزود)
+        if (self.lifecycle is not None
+                and self.episodes_done % self.lifecycle_every == 0):
+            try:
+                rep = self.lifecycle.cycle()
+                self.last_lifecycle_report = rep.to_dict()
+                if self.decision is not None and self.decision.metacog is not None:
+                    self.decision.metacog.record_memory_quality(
+                        rep.quality)
+            except Exception as exc:  # noqa: BLE001 - نگهداشت حیاتی نیست
+                if self.store:
+                    self.store.record_event(
+                        "loop_v2", "lifecycle_error", level="error",
+                        data={"error": str(exc)})
         out = {"return": total, "success": success,
                "stage_stats": self.stage_stats.to_dict(),
                "errors": list(self.errors)}

@@ -22,7 +22,7 @@ class CandidateError(ValueError):
 
 
 REQUIRED_SOURCES = ("rl_policy", "association", "semantic_fact", "planner",
-                    "routine", "metacognition", "external")
+                    "routine", "metacognition", "external", "episodic")
 
 # اولویت منبع برای تای‌بریک قطعی (سندِ ترتیب: درون‌زای مبتنی بر شواهد بالاتر)
 SOURCE_PRIORITY = {
@@ -31,8 +31,9 @@ SOURCE_PRIORITY = {
     "semantic_fact": 2,    # دانش verified با منشأ
     "planner": 3,          # برنامهٔ شبیه‌سازی‌شده (بدون تعامل واقعی)
     "association": 4,      # پیشین تداعی (کم‌شاهد)
-    "metacognition": 5,
-    "external": 6,         # کم‌اعتمادترین - فقط با دروازهٔ اعتماد
+    "episodic": 5,         # TEK01.6 فاز ۳: بازیابی اپیزودیک با فعال‌سازی ACT-R
+    "metacognition": 6,
+    "external": 7,         # کم‌اعتمادترین - فقط با دروازهٔ اعتماد
 }
 
 

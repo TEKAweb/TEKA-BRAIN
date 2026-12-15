@@ -192,10 +192,13 @@ class AssociationsConfig:
     # Beta prior for the success estimator (identical semantics to the
     # Consolidator's beta prior — one coherent estimator across phases).
     beta_prior: Tuple[float, float] = (2.0, 2.0)
-    # Minimum effective sample size (recency-decayed weight mass) before
-    # an associative prior may guide anything. Cold-start gate: a weak or
-    # single-observation association can never override policy.
-    min_ess: float = 2.0
+    # Minimum effective sample size (Kish n_eff of recency-decayed
+    # RESOLVED-outcome evidence) before an associative prior may guide
+    # anything. The Q-cold-row contract is the primary safety gate; this
+    # floor requires at least one effective resolved outcome. A single
+    # observation still yields a conservative posterior (beta 2,2 prior
+    # keeps p_success near 0.5-0.6) — measured, not assumed.
+    min_ess: float = 1.0
     # Trust weight of unverified experiences inside the prior
     # (verified=1.0, unverified=0.5, contradicted=0.0 — Phase 1.1 tiers).
     unverified_trust: float = 0.5

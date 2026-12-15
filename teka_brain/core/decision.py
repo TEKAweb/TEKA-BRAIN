@@ -84,7 +84,8 @@ import numpy as np
 from teka_brain.core.routine_exec import ACTION_DELTAS  # noqa: F401 (contract)
 from teka_brain.core.arbitration import (
     ActionCandidate, ArbitrationEngine, Evidence,
-    evidence_from_association, evidence_from_fact, evidence_from_q)
+    evidence_from_association, evidence_from_episodic, evidence_from_fact,
+    evidence_from_q)
 from teka_brain.learning.rl.agents import QLearningAgent, NoValidActionError
 from teka_brain.memory.associations import AssociationEngine
 from teka_brain.memory.metacog_v2 import ExtendedMetacognition
@@ -117,6 +118,13 @@ class CognitiveDecisionConfig:
     meta_min_n: int = 5
     # سقف تجربه‌های بازیابی‌شدهٔ تداعی برای ساخت پیشین
     assoc_k: int = 8
+    # TEK01.6 فاز ۳.۲ — حالت پیشین تداعی:
+    #   "evidence" (پیش‌فرض) = برآوردگر شواهد-آگاه (مثبت + منفی، ESS کیش،
+    #     منشأ کامل، دروازهٔ نمونهٔ مؤثر) از outcome_prior موتور تداعی.
+    #   "legacy" = رفتار TEK01.5.1 (فقط پاداش مثبت × انرژی فعال‌سازی) —
+    #     فقط برای مقایسهٔ ablation.
+    # هر دو فقط وقتی Q سرد است فعال می‌شوند (قرارداد بازیابی سیاست).
+    assoc_prior_mode: str = "evidence"
     # بازطراحی بر پایهٔ شواهد فاز ۲ TEK01.5.1 (نتایج منفی labyrinth): گام‌های
     # برنامهٔ policy فقط وقتی اجرا می‌شوند که امید ریاضی کاندیدا حداقلِ این
     # شواهد را داشته باشد؛ زیر آن، مسیر امنِ بازگشت به سیاست عامل
@@ -159,7 +167,8 @@ class CognitiveDecisionConfig:
             "meta_w", "meta_min_n", "assoc_k", "plan_min_evidence",
             "wm_ban_scope",
             "wm_weight", "wm_decay", "wm_immediate_ban",
-            "wm_progress_window", "wm_loop_revisits", "fact_direct_trust")}
+            "wm_progress_window", "wm_loop_revisits", "fact_direct_trust",
+            "assoc_prior_mode")}
 
 
 @dataclass
@@ -362,19 +371,45 @@ class CognitiveDecisionPolicy:
 
     # ---------- پیشین‌های حافظه ----------
     def _assoc_prior(self, ctx: "CycleContext") -> Optional[Tuple[int, Dict[str, Any]]]:
-        """پیشین تداعی زیر سیاست سرد (سازوکار A).
+        """پیشین تداعی زیر سیاست سرد (سازوکار A) — TEK01.6 فاز ۳.۲.
 
-        درس اجرای اول: آستانهٔ «شکاف Q کوچک» در میانهٔ یادگیری بیش‌ازحد شلیک
-        می‌کرد و اکتشاف عامل را می‌ربود (10k+ فراخوانی، فروپاشی یادگیری).
-        قرارداد اصلاح‌شده: حافظهٔ تداعی فقط وقتی راهنمایی می‌کند که Q دربارهٔ
-        این وضعیت هیچ اطلاعاتی ندارد (سطر سرد/بازدیدنشده) — «بوت‌استرپ حافظه»،
-        نه رقابت با سیاست در حال یادگیری.
+        درس اجرای اول (TEK01.5.1): آستانهٔ «شکاف Q کوچک» در میانهٔ یادگیری
+        بیش‌ازحد شلیک می‌کرد و اکتشاف عامل را می‌ربود. قرارداد ثابت: حافظهٔ
+        تداعی فقط وقتی راهنمایی می‌کند که Q دربارهٔ این وضعیت هیچ اطلاعاتی
+        ندارد (سطر سرد/بازدیدنشده) — «بوت‌استرپ حافظه»، نه رقابت با سیاست.
+
+        حالت پیش‌فرض "evidence" (فاز ۳.۲): برآوردگر شواهد-آگاه موتور تداعی
+        — شواهد مثبت و منفی با واپاشی تازگی، ESS کیش، منشأ کامل،
+        اعتماد کران پایین بتا و دروازهٔ نمونهٔ مؤثر (ESS >= min_ess).
+        حالت "legacy": وزن انرژی×(۱+پاداش مثبت) TEK01.5.1، فقط برای
+        ablation — مثبت‌سوزاریِ مستندش، نتیجهٔ اندازه‌گیری‌شدهٔ فاز ۳.
         """
         if not (self.cfg.assoc_prior and self.associations is not None):
             return None
         q = getattr(ctx.agent, "Q", None)
         if q is None or not self._q_cold(ctx):
             return None
+        mode = getattr(self.cfg, "assoc_prior_mode", "evidence")
+        if mode == "evidence" and hasattr(self.associations, "outcome_prior"):
+            pr = self.associations.outcome_prior(int(ctx.state),
+                                                 ctx.context_name)
+            if pr is None:
+                return None
+            # تجربه‌های استفاده‌شده ثبت می‌شوند (ورودی «فایده» فراموشی سازگار)
+            try:
+                self.episodic.mark_retrieved(list(pr.provenance))
+            except Exception:  # noqa: BLE001 - ثبت فایده حیاتی نیست
+                pass
+            return int(pr.action), {
+                "prior": {str(pr.action): round(pr.p_success, 4)},
+                "retrieved": max(1, int(round(pr.ess))),
+                "mode": "evidence",
+                "p_success": round(pr.p_success, 4),
+                "ess": round(pr.ess, 4),
+                "confidence": round(pr.confidence, 4),
+                "provenance": list(pr.provenance[:8]),
+            }
+        # legacy path (رفتار TEK01.5.1 — فقط برای ablation)
         hits = self.associations.retrieve_for_state(
             int(ctx.state), ctx.context_name, spread=2, k=self.cfg.assoc_k)
         if not hits or self.store is None:
@@ -400,7 +435,7 @@ class CognitiveDecisionPolicy:
             pass
         return best_a, {"prior": {str(k): round(v, 4)
                                   for k, v in prior.items()},
-                        "retrieved": n_exp}
+                        "retrieved": n_exp, "mode": "legacy"}
 
     def _state_facts(self, ctx: "CycleContext") -> List[Dict[str, Any]]:
         """واقعیت‌های وضعیت-محور با محدودهٔ زمینهٔ جاری (سازوکار K).
@@ -683,7 +718,53 @@ class CognitiveDecisionPolicy:
                 goal_relevance=self._goal_relevance(ctx, int(a)),
                 context=ctx.context_name, created_step=step,
                 evidence_ids=(ev.id,), evidence_count=n_ret,
-                provenance={"prior": prior, "retrieved": n_ret}), [ev]))
+                provenance={"prior": prior, "retrieved": n_ret,
+                            "mode": det.get("mode", "legacy")}), [ev]))
+
+        # episodic - بازیابی اپیزودیک با فعال‌سازی ACT-R (فاز ۳.۱، فقط Q سرد)
+        # حافظهٔ اپیزودیک هم مثل پیشین تداعی فقط «بوت‌استرپ» است: هرگز با
+        # سیاست یادگرفته رقابت نمی‌کند و هرگز مرز اعتماد را دور نمی‌زند.
+        if (self.cfg.assoc_prior and self.episodic is not None
+                and hasattr(self.episodic, "retrieve")
+                and self._q_cold(ctx)):
+            try:
+                hits = self.episodic.retrieve(
+                    state=state, context=ctx.context_name,
+                    k=max(2, self.cfg.assoc_k // 2))
+            except Exception:  # noqa: BLE001 - بازیابی حیاتی نیست
+                hits = []
+            if hits:
+                votes: Dict[int, float] = {}
+                for e, act, _br in hits:
+                    if e.action is None:
+                        continue
+                    votes[int(e.action)] = votes.get(int(e.action), 0.0) + act
+                if votes:
+                    best_a = max(sorted(votes.keys()), key=lambda x: votes[x])
+                    top_exp, top_act, _br = hits[0]
+                    reward = float(top_exp.reward) if top_exp.reward is not None else 0.0
+                    # utility basis (documented): observed outcome quality of
+                    # the top retrieved experience, NOT a return estimate.
+                    u = 1.0 if reward > 0 else (0.0 if reward < 0 else 0.5)
+                    conf = self.episodic.retrieval_confidence(top_exp)
+                    ev = evidence_from_episodic(
+                        top_exp.id, float(top_act), reward,
+                        validation_status=top_exp.validation_status,
+                        origin=top_exp.origin, retrieval_confidence=conf,
+                        context=ctx.context_name, step=step)
+                    props.append((ActionCandidate(
+                        candidate_id=f"episodic:{best_a}:{step}",
+                        source="episodic", action=int(best_a),
+                        expected_utility=u,
+                        confidence=max(0.0, min(1.0, conf)),
+                        uncertainty=1.0 / (1.0 + len(hits)) ** 0.5,
+                        goal_relevance=self._goal_relevance(ctx, int(best_a)),
+                        context=ctx.context_name, created_step=step,
+                        evidence_ids=(ev.id,), evidence_count=len(hits),
+                        provenance={"utility_basis": "observed_outcome_quality",
+                                    "activation": round(float(top_act), 4),
+                                    "n_hits": len(hits),
+                                    "top_exp": top_exp.id}), [ev]))
 
         # planner - گام برنامهٔ policy (شبیه‌سازی، نه تعامل واقعی)
         plan = ctx.plan

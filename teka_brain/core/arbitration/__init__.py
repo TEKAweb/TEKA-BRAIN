@@ -16,8 +16,8 @@ from .arbitration import ArbitrationEngine, ArbitrationResult
 from .candidate import (ActionCandidate, CandidateError, REQUIRED_SOURCES,
                         SOURCE_PRIORITY)
 from .conflict import ConflictDetector, ConflictSet
-from .evidence import (Evidence, evidence_from_association, evidence_from_fact,
-                       evidence_from_q, evidence_from_routine)
+from .evidence import (Evidence, evidence_from_association, evidence_from_episodic,
+                       evidence_from_fact, evidence_from_q, evidence_from_routine)
 from .scoring import MODEL_VERSION, ScoringConfig, ScoringModel
 from .trace import ArbitrationTrace
 from .trust import TrustPolicy
@@ -27,8 +27,8 @@ __all__ = [
     "ArbitrationEngine", "ArbitrationResult",
     "ActionCandidate", "CandidateError", "REQUIRED_SOURCES", "SOURCE_PRIORITY",
     "ConflictDetector", "ConflictSet",
-    "Evidence", "evidence_from_association", "evidence_from_fact",
-    "evidence_from_q", "evidence_from_routine",
+    "Evidence", "evidence_from_association", "evidence_from_episodic",
+    "evidence_from_fact", "evidence_from_q", "evidence_from_routine",
     "MODEL_VERSION", "ScoringConfig", "ScoringModel",
     "ArbitrationTrace", "TrustPolicy",
 ]
