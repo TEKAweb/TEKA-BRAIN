@@ -549,6 +549,28 @@ class MemoryStore:
                 cx.execute("UPDATE experience SET archived=? WHERE id=?", (flag, eid))
         return len(exp_ids)
 
+    def update_experience_importance(self, exp_id: str, importance: float) -> bool:
+        """برچسب‌گذاری واقعی اهمیت (ورودی حفاظ فراموشی سازگار - TEK01.5.1 فاز ۵)."""
+        if not (0.0 <= importance <= 1.0):
+            raise ValueError("اهمیت باید در [0,1] باشد")
+        with self.transaction() as cx:
+            cur = cx.execute("UPDATE experience SET importance=? WHERE id=?",
+                             (float(importance), exp_id))
+            return cur.rowcount > 0
+
+    def count_experiences(self, *, kind: Optional[str] = None,
+                          include_archived: bool = True) -> int:
+        """شمارش تجربه‌ها (نشانwater تثبیت افزایشی - TEK01.5.1 فاز ۵)."""
+        q = ["SELECT COUNT(*) AS n FROM experience WHERE 1=1"]
+        args: List[Any] = []
+        if kind is not None:
+            q.append("AND kind=?")
+            args.append(kind)
+        if not include_archived:
+            q.append("AND archived=0")
+        row = self.conn.execute(" ".join(q), args).fetchone()
+        return int(row["n"]) if row else 0
+
     def hard_delete(self, exp_ids: List[str]) -> int:
         """حذف قطعی - فقط با فراخوانی صریح (فراموشی پیش‌فرض نرم است)."""
         if not exp_ids:

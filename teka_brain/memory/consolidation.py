@@ -82,8 +82,24 @@ class Consolidator:
     def consolidate_once(self, *, min_repeats: Optional[int] = None) -> ConsolidationReport:
         """یک چرخهٔ کامل تثبیت روی همهٔ تجربه‌های eligible."""
         min_rep = min_repeats if min_repeats is not None else self.cfg.min_repeats
-        report = ConsolidationReport()
         exps = self.store.query_experiences(kind="transition", limit=100000)
+        return self._consolidate_exps(exps, min_rep)
+
+    def consolidate_since(self, since: float, *,
+                          min_repeats: Optional[int] = None) -> ConsolidationReport:
+        """تثبیت افزایشی: فقط تجربه‌های تازه‌تر از نشانwater (TEK01.5.1 فاز ۵).
+
+        هم‌ارزی با consolidate_once: گروه‌بندی روی اعضای تازه؛ پشتوانهٔ
+        الگوهای قدیمی از طریق occurrences همان کلید در جدول واقعیت تقویت
+        می‌شود؛ هزینهٔ اسکن به تجربه‌های تازه محدود می‌شود.
+        """
+        min_rep = min_repeats if min_repeats is not None else self.cfg.min_repeats
+        exps = self.store.query_experiences(kind="transition", since=since,
+                                            limit=100000)
+        return self._consolidate_exps(exps, min_rep)
+
+    def _consolidate_exps(self, exps, min_rep: int) -> ConsolidationReport:
+        report = ConsolidationReport()
         report.cycles_scanned += 1
 
         groups: Dict[Tuple[str, ...], List[Experience]] = defaultdict(list)
