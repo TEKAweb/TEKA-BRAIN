@@ -78,8 +78,13 @@ class ActivationConfig:
       in "pure recency/frequency" units; ranking between candidates with
       the same (n, T) is unaffected by alpha.
     - ``history_k``: retained per-access history bound (storage budget).
-    - ``tau``: retrieval threshold (nats). Initial value -3.5; calibrated
-      against the retrieval-precision benchmark (sensitivity reported).
+    - ``tau``: retrieval threshold (nats). **Default None (disabled):**
+      the absolute activation scale depends on the time base — with
+      wall-clock epoch seconds the base level drifts downward forever
+      (a one-day-old memory already sits near \u22125.7 nats), so a fixed
+      threshold would silently disable retrieval. Enable a numeric tau
+      only when the time base is controlled (benchmarks inject virtual
+      time and calibrate tau there).
     - ``ctx_transfer``: multiplicative factor applied to cross-context
       matches (0.5 = one nat penalty in log space, ln(0.5) = -0.69).
       Wildcard (empty context) matches without penalty.
@@ -93,7 +98,7 @@ class ActivationConfig:
     decay: float = DEFAULT_DECAY
     alpha: float = 0.0
     history_k: int = DEFAULT_HISTORY_K
-    tau: float = -3.5
+    tau: Optional[float] = None
     ctx_transfer: float = 0.5
     pm_weight: float = 2.0
     mismatch_penalty: float = 1.0
@@ -118,6 +123,8 @@ class ActivationConfig:
             raise ValueError("pm_weight/mismatch_penalty/o_weight must be >= 0")
         if self.noise_sigma < 0:
             raise ValueError(f"noise_sigma must be >= 0: {self.noise_sigma}")
+        if self.tau is not None and not (-100.0 <= self.tau <= 100.0):
+            raise ValueError(f"tau must be in [-100,100] or None: {self.tau}")
 
 
 def base_level_from_history(access_times: Sequence[float], now: float,
@@ -281,6 +288,11 @@ class ActivationModel:
         return retrieval_latency_index(activation, self.cfg.latency_factor)
 
     def is_above_threshold(self, activation: float) -> bool:
+        """Retrieval-threshold gate. With tau=None (default) the gate is
+        open \u2014 ranking, k-limits and bounded pools control junk; a
+        numeric tau is only meaningful on a controlled time base."""
+        if self.cfg.tau is None:
+            return True
         return float(activation) >= self.cfg.tau
 
 

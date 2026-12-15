@@ -493,6 +493,14 @@ class AssociationEngine:
                 best_a, best_p, best_ess = a, p, ess
         if best_a is None:
             return None                       # cold-start gate
+        # Recommendation rule (documented): the prior recommends an action
+        # only when its posterior exceeds the beta prior's neutral point
+        # (p=0.5 = "no evidence of better than chance"). Evidence that an
+        # action mostly fails is NOT a recommendation — it must surface
+        # through the explicit failure-fact path (Phase 1.1), never as a
+        # positive prior.
+        if best_p < 0.5:
+            return None
         conf = _beta_lower_bound_w(stats[str(best_a)]["pos_w"],
                                    best_ess, a0, b0)
         pr = OutcomePrior(action=int(best_a), p_success=float(best_p),

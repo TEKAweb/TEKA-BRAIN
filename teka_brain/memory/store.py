@@ -680,9 +680,10 @@ class MemoryStore:
             if keep == "oldest":
                 members.sort(key=lambda r: (r["created_at"], r["id"]))
             kept = members[0]
-            dup_ids = [m["id"] for m in members[1:]]
-            extra = sum(int(m["occurrences"]) for m in dup_ids)
-            merge_plan.append((kept["id"], dup_ids, extra))
+            dup_rows = members[1:]
+            extra = sum(int(m["occurrences"]) for m in dup_rows)
+            merge_plan.append((kept["id"],
+                               [m["id"] for m in dup_rows], extra))
         if not dry_run:
             now = time.time()
             with self.transaction() as cx:
