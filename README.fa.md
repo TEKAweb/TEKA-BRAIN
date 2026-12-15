@@ -1,10 +1,38 @@
-# TEK01 — نخستین نسل آزمایشی TEKA BRAIN
+<p align="center">
+  <img src="media/brand/teka_recruit_poster.png" alt="پوستر استخدامی TEKA — به ارتش TEKA بپیوندید" width="520"/>
+</p>
 
-> پروژه مادر: **TEKA BRAIN** | نسل: **TEK01** | وضعیت: **TEK01.5.1 — بستن رفتاری مؤلفه‌های شناختی**
+<h1 align="center">TEKA&nbsp;BRAIN</h1>
+
+<p align="center">
+  <b>Learn · Adapt · Reason · Evaluate · Improve</b><br/>
+  یادگیری · سازگاری · استدلال · ارزیابی · بهبود<br/>
+  <sub>TEKA — MADE FOR TECHNOLOGY · INNOVATE. BUILD. LEAD.</sub>
+</p>
+
+<p align="center">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-295%20passing-2EA043">
+  <img alt="Network" src="https://img.shields.io/badge/network-I%2FO%20free-8250DF">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-C62052">
+  <img alt="Status" src="https://img.shields.io/badge/generation-TEK01.5.1-FF8C42">
+</p>
+
+> پروژه مادر: **TEKA BRAIN** | نسل: **TEK01** | وضعیت فعلی: **TEK01.5.1 — بستن رفتاری مؤلفه‌های شناختی**
 > (TEK01.5 ممیزی عمیق پایه است؛ مستندات فارسی نسخهٔ ۵.۱: `docs/tek01.5.1/` · راهنمای بین‌المللی: `README.md`)
+> نقشهٔ راه نسل بعد: `docs/tek01.6/SPEC.md` (TEK01.6 — برنامه‌ریزی‌شده، هنوز پیاده‌سازی نشده)
 > فلسفه: **Learn, adapt, reason, evaluate, improve** — یادگیری، سازگاری، استدلال، ارزیابی، بهبود.
 
-## وضعیت TEK01.4.1 (این نسخه)
+## تیزر سینمایی برند
+
+<p align="center">
+  <a href="media/brand/teka_teaser_v2.mp4"><img src="media/brand/teka_teaser_v2.gif" alt="تیزر سینمایی TEKA BRAIN — برای ویدیوی کامل کلیک کنید" width="560"/></a>
+</p>
+
+<p align="center">
+  <i>«ظهور یک هوش نو.» — برای تماشای <a href="media/brand/teka_teaser_v2.mp4">تیزر کامل ۱۰ ثانیه‌ای (MP4)</a> روی تصویر کلیک کنید · تریلر نخست: <a href="media/brand/teka_teaser_v1.mp4">teaser v1</a></i>
+</p>
+
+## وضعیت TEK01.4.1
 
 توسعه روی شاخهٔ `tek01.4.1-dev` از ریلیز قفل‌شدهٔ TEK01.4 (تگ `tek01.4-release`)؛
 هیچ مؤلفهٔ کارکردی بازنویسی نشد و ۱۹۷ آزمون پیشین سبز ماند. قابلیت‌های تازه:

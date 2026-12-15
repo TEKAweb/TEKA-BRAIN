@@ -1,23 +1,84 @@
-# TEKA BRAIN — TEK01 (experimental cognitive architecture)
+<p align="center">
+  <img src="media/brand/teka_recruit_poster.png" alt="JOIN THE TEKA ARMY — TEKA retro sci-fi recruitment poster" width="540"/>
+</p>
 
-> Mother project: **TEKA BRAIN** · Generation: **TEK01** · Current status: **TEK01.5.1 — cognitive component behaviorization** (TEK01.5 audit base preserved)
-> Philosophy: **Learn, adapt, reason, evaluate, improve.**
-> Language note: this README is the international (English) front page per project
-> policy; the Persian version lives in [README.fa.md](README.fa.md) and the release
-> history documentation remains bilingual.
+<h1 align="center">TEKA&nbsp;BRAIN</h1>
 
-TEK01 is a lightweight, **offline-first** cognitive architecture inspired by
-biological brain principles. It is an **experimental research system**, not a
-product: every capability below is reported together with the experiment or test
-that verifies it, and negative results are documented rather than hidden. The
-project makes **no** claims of AGI, consciousness, genuine emotions, or
-human-level reasoning.
+<h3 align="center">An offline-first experimental cognitive architecture</h3>
+
+<p align="center">
+  <b>Learn · Adapt · Reason · Evaluate · Improve</b><br/>
+  <sub>TEKA — MADE FOR TECHNOLOGY · INNOVATE. BUILD. LEAD.</sub>
+</p>
+
+<p align="center">
+  <a href="#quick-start"><img alt="Python" src="https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white"></a>
+  <img alt="Tests" src="https://img.shields.io/badge/tests-295%20passing-2EA043">
+  <img alt="Runtime" src="https://img.shields.io/badge/runtime%20deps-NumPy%20only-F7B32B">
+  <img alt="Network" src="https://img.shields.io/badge/network-I%2FO%20free-8250DF">
+  <img alt="Target" src="https://img.shields.io/badge/hardware-4%20GB%20%2F%20Windows%2010-0D6EFD">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-C62052"></a>
+  <img alt="Status" src="https://img.shields.io/badge/generation-TEK01.5.1-FF8C42">
+</p>
+
+---
+
+> **TEKA BRAIN (generation TEK01)** is a lightweight, **offline-first** cognitive architecture
+> inspired by biological brain principles. It is an **experimental research system**, not a
+> product: every capability in this README is reported together with the experiment or test
+> that verifies it, and negative results are documented rather than hidden. The project makes
+> **no** claims of AGI, consciousness, genuine emotions, or human-level reasoning.
+>
+> This is the international (English) front page per project policy — the Persian version
+> lives in [README.fa.md](README.fa.md), and the release-history documentation stays bilingual.
+
+---
+
+## The cinematic teaser
+
+<p align="center">
+  <a href="media/brand/teka_teaser_v2.mp4">
+    <img src="media/brand/teka_teaser_v2.gif" alt="TEKA BRAIN — 10-second cinematic technology teaser (click for the full MP4)" width="600"/>
+  </a>
+</p>
+
+<p align="center">
+  <i>“The rise of a new intelligence.” — click the frame for the
+  <a href="media/brand/teka_teaser_v2.mp4">full 10-second teaser (MP4)</a> ·
+  first brand trailer: <a href="media/brand/teka_teaser_v1.mp4">teaser v1</a></i>
+</p>
+
+## What TEKA BRAIN is
+
+A Q-learning / Watkins Q(λ) core learns in a 9×9 GridWorld family. Around it:
+
+- a **14-stage integrated cognitive loop** (perceive → context → working memory → associations →
+  routine selection → knowledge → planning → act → execute → observe → store → learn/evaluate →
+  consolidate → metacognition) with replaceable stages;
+- **four memory systems** (episodic, semantic, procedural, associative) on a versioned SQLite
+  store with migrations, corruption quarantine, backup/restore;
+- a **routine registry** — discovery → validated versioned records → confidence-gated selection →
+  controlled execution → adaptive collapse/rollback;
+- a lightweight **planner** (subgoals, alternatives, evidence comparison);
+- extended **metacognition** with calibration-aware abstention;
+- an **offline-first external-AI boundary** (authorization tokens, validation gates, provenance,
+  quarantine — real connectors intentionally not implemented).
+
+<p align="center">
+  <img src="docs/figures/diagram_architecture.png" alt="TEKA BRAIN architecture diagram" width="600"/>
+</p>
+
+<p align="center">
+  <img src="docs/figures/diagram_learning_loop.png" alt="TEKA BRAIN learning loop diagram" width="600"/>
+</p>
+
+Details: [docs/tek01.5/ARCHITECTURE.md](docs/tek01.5/ARCHITECTURE.md).
 
 ## What is verified in TEK01.5.1 (all numbers from reproducible runs)
 
-TEK01.5.1 made the seven components that TEK01.5's ablation had found
-"behaviorally inert" carry real, measurable decision traffic — without
-artificial effects, and with the legacy contract pinned:
+TEK01.5.1 made the seven components that TEK01.5's ablation had found "behaviorally inert"
+carry real, measurable decision traffic — without artificial effects, and with the legacy
+contract pinned:
 
 | Area | Verified status |
 | --- | --- |
@@ -47,21 +108,6 @@ artificial effects, and with the legacy contract pinned:
 | Ablation | honest finding: on the current workload the action policy is driven by the RL agent — 7 cognitive components are behaviorally inert; consolidation is the main runtime cost when run per-episode |
 | Resources | cold import ≈14 ms, CLI status ≈88 ms, full test suite 26 s @ 103 MB peak RSS, repo 19 MB, single runtime dependency (NumPy) — comfortably inside the 4 GB / Windows-10 target |
 | Reproducibility | same-runtime runs are bit-identical; the E12 cross-runtime sensitivity (mirror zero-shot 0.875↔0.375) root-caused to **OpenBLAS `DYNAMIC_ARCH` CPU-kernel dispatch** changing `dgemv` float ordering — hash seeds and threading excluded by experiment |
-
-## Architecture (one paragraph)
-
-A Q-learning / Watkins Q(λ) core learns in a 9×9 GridWorld family. Around it: a
-**14-stage integrated cognitive loop** (perceive → context → working memory →
-associations → routine selection → knowledge → planning → act → execute → observe →
-store → learn/evaluate → consolidate → metacognition) with replaceable stages; four
-memory systems (episodic, semantic, procedural, associative) on a versioned SQLite
-store; a **routine registry** (discovery → validated versioned records →
-confidence-gated selection → controlled execution → adaptive collapse/rollback);
-a lightweight planner (subgoals, alternatives, evidence comparison); extended
-metacognition with calibration-aware abstention; and an **offline-first external
-AI boundary** (authorization tokens, validation gates, provenance, quarantine —
-real connectors intentionally not implemented). Details:
-[docs/tek01.5/ARCHITECTURE.md](docs/tek01.5/ARCHITECTURE.md).
 
 ## Quick start
 
@@ -96,6 +142,18 @@ external-adapter layer defaults to disabled and its refusal path is tested.
   verdict, resources, and (since TEK01.5) a full environment fingerprint
   (NumPy/BLAS/CPU/hash-seed).
 
+## Generations — the research roadmap
+
+| Generation | Focus | Status |
+| --- | --- | --- |
+| TEK01.2 | first learning & memory foundations (E1–E4) | released (`v0.2.0-tek01.2`) |
+| TEK01.3 | memory expansion: prioritized replay, adaptive forgetting, hybrid boundary, repairs B1–B7 | released (`tek01.3-release`) |
+| TEK01.4 | routines, active-list Q(λ), transfer, 7-component evaluation (E8–E11) | released (`tek01.4-release`) |
+| TEK01.4.1 | reliability: planning, extended metacognition, CLI observability (E13–E16) | released |
+| TEK01.5 | deep audit: reproducibility forensics (E12 root cause), generalization, honest ablation | released |
+| TEK01.5.1 | cognitive component behaviorization — seven inert components given measurable decision traffic | **current** |
+| TEK01.6 | architecture reinforcement & research integration — lessons from Soar, ACT-R, OpenCog, Nengo; central arbitration engine; trust-aware memory; calibrated planning | **spec committed, implementation not started** · [docs/tek01.6/SPEC.md](docs/tek01.6/SPEC.md) |
+
 ## Honest limitations (selected — full list in docs/tek01.5/LIMITATIONS.md)
 
 - Narrow benchmarks (9×9 GridWorld family); transfer findings do not generalize
@@ -121,6 +179,8 @@ external-adapter layer defaults to disabled and its refusal path is tested.
   matrix, technical debt, baseline reproduction, E12 root cause, E15 root cause,
   long-term stability, generalization report, ablation study, architecture,
   experiments, reproducibility, limitations, research summary, changelog.
+- TEK01.6: `docs/tek01.6/SPEC.md` — the committed roadmap for the next generation
+  (planned; implementation not started).
 - Persian project docs: `docs/*.md` (24 files) and `README.fa.md`; English
   release/audit docs: `docs/en/`.
 - CI: `.github/workflows/ci.yml` — secret scan, architecture boundary check, full
@@ -133,17 +193,21 @@ capabilities or results; treat every prior report as a claim until
 independently verified; document failures visibly; no secrets in the repository
 (scanned before every push).
 
-## About
+## Join the TEKA army
 
-**TEKA BRAIN · TEK01** is an offline-first, experimental cognitive-architecture
-research project: a Q-learning / Watkins Q(λ) core wrapped in a 14-stage
-cognitive loop, four memory systems on a versioned SQLite store, a routine
-registry (discovery → confidence-gated selection → controlled execution →
-adaptive collapse/rollback), lightweight planning, and calibration-aware
-metacognition. Development is evidence-driven: every capability is tied to a
-reproducible experiment or test (E1–E16), negative results are documented, and
-no AGI or consciousness claims are made. Research line: TEK01.2 → TEK01.3 →
-TEK01.4 → TEK01.4.1 → TEK01.5 → TEK01.5.1. Persian front page:
-[README.fa.md](README.fa.md).
+The poster up top is our style — the work is open science. TEKA BRAIN is MIT-licensed
+and welcomes **developers, AI researchers, system architects, and designers**: start
+with [CONTRIBUTING.md](CONTRIBUTING.md), run the 295-test suite, keep every claim
+reproducible, and document your negative results.
+
+> **TOGETHER WE ARE STRONGER.**
+
+<div align="center">
+
+**TEKA — MADE FOR TECHNOLOGY** · *INNOVATE. BUILD. LEAD.*
 
 **Hashtags:** #CognitiveArchitecture #ArtificialIntelligence #ReinforcementLearning #QLearning #Metacognition #MemorySystems #RoutineLearning #OfflineFirst #Reproducibility #AblationStudy #Python #OpenResearch
+
+<sub>MIT License — see [LICENSE](LICENSE) · Persian front page: [README.fa.md](README.fa.md)</sub>
+
+</div>
