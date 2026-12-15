@@ -19,21 +19,73 @@
 from __future__ import annotations
 
 import json
+import math
 import time
 from collections import defaultdict, deque
-from typing import Any, Dict, List, Optional, Tuple
+from dataclasses import dataclass, field
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from teka_brain.config import AssociationsConfig
 from teka_brain.memory.store import Experience, MemoryStore
 
 
+@dataclass
+class OutcomePrior:
+    """TEK01.6 Phase 3.2 — evidence-aware associative prior result.
+
+    Provenance-preserving estimator over recency-decayed positive AND
+    negative outcome evidence. ``ess`` is the effective sample size
+    (sum of decayed evidence weights); ``confidence`` is the beta
+    lower bound used everywhere else in TEKA (one coherent estimator).
+    """
+
+    action: int
+    p_success: float
+    ess: float
+    confidence: float
+    provenance: List[str] = field(default_factory=list)
+    per_action: Dict[str, Dict[str, float]] = field(default_factory=dict)
+    gate: str = "ok"                      # ok | insufficient_evidence
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"action": int(self.action),
+                "p_success": round(self.p_success, 4),
+                "ess": round(self.ess, 4),
+                "confidence": round(self.confidence, 4),
+                "provenance": list(self.provenance[:8]),
+                "per_action": {k: {kk: round(vv, 4) for kk, vv in v.items()}
+                               for k, v in self.per_action.items()},
+                "gate": self.gate}
+
+
+def _beta_lower_bound_w(successes_w: float, trials_w: float,
+                        prior_a: float, prior_b: float) -> float:
+    """Beta lower bound on weighted evidence (continuous generalization
+    of Consolidator._beta_lower_bound: successes/trials may be fractional
+    recency-decayed weights). Same conservative penalty shape."""
+    a = prior_a + max(0.0, successes_w)
+    b = prior_b + max(0.0, trials_w - successes_w)
+    n = a + b
+    mean = a / n
+    var = a * b / (n * n * (n + 1.0))
+    return max(0.0, min(1.0, mean - math.sqrt(var)))
+
+
 class AssociationEngine:
-    """گراف تداعی با فعال‌سازی گسترشیابی و الگویابی سبک."""
+    """گراف تداعی با فعال‌سازی گسترشیابی و الگویابی سبک.
+
+    TEK01.6 Phase 3.2 adds: evidence-aware outcome prior with effective
+    sample size and provenance; context-aware spreading activation;
+    reliability/contradiction discounts; association retrieval history;
+    bounded graph maintenance (decay+prune+degree+edge budget).
+    """
 
     def __init__(self, store: MemoryStore, cfg: Optional[AssociationsConfig] = None) -> None:
         self.store = store
         self.cfg = cfg or AssociationsConfig()
         self._adj_cache: Dict[str, Dict[str, float]] = {}
+        self._ctx_cache: Dict[str, str] = {}
+        self._contradicted_cache: Optional[set] = None
 
     # ---------- ساخت یال ----------
     def associate_co_occurrence(self, exp_ids: List[str]) -> int:
@@ -131,19 +183,94 @@ class AssociationEngine:
             self._adj_cache[node] = adj
         return self._adj_cache[node]
 
+    def _node_context(self, node: str) -> str:
+        """Resolve the context of a graph node (experience id or stim:*).
+
+        Bounded: results are cached per node id; unknown nodes resolve to
+        '' (wildcard — no penalty, matching the activation model).
+        """
+        if node in self._ctx_cache:
+            return self._ctx_cache[node]
+        ctx = ""
+        if node.startswith("stim:"):
+            # stimulus nodes encode "<state_key>:a<action>" — no context tag
+            ctx = ""
+        else:
+            exp = self.store.get_experience(node)
+            if exp is not None and exp.tag.startswith("episodic:"):
+                ctx = exp.tag[len("episodic:"):]
+        self._ctx_cache[node] = ctx
+        return ctx
+
+    def _contradicted_nodes(self) -> set:
+        """Nodes whose (state, action) outcome evidence is contradictory.
+
+        A node is contradictory when the experiences sharing its
+        (context, state, action) show a meaningful minority outcome
+        (minority share >= cfg.conflict_margin) — same margin semantics
+        as the Consolidator. Result is cached until graph/experience
+        writes invalidate it.
+        """
+        if self._contradicted_cache is not None:
+            return self._contradicted_cache
+        rows = self.store.conn.execute(
+            "SELECT tag, state_key, action, reward, COUNT(*) AS n "
+            "FROM experience WHERE kind='transition' AND archived=0 "
+            "AND state_key IS NOT NULL GROUP BY tag, state_key, action, "
+            "CASE WHEN reward>0 THEN 1 WHEN reward<0 THEN -1 ELSE 0 END"
+        ).fetchall()
+        # counts[(tag, state_key, action)] = [n_pos, n_neg, n_zero]
+        counts: Dict[Tuple[str, Optional[str], Optional[int]], List[int]] = \
+            defaultdict(lambda: [0, 0, 0])
+        for r in rows:
+            idx = 1 if (r["reward"] or 0.0) < 0 else (0 if (r["reward"] or 0.0) > 0 else 2)
+            counts[(r["tag"], r["state_key"], r["action"])][idx] += r["n"]
+        bad: set = set()
+        margin = self.cfg.conflict_margin
+        for (tag, sk, _a), (n_pos, n_neg, _n0) in counts.items():
+            total = n_pos + n_neg + _n0
+            if total == 0 or sk is None:
+                continue
+            minority = min(n_pos, n_neg)
+            if total and minority and (minority / max(1, n_pos + n_neg)) >= margin \
+                    and n_pos > 0 and n_neg > 0:
+                # flag all member experiences of this (tag, state_key)
+                for r2 in self.store.conn.execute(
+                        "SELECT id FROM experience WHERE tag=? AND state_key=? "
+                        "AND kind='transition' AND archived=0", (tag, sk)).fetchall():
+                    bad.add(r2["id"])
+        self._contradicted_cache = bad
+        return bad
+
     def _invalidate(self, nodes: List[str]) -> None:
         for n in nodes:
             self._adj_cache.pop(n, None)
+            self._ctx_cache.pop(n, None)
+        self._contradicted_cache = None
 
     def activate(self, cue: List[Tuple[str, float]], spread: int = 2,
-                 k: int = 10, fan_out_decay: Optional[float] = None) -> List[Tuple[str, float]]:
+                 k: int = 10, fan_out_decay: Optional[float] = None,
+                 *, cue_context: str = "",
+                 context_aware: bool = True
+                 ) -> List[Tuple[str, float]]:
         """فعال‌سازی گسترشیابی از بذرهای نشانه.
 
         cue: فهرست (شناسهٔ گره، وزن نشانه). خروجی: k گرهٔ برتر با انرژی.
         پیچیدگی: O(spread × درجه) - سبک و بدون GPU.
+
+        Phase 3.2 delivery discounts (all multiplicative, bounded [0,1]):
+        - edge reliability: unreliable edges (weight < min_weight or
+          support < 2) deliver cfg.unreliable_discount of their weight;
+        - contradiction: nodes flagged contradictory deliver
+          cfg.unreliable_discount (their evidence disagrees with itself);
+        - context compatibility (context_aware=True, cue_context!=''):
+          cross-context delivery is scaled by cfg.ctx_transfer — the
+          same factor family as the episodic activation model.
         """
         if fan_out_decay is None:
             fan_out_decay = 0.5
+        cfg = self.cfg
+        bad = self._contradicted_nodes() if context_aware else set()
         energy: Dict[str, float] = {}
         frontier: Dict[str, float] = {}
         for node, w in cue:
@@ -155,6 +282,19 @@ class AssociationEngine:
             for node, e in frontier.items():
                 for nb, w in self._neighbors(node).items():
                     delivered = e * w * fan_out_decay
+                    if context_aware:
+                        edge = self._edge_weight(node, nb)
+                        if edge is not None and (
+                                edge < cfg.min_weight or
+                                self._edge_support(node, nb) < 2):
+                            delivered *= cfg.unreliable_discount
+                        if nb in bad or node in bad:
+                            delivered *= cfg.unreliable_discount
+                        if cue_context:
+                            nb_ctx = self._node_context(nb)
+                            if (cue_context and nb_ctx
+                                    and cue_context != nb_ctx):
+                                delivered *= cfg.ctx_transfer
                     if delivered > 1e-6 and delivered > energy.get(nb, 0.0):
                         energy[nb] = delivered
                         nxt[nb] = delivered
@@ -162,6 +302,33 @@ class AssociationEngine:
         ranked = sorted(energy.items(), key=lambda t: -t[1])
         seeds = {n for n, _ in cue}
         return [(n, e) for n, e in ranked if n not in seeds][:k]
+
+    def _edge_weight(self, src: str, dst: str) -> Optional[float]:
+        for a in self.store.get_associations_from(src):
+            if a["dst_id"] == dst:
+                return float(a["weight"])
+        return None
+
+    def _edge_support(self, src: str, dst: str) -> int:
+        for a in self.store.get_associations_from(src):
+            if a["dst_id"] == dst:
+                return int(a["support"])
+        return 0
+
+    def record_retrieval(self, node_ids: List[str], *, context: str = ""
+                         ) -> int:
+        """Association retrieval history (Phase 3.2 requirement).
+
+        Bounded per-node rows in ``memory_access`` (kind='association').
+        Feeds retrieval-aware forgetting and the metacognition digest.
+        """
+        n = 0
+        now = time.time()
+        for nid in node_ids:
+            self.store.record_access(nid, ts=now, success=True,
+                                     context=context, kind="association")
+            n += 1
+        return n
 
     def retrieve_with_cue(self, exp_ids_seed: List[str], seed_weights: Optional[List[float]] = None,
                           spread: int = 2, k: int = 10) -> List[Tuple[str, float]]:
@@ -191,6 +358,145 @@ class AssociationEngine:
         rows = self.store.query_experiences(state_key=key, limit=20)
         cue = [(e.id, 1.0 - 0.05 * i) for i, e in enumerate(rows)]
         return self.activate(cue, spread=spread, k=k)
+
+    # ---------- TEK01.6 Phase 3.2: evidence-aware outcome prior ----------
+    def outcome_prior(self, state: int, context: str = "", *,
+                      now: Optional[float] = None, k: int = 16
+                      ) -> Optional[OutcomePrior]:
+        """Evidence-aware associative prior for one state (Phase 3.2).
+
+        Replaces the legacy "positive-reward-only" weighting with a
+        provenance-preserving estimator over BOTH positive and negative
+        outcomes:
+
+        - evidence weight: w_i = (1 + Δt_i)^(-d) with Δt_i = t - t_i
+          (bounded shifted power law, same decay family d as the ACT-R
+          base level: 1.0 for an observation at t, 0.5 at Δt=3, 0.03 at
+          Δt=1000). The +1 shift bounds each observation's weight in
+          (0,1] so ESS stays interpretable as a recency-weighted
+          observation count and is not unit-fragile,
+          multiplied by the Phase-1.1 trust tier of the experience
+          (verified=1.0, unverified=cfg.unverified_trust,
+          contradicted=0.0 — contradicted evidence can never guide);
+        - per action: positive vs negative outcome weight sums;
+        - effective sample size: Kish's n_eff = (\u03a3w)^2 / \u03a3(w\u00b2) \u2014 the
+          standard ESS of weighted samples; unit-independent (n equal
+          observations always give ESS=n regardless of age), while
+          recency-skewed evidence honestly reduces ESS;
+        - p_success(a) = (pos_a + a0) / (pos_a + neg_a + a0 + b0)
+          (beta posterior mean with the shared TEKA prior; evidence
+          influence decays relative to the prior as memories age \u2014
+          the intended recency behavior);
+        - confidence: beta lower bound (continuous, weighted);
+        - gate: an action qualifies only if ITS OWN Kish ESS >=
+          cfg.min_ess (cold-start safety: no prior until real evidence
+          exists; a single dominating observation is insufficient).
+
+        Provenance: contributing experience ids are returned and recorded
+        in the bounded association retrieval history.
+        """
+        cfg = self.cfg
+        t_now = float(now) if now is not None else time.time()
+        key = f"{context}|s{int(state)}"
+        exps = self.store.query_experiences(state_key=key, kind="transition",
+                                            limit=max(k, 8))
+        if not exps:
+            return None
+        per_action: Dict[int, Dict[str, float]] = defaultdict(
+            lambda: {"pos": 0.0, "neg": 0.0, "provenance": 0.0,
+                     "w_sum": 0.0, "w_sq": 0.0})
+        provenance: List[str] = []
+        a0, b0 = cfg.beta_prior
+        for e in exps:
+            if e.action is None:
+                continue
+            trust = {"verified": 1.0}.get(e.validation_status,
+                                          cfg.unverified_trust)
+            if e.validation_status == "contradicted":
+                continue                      # مرز اعتماد فاز ۱.۱
+            r = float(e.reward) if e.reward is not None else 0.0
+            if r == 0.0:
+                continue                      # neutral: no outcome info
+            w = (1.0 + max(0.0, t_now - e.created_at)) ** (-cfg.outcome_decay)
+            w *= trust
+            # Dedup semantics: identical transitions merge into one row
+            # with occurrences=n — that is n independent observations of
+            # the same outcome, i.e. weight n*w with squared mass n*w^2
+            # (this keeps Kish ESS = n for n identical observations).
+            n_i = max(1, int(e.occurrences))
+            bucket = per_action[int(e.action)]
+            bucket["w_sum"] += n_i * w
+            bucket["w_sq"] += n_i * w * w
+            if r > 0:
+                bucket["pos"] += n_i * w
+            else:
+                bucket["neg"] += n_i * w
+            bucket["provenance"] += n_i
+            provenance.append(e.id)
+        if not per_action:
+            return None
+        stats: Dict[str, Dict[str, float]] = {}
+        best_a, best_p = None, -1.0
+        best_ess = 0.0
+        for a in sorted(per_action.keys()):
+            pos, neg = per_action[a]["pos"], per_action[a]["neg"]
+            wsum, wsum2 = per_action[a]["w_sum"], per_action[a]["w_sq"]
+            # Kish effective sample size (unit-independent):
+            ess = (wsum * wsum / wsum2) if wsum2 > 0 else 0.0
+            p = (pos + a0) / (pos + neg + a0 + b0)
+            stats[str(a)] = {"pos_w": pos, "neg_w": neg, "ess": ess,
+                             "p_success": p}
+            # Selection rule (documented): an action qualifies only with
+            # its OWN effective sample size >= min_ess; among qualified
+            # actions the highest posterior mean wins; ties break to the
+            # lower action index (deterministic).
+            if ess >= cfg.min_ess and p > best_p:
+                best_a, best_p, best_ess = a, p, ess
+        if best_a is None:
+            return None                       # cold-start gate
+        conf = _beta_lower_bound_w(stats[str(best_a)]["pos_w"],
+                                   best_ess, a0, b0)
+        pr = OutcomePrior(action=int(best_a), p_success=float(best_p),
+                          ess=float(best_ess), confidence=float(conf),
+                          provenance=provenance[:8], per_action=stats,
+                          gate="ok")
+        self.record_retrieval(pr.provenance, context=context)
+        return pr
+
+    # ---------- نگهداشت ساخت‌یافتهٔ گراف ----------
+    def enforce_edge_budget(self) -> int:
+        """Bounded graph growth: above cfg.edge_budget, weakest edges
+        (weight * log(1+support)) are removed first (soft delete)."""
+        all_a = self.store.get_all_associations(limit=1000000)
+        excess = len(all_a) - int(self.cfg.edge_budget)
+        if excess <= 0:
+            return 0
+        all_a.sort(key=lambda a: a["weight"] * math.log1p(max(0, a["support"])))
+        removed = 0
+        for a in all_a[:excess]:
+            if self.store.delete_association(a["src_id"], a["dst_id"],
+                                             a["kind"]):
+                removed += 1
+        self._adj_cache.clear()
+        return removed
+
+    def maintenance_cycle(self, *, decay: bool = True, prune: bool = True,
+                          degree: bool = True, budget: bool = True
+                          ) -> Dict[str, int]:
+        """One bounded maintenance cycle (decay → prune → degree → budget)."""
+        report = {"decayed": 0, "pruned": 0, "degree_removed": 0,
+                  "budget_removed": 0}
+        if decay:
+            report["decayed"] = self.decay_cycle()
+        if prune:
+            report["pruned"] = self.prune()
+        if degree:
+            report["degree_removed"] = self.enforce_max_degree()
+        if budget:
+            report["budget_removed"] = self.enforce_edge_budget()
+        self.store.record_event("associations", "maintenance_cycle",
+                                data=report)
+        return report
 
     # ---------- الگویابی ----------
     def frequent_pairs(self, min_support: int = 3, limit: int = 50) -> List[Dict[str, Any]]:

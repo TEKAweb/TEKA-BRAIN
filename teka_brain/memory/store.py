@@ -26,7 +26,29 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
+
+# TEK01.6 Phase 3: bounded per-memory retrieval history (ACT-R base-level
+# activations need presentation times) + lifecycle watermarks.
+_MEMORY_ACCESS_DDL = """
+    CREATE TABLE IF NOT EXISTS memory_access (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        node_id TEXT NOT NULL,
+        ts REAL NOT NULL,
+        success INTEGER NOT NULL DEFAULT 1,
+        context TEXT NOT NULL DEFAULT '',
+        kind TEXT NOT NULL DEFAULT 'episodic'
+    );
+    CREATE INDEX IF NOT EXISTS idx_memaccess_node ON memory_access(node_id, ts);
+"""
+
+_LIFECYCLE_STATE_DDL = """
+    CREATE TABLE IF NOT EXISTS lifecycle_state (
+        key TEXT PRIMARY KEY,
+        value TEXT NOT NULL,
+        updated_at REAL NOT NULL
+    );
+"""
 
 VALID_TEMPORAL = ("past", "present", "expected")
 VALID_VALIDATION = ("verified", "unverified", "contradicted")
@@ -277,6 +299,7 @@ class MemoryStore:
                 );
                 CREATE INDEX idx_routine_status ON routine(status);
             """)
+            self._create_phase3_tables()
             self._set_schema_version(SCHEMA_VERSION)
             self.conn.commit()
             return
@@ -333,6 +356,14 @@ class MemoryStore:
                 );
                 CREATE INDEX IF NOT EXISTS idx_routine_status ON routine(status);
             """)
+            self._set_schema_version(3)
+            self.conn.commit()
+            v = self._schema_version()
+        if v == 3 and v < SCHEMA_VERSION:
+            # TEK01.6 Phase 3 (schema v4): additive tables only — retrieval
+            # history + lifecycle watermarks. No existing column or row is
+            # touched; backup/restore compatibility is preserved.
+            self._create_phase3_tables()
             self._set_schema_version(SCHEMA_VERSION)
             self.conn.commit()
             return
@@ -400,6 +431,12 @@ class MemoryStore:
                 expected TEXT NOT NULL DEFAULT '', actual TEXT NOT NULL DEFAULT ''
             );
         """)
+        self._create_phase3_tables()
+
+    def _create_phase3_tables(self) -> None:
+        """TEK01.6 schema v4 additive tables (retrieval history, lifecycle)."""
+        self.conn.executescript(_MEMORY_ACCESS_DDL)
+        self.conn.executescript(_LIFECYCLE_STATE_DDL)
 
     @contextmanager
     def transaction(self):
@@ -537,7 +574,132 @@ class MemoryStore:
             for eid in exp_ids:
                 cx.execute("UPDATE experience SET access_count=access_count+1, last_access=? WHERE id=?",
                            (now, eid))
+        # TEK01.6 Phase 3: same path also persists the bounded retrieval
+        # history used by ACT-R base-level activations (success=True —
+        # touch() is only called for items actually returned/used).
+        for eid in exp_ids:
+            self.record_access(eid, ts=now, success=True, kind="episodic")
         return len(exp_ids)
+
+    # ---------- TEK01.6 Phase 3: bounded retrieval history ----------
+    def record_access(self, node_id: str, *, ts: Optional[float] = None,
+                      success: bool = True, context: str = "",
+                      kind: str = "episodic", keep_last: int = 8) -> int:
+        """Persist one bounded retrieval-history row for ``node_id``.
+
+        Used by episodic retrieval (ACT-R presentation times) and by
+        association retrieval tracking (kind='association'). The table is
+        bounded: only the ``keep_last`` most recent rows per node survive
+        (older rows are deleted in the same transaction). Returns the
+        number of rows kept for this node after the trim.
+        """
+        t = float(ts) if ts is not None else time.time()
+        with self.transaction() as cx:
+            cx.execute(
+                "INSERT INTO memory_access (node_id, ts, success, context, kind) "
+                "VALUES (?, ?, ?, ?, ?)",
+                (str(node_id), t, 1 if success else 0, str(context), str(kind)))
+            cx.execute(
+                "DELETE FROM memory_access WHERE node_id=? AND id NOT IN "
+                "(SELECT id FROM memory_access WHERE node_id=? "
+                " ORDER BY ts DESC, id DESC LIMIT ?)",
+                (str(node_id), str(node_id), int(max(1, keep_last))))
+            (n,) = cx.execute("SELECT COUNT(*) FROM memory_access WHERE node_id=?",
+                              (str(node_id),)).fetchone()
+        return int(n)
+
+    def access_history(self, node_id: str, k: int = 8) -> List[Tuple[float, int]]:
+        """Most recent retrieval times for a node: [(ts, success)] newest first."""
+        rows = self.conn.execute(
+            "SELECT ts, success FROM memory_access WHERE node_id=? "
+            "ORDER BY ts DESC, id DESC LIMIT ?", (str(node_id), int(k))).fetchall()
+        return [(float(r["ts"]), int(r["success"])) for r in rows]
+
+    def access_stats(self, node_id: str) -> Dict[str, int]:
+        """Aggregate retrieval stats for a node (over the bounded history)."""
+        row = self.conn.execute(
+            "SELECT COUNT(*) AS n, COALESCE(SUM(success),0) AS s "
+            "FROM memory_access WHERE node_id=?", (str(node_id),)).fetchone()
+        return {"n": int(row["n"]), "n_success": int(row["s"])}
+
+    def set_lifecycle_state(self, key: str, value: str) -> None:
+        """Persist a lifecycle watermark (e.g., consolidation progress)."""
+        now = time.time()
+        with self.transaction() as cx:
+            cx.execute(
+                "INSERT INTO lifecycle_state (key, value, updated_at) VALUES (?, ?, ?) "
+                "ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at",
+                (str(key), str(value), now))
+
+    def get_lifecycle_state(self, key: str) -> Optional[str]:
+        row = self.conn.execute("SELECT value FROM lifecycle_state WHERE key=?",
+                                (str(key),)).fetchone()
+        return row["value"] if row else None
+
+    def trim_event_log(self, keep_recent: int = 5000) -> int:
+        """Bounded telemetry: keep only the most recent event rows."""
+        with self.transaction() as cx:
+            cur = cx.execute(
+                "DELETE FROM event_log WHERE id NOT IN "
+                "(SELECT id FROM event_log ORDER BY ts DESC, id DESC LIMIT ?)",
+                (int(max(0, keep_recent)),))
+            return cur.rowcount
+
+    def trim_decision_log(self, keep_recent: int = 2000) -> int:
+        """Bounded telemetry: keep only the most recent decision rows."""
+        with self.transaction() as cx:
+            cur = cx.execute(
+                "DELETE FROM decision_log WHERE id NOT IN "
+                "(SELECT id FROM decision_log ORDER BY ts DESC, id DESC LIMIT ?)",
+                (int(max(0, keep_recent)),))
+            return cur.rowcount
+
+    def dedup_transitions(self, *, dry_run: bool = True,
+                          keep: str = "oldest") -> Dict[str, Any]:
+        """Merge exact-duplicate transitions (same semantic tuple).
+
+        Two active transitions are duplicates when they share
+        (tag, state_key, action, next_state, done, reward). Duplicates are
+        merged into the kept row: ``occurrences`` accumulates, and every
+        other copy is soft-archived (never hard-deleted). ``dry_run=True``
+        only reports what would happen. Returns a report dict.
+        """
+        rows = self.conn.execute(
+            "SELECT id, tag, state_key, action, next_state, done, reward, occurrences, "
+            "created_at FROM experience WHERE kind='transition' AND archived=0 "
+            "ORDER BY created_at ASC").fetchall()
+        groups: Dict[Tuple, List[sqlite3.Row]] = {}
+        for r in rows:
+            key = (r["tag"], r["state_key"], r["action"], r["next_state"],
+                   r["done"], r["reward"])
+            groups.setdefault(key, []).append(r)
+        merge_plan: List[Tuple[str, List[str], int]] = []
+        for key, members in groups.items():
+            if len(members) < 2:
+                continue
+            if keep == "oldest":
+                members.sort(key=lambda r: (r["created_at"], r["id"]))
+            kept = members[0]
+            dup_ids = [m["id"] for m in members[1:]]
+            extra = sum(int(m["occurrences"]) for m in dup_ids)
+            merge_plan.append((kept["id"], dup_ids, extra))
+        if not dry_run:
+            now = time.time()
+            with self.transaction() as cx:
+                for kept_id, dup_ids, extra in merge_plan:
+                    cx.execute(
+                        "UPDATE experience SET occurrences=occurrences+?, last_access=? "
+                        "WHERE id=?", (int(extra), now, kept_id))
+                    for did in dup_ids:
+                        cx.execute("UPDATE experience SET archived=1 WHERE id=?", (did,))
+            self.record_event("lifecycle", "dedup", data={
+                "merged_groups": len(merge_plan),
+                "archived_duplicates": sum(len(d) for _, d, _ in merge_plan)})
+        return {"duplicate_groups": len(merge_plan),
+                "duplicates": sum(len(d) for _, d, _ in merge_plan),
+                "dry_run": bool(dry_run),
+                "plan": [{"kept": k, "duplicates": d, "extra_occurrences": e}
+                         for k, d, e in merge_plan[:20]]}
 
     def archive(self, exp_ids: List[str], unarchive: bool = False) -> int:
         """کمانچه/بازیابی نرم - فراموشی به‌صورت پیش‌فرض بازیابی‌پذیر است."""
@@ -994,7 +1156,8 @@ class MemoryStore:
     def stats(self) -> Dict[str, Any]:
         counts: Dict[str, int] = {}
         for table in ("experience", "association", "semantic_fact", "skill",
-                      "event_log", "consolidation_log", "goal", "decision_log"):
+                      "event_log", "consolidation_log", "goal", "decision_log",
+                      "memory_access", "lifecycle_state"):
             if table in self._table_names():
                 (n,) = self.conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()
                 counts[table] = int(n)
@@ -1049,7 +1212,8 @@ class MemoryStore:
         dst.parent.mkdir(parents=True, exist_ok=True)
         with dst.open("w", encoding="utf-8") as fh:
             for table in ("experience", "association", "semantic_fact", "skill",
-                          "consolidation_log", "goal", "decision_log", "event_log"):
+                          "consolidation_log", "goal", "decision_log", "event_log",
+                          "memory_access", "lifecycle_state", "routine"):
                 cur = self.conn.execute(f"SELECT * FROM {table}")
                 cols = [d[0] for d in cur.description]
                 for row in cur.fetchall():

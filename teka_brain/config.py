@@ -185,6 +185,31 @@ class AssociationsConfig:
     prune_weight: float = 0.02         # زیر این وزن، تداعی کانديدا حذف نرم است
     co_occurrence_window: int = 3      # پنجرهٔ هم‌رخدادی تجربه‌ها در یک زمینه
     max_degree: int = 64               # سقف همسایه‌های هر گره (مهار رشد گراف)
+    # --- TEK01.6 Phase 3.2 (evidence-aware associative prior) ---
+    # Decay exponent for outcome evidence weights, same power-law family
+    # as the ACT-R base level (w_i = (t - t_i)^(-d)); scale-free ranking.
+    outcome_decay: float = 0.5
+    # Beta prior for the success estimator (identical semantics to the
+    # Consolidator's beta prior — one coherent estimator across phases).
+    beta_prior: Tuple[float, float] = (2.0, 2.0)
+    # Minimum effective sample size (recency-decayed weight mass) before
+    # an associative prior may guide anything. Cold-start gate: a weak or
+    # single-observation association can never override policy.
+    min_ess: float = 2.0
+    # Trust weight of unverified experiences inside the prior
+    # (verified=1.0, unverified=0.5, contradicted=0.0 — Phase 1.1 tiers).
+    unverified_trust: float = 0.5
+    # Context transfer for cross-context spreading delivery (matches the
+    # activation model's ctx_transfer; one nat in log space).
+    ctx_transfer: float = 0.5
+    # Discount applied to edges/nodes flagged unreliable or contradictory.
+    unreliable_discount: float = 0.5
+    # Minority share of contradictory outcomes that flags a state/action
+    # node (same margin semantics as ConsolidationConfig.conflict_margin).
+    conflict_margin: float = 0.15
+    # Total association-edge budget (bounded graph growth; maintenance
+    # cycle removes the weakest edges above this budget).
+    edge_budget: int = 20000
 
 
 @dataclass
