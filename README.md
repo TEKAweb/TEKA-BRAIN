@@ -1,24 +1,24 @@
 <p align="center">
-  <img src="media/brand/teka_recruit_poster.png" alt="JOIN THE TEKA ARMY — TEKA retro sci-fi recruitment poster" width="540"/>
+  <img src="media/brand/teka_banner_1080x360.jpg" alt="TEKA BRAIN — cinematic brand banner" width="100%"/>
 </p>
 
-<h1 align="center">TEKA&nbsp;BRAIN</h1>
+<h1 align="center">⚡ TEKA&nbsp;BRAIN ⚡</h1>
 
-<h3 align="center">An offline-first experimental cognitive architecture</h3>
+<h3 align="center">The Rise of a New Intelligence — an offline-first experimental cognitive architecture</h3>
 
 <p align="center">
-  <b>Learn · Adapt · Reason · Evaluate · Improve</b><br/>
+  <b>Learn · Adapt · Reason · Arbitrate · Evaluate · Improve</b><br/>
   <sub>TEKA — MADE FOR TECHNOLOGY · INNOVATE. BUILD. LEAD.</sub>
 </p>
 
 <p align="center">
   <a href="#quick-start"><img alt="Python" src="https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white"></a>
-  <img alt="Tests" src="https://img.shields.io/badge/tests-295%20passing-2EA043">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-326%20passing-2EA043">
   <img alt="Runtime" src="https://img.shields.io/badge/runtime%20deps-NumPy%20only-F7B32B">
   <img alt="Network" src="https://img.shields.io/badge/network-I%2FO%20free-8250DF">
   <img alt="Target" src="https://img.shields.io/badge/hardware-4%20GB%20%2F%20Windows%2010-0D6EFD">
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-C62052"></a>
-  <img alt="Status" src="https://img.shields.io/badge/generation-TEK01.5.1-FF8C42">
+  <img alt="Status" src="https://img.shields.io/badge/generation-TEK01.6--dev-FF8C42">
 </p>
 
 ---
@@ -34,17 +34,24 @@
 
 ---
 
-## The cinematic teaser
+## 🎬 The cinematic trailer
+
+<p align="center">
+  <img src="media/brand/teka_trailer_rise.mp4" alt="TEKA BRAIN — THE RISE OF A NEW INTELLIGENCE (cinematic brand trailer)" width="640"/>
+</p>
+
+<p align="center">
+  <i>“TEKA — THE RISE OF A NEW INTELLIGENCE.” — the official brand trailer (MP4 above).</i>
+</p>
 
 <p align="center">
   <a href="media/brand/teka_teaser_v2.mp4">
-    <img src="media/brand/teka_teaser_v2.gif" alt="TEKA BRAIN — 10-second cinematic technology teaser (click for the full MP4)" width="600"/>
+    <img src="media/brand/teka_teaser_v2.gif" alt="TEKA BRAIN — 10-second premium cinematic teaser (click for the full MP4)" width="600"/>
   </a>
 </p>
 
 <p align="center">
-  <i>“The rise of a new intelligence.” — click the frame for the
-  <a href="media/brand/teka_teaser_v2.mp4">full 10-second teaser (MP4)</a> ·
+  <i>10-second premium teaser — click the frame for the full MP4 ·
   first brand trailer: <a href="media/brand/teka_teaser_v1.mp4">teaser v1</a></i>
 </p>
 
@@ -57,6 +64,9 @@ A Q-learning / Watkins Q(λ) core learns in a 9×9 GridWorld family. Around it:
   consolidate → metacognition) with replaceable stages;
 - **four memory systems** (episodic, semantic, procedural, associative) on a versioned SQLite
   store with migrations, corruption quarantine, backup/restore;
+- a **central arbitration engine** — subsystems propose structured candidates, the engine
+  scores trust, utility, risk and uncertainty, resolves conflicts and can explicitly abstain
+  (TEK01.6, lessons drawn from Soar / ACT-R / OpenCog / Nengo);
 - a **routine registry** — discovery → validated versioned records → confidence-gated selection →
   controlled execution → adaptive collapse/rollback;
 - a lightweight **planner** (subgoals, alternatives, evidence comparison);
@@ -72,7 +82,54 @@ A Q-learning / Watkins Q(λ) core learns in a 9×9 GridWorld family. Around it:
   <img src="docs/figures/diagram_learning_loop.png" alt="TEKA BRAIN learning loop diagram" width="600"/>
 </p>
 
-Details: [docs/tek01.5/ARCHITECTURE.md](docs/tek01.5/ARCHITECTURE.md).
+Details: [docs/tek01.6/research_comparison.md](docs/tek01.6/research_comparison.md) ·
+[docs/tek01.5/ARCHITECTURE.md](docs/tek01.5/ARCHITECTURE.md).
+
+## ⚙️ TEK01.6 — architecture reinforcement (in progress on `tek01.6-dev`)
+
+TEK01.6 is a deep, source-level transformation toward a *coherent, trustworthy, adaptive,
+evidence-driven* architecture. Phases 0–2 are implemented and verified; nothing is claimed
+beyond its evidence.
+
+**Phase 0 — forensic baseline** (honest record): 295 tests (3 seed-flaky, documented),
+behavioral probes reproduce the published labyrinth gap, file hashes + environment recorded —
+[PHASE_00_BASELINE.md](docs/tek01.6/PHASE_00_BASELINE.md).
+
+**Phase 1.1 — semantic trust boundary.** An adversarial probe had proven an
+external-unverified fact could steer action selection. Now: only `verified` knowledge can
+directly control decisions; `unverified` remains a visible hypothesis; `contradicted` and
+`superseded` are excluded; provenance travels into the decision trace; confidence is never
+confused with verification.
+
+**Phase 1.2 — action-mask contract.** When every action is excluded, agents raised the
+problem silently by picking a banned action. Now a typed `NoValidActionError` is raised;
+recovery exists only through an explicit, always-recorded `act_with_recovery` path — uniformly
+across all six agent implementations; the legacy RNG stream is bit-identical.
+
+**Phase 1.3 — weighted working-memory guard.** The episode-wide hard ban (a documented
+negative result: 0.626 vs 0.859 legacy success rate in the labyrinth) was redesigned as a
+recency-decayed *penalty signal* plus loop/no-progress detection (true BFS distance-to-goal),
+a controlled recorded replan, and full explainability:
+
+| labyrinth — learning-speed success rate | legacy | v1 hard ban | recent | **weighted (new)** |
+| --- | --- | --- | --- | --- |
+| `succ_mean` (4 seeds × 200 episodes) | 0.8588 | 0.6262 | 0.7863 | **0.7812** (parity with recent, +15.5pp vs v1) |
+| success in last 50 episodes | 1.00 | 1.00 | 1.00 | 1.00 |
+
+Raw artifacts: `results/tek01_6/probe_baseline.json` (before) vs
+`results/tek01_6/probe_after_weighted.json` (after). Measured negative results stay in the
+trace: a manhattan-based progress signal, a deterministic lowest-index tie-break, and an
+over-strong penalty weight (0.6) each degraded the labyrinth before being repaired — all
+documented in the acceptance file. The remaining ~7.8pp labyrinth delta vs legacy is kept
+as an open, honestly-reported gap (no threshold was tuned to force a PASS).
+
+**Phase 2 — cognitive arbitration engine** (`teka_brain/core/arbitration/`): structured
+candidates with typed evidence, a trust table (verified 1.0 → external-unverified 0.10 →
+contradicted 0.0), documented scoring terms, Soar-style conflict resolution, typed
+abstention, and byte-identical traces under determinism. Patterns learned from
+**Soar** (proposal/preference/impasse), **ACT-R** (recency decay, evidence-count uncertainty),
+**OpenCog** (validation-state metadata), **Nengo** (probe-able decisions) — zero code copied,
+licenses respected — [research_comparison.md](docs/tek01.6/research_comparison.md).
 
 ## What is verified in TEK01.5.1 (all numbers from reproducible runs)
 
@@ -113,11 +170,11 @@ contract pinned:
 
 ```bash
 pip install -e ".[dev]"        # NumPy + pytest only
-python -m pytest tests/ -q     # 295 tests
+python -m pytest tests/ -q     # 326 tests
 python -m teka_brain.cli status          # CLI (17 read-mostly subcommands)
 python -m teka_brain.experiments.registry  # experiment registry (E1–E16)
 python scripts/verify_results.py --no-run  # artifact validation vs git HEAD
-python benchmarks/behavior/component_experiments.py --scenario classic  # TEK01.5.1 example
+python benchmarks/behavior/tek01_6_probe.py  # TEK01.6 before/after guard probe
 ```
 
 Offline by construction: the package performs no network I/O (grep-audited); the
@@ -138,8 +195,10 @@ external-adapter layer defaults to disabled and its refusal path is tested.
   runtime matrix), `benchmarks/adaptive_learning` (5 real-env arms × 2 scenarios),
   `benchmarks/long_term`, `benchmarks/generalization` (6 held-out variants × 6
   arms), `benchmarks/ablation` (9 ablations + replay pair), resource measurements.
+- TEK01.6 additions: `benchmarks/behavior/tek01_6_probe.py` — the weighted-guard
+  before/after evidence; arbitration unit coverage in `tests/test_tek01_6_phase1_2.py`.
 - Every result JSON carries pre-registered criteria, raw measurements, a PASS/FAIL
-  verdict, resources, and (since TEK01.5) a full environment fingerprint
+  verdict, resources, and a full environment fingerprint
   (NumPy/BLAS/CPU/hash-seed).
 
 ## Generations — the research roadmap
@@ -151,8 +210,8 @@ external-adapter layer defaults to disabled and its refusal path is tested.
 | TEK01.4 | routines, active-list Q(λ), transfer, 7-component evaluation (E8–E11) | released (`tek01.4-release`) |
 | TEK01.4.1 | reliability: planning, extended metacognition, CLI observability (E13–E16) | released |
 | TEK01.5 | deep audit: reproducibility forensics (E12 root cause), generalization, honest ablation | released |
-| TEK01.5.1 | cognitive component behaviorization — seven inert components given measurable decision traffic | **current** |
-| TEK01.6 | architecture reinforcement & research integration — lessons from Soar, ACT-R, OpenCog, Nengo; central arbitration engine; trust-aware memory; calibrated planning | **spec committed, implementation not started** · [docs/tek01.6/SPEC.md](docs/tek01.6/SPEC.md) |
+| TEK01.5.1 | cognitive component behaviorization — seven inert components given measurable decision traffic | released |
+| TEK01.6 | architecture reinforcement — trust boundary, action-mask contract, weighted WM guard, central arbitration engine; lessons from Soar, ACT-R, OpenCog, Nengo | **in progress — Phases 0–2 implemented & verified** · [docs/tek01.6/](docs/tek01.6/) |
 
 ## Honest limitations (selected — full list in docs/tek01.5/LIMITATIONS.md)
 
@@ -160,16 +219,17 @@ external-adapter layer defaults to disabled and its refusal path is tested.
   beyond this family and no general-intelligence claim is made.
 - Cross-runtime numeric portability requires `OPENBLAS_CORETYPE` pinning or the
   documented tolerance policy (per-seed zero-shot steps of 1/30).
-- In the current architecture, most cognitive components are **behaviorally inert**
-  on the standard workload (they shape memory state and observability, not action
-  selection); making them behaviorally effective is future research, not a patch.
-- Rollback in the routine registry currently resets validation evidence (version
-  granularity is coarse) — documented, not yet redesigned.
+- The arbitration scoring weights are documented defaults, not yet calibrated on
+  held-out outcomes (`calibration_version: none-v1` recorded honestly).
+- Three seed-flaky tests are documented at baseline and scheduled for Phase 7.
 - The Windows RAM-measurement unit bug was found and fixed; Windows remains
   untested on real hardware.
 
 ## Documentation
 
+- **TEK01.6: `docs/tek01.6/`** — SPEC (the committed roadmap), Phase 0 baseline
+  report, acceptance status, and the research comparison
+  (Soar / ACT-R / OpenCog / Nengo — what we took, what we refused, why).
 - TEK01.5.1: `docs/tek01.5.1/` — seven-component evidence audit, behavioral
   integration design, component experiments, interaction factorial + redesigns,
   E15 correction, forgetting/consolidation benchmarks, long-term validation,
@@ -179,8 +239,6 @@ external-adapter layer defaults to disabled and its refusal path is tested.
   matrix, technical debt, baseline reproduction, E12 root cause, E15 root cause,
   long-term stability, generalization report, ablation study, architecture,
   experiments, reproducibility, limitations, research summary, changelog.
-- TEK01.6: `docs/tek01.6/SPEC.md` — the committed roadmap for the next generation
-  (planned; implementation not started).
 - Persian project docs: `docs/*.md` (24 files) and `README.fa.md`; English
   release/audit docs: `docs/en/`.
 - CI: `.github/workflows/ci.yml` — secret scan, architecture boundary check, full
@@ -195,9 +253,13 @@ independently verified; document failures visibly; no secrets in the repository
 
 ## Join the TEKA army
 
-The poster up top is our style — the work is open science. TEKA BRAIN is MIT-licensed
+<p align="center">
+  <img src="media/brand/teka_recruit_poster.png" alt="JOIN THE TEKA ARMY — retro sci-fi recruitment poster" width="420"/>
+</p>
+
+The poster above is our style — the work is open science. TEKA BRAIN is MIT-licensed
 and welcomes **developers, AI researchers, system architects, and designers**: start
-with [CONTRIBUTING.md](CONTRIBUTING.md), run the 295-test suite, keep every claim
+with [CONTRIBUTING.md](CONTRIBUTING.md), run the 326-test suite, keep every claim
 reproducible, and document your negative results.
 
 > **TOGETHER WE ARE STRONGER.**
@@ -206,7 +268,7 @@ reproducible, and document your negative results.
 
 **TEKA — MADE FOR TECHNOLOGY** · *INNOVATE. BUILD. LEAD.*
 
-**Hashtags:** #CognitiveArchitecture #ArtificialIntelligence #ReinforcementLearning #QLearning #Metacognition #MemorySystems #RoutineLearning #OfflineFirst #Reproducibility #AblationStudy #Python #OpenResearch
+**Hashtags:** #CognitiveArchitecture #ArtificialIntelligence #ReinforcementLearning #QLearning #Metacognition #MemorySystems #ArbitrationEngine #Soar #ACTR #OpenCog #Nengo #OfflineFirst #Reproducibility #Python #OpenResearch
 
 <sub>MIT License — see [LICENSE](LICENSE) · Persian front page: [README.fa.md](README.fa.md)</sub>
 

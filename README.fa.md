@@ -1,36 +1,60 @@
 <p align="center">
-  <img src="media/brand/teka_recruit_poster.png" alt="پوستر استخدامی TEKA — به ارتش TEKA بپیوندید" width="520"/>
+  <img src="media/brand/teka_banner_1080x360.jpg" alt="بنر برند TEKA BRAIN" width="100%"/>
 </p>
 
-<h1 align="center">TEKA&nbsp;BRAIN</h1>
+<h1 align="center">⚡ TEKA&nbsp;BRAIN ⚡</h1>
 
 <p align="center">
-  <b>Learn · Adapt · Reason · Evaluate · Improve</b><br/>
-  یادگیری · سازگاری · استدلال · ارزیابی · بهبود<br/>
+  <b>Learn · Adapt · Reason · Arbitrate · Evaluate · Improve</b><br/>
+  یادگیری · سازگاری · استدلال · داوری · ارزیابی · بهبود<br/>
   <sub>TEKA — MADE FOR TECHNOLOGY · INNOVATE. BUILD. LEAD.</sub>
 </p>
 
 <p align="center">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-295%20passing-2EA043">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-326%20passing-2EA043">
   <img alt="Network" src="https://img.shields.io/badge/network-I%2FO%20free-8250DF">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-C62052">
-  <img alt="Status" src="https://img.shields.io/badge/generation-TEK01.5.1-FF8C42">
+  <img alt="Status" src="https://img.shields.io/badge/generation-TEK01.6--dev-FF8C42">
 </p>
 
-> پروژه مادر: **TEKA BRAIN** | نسل: **TEK01** | وضعیت فعلی: **TEK01.5.1 — بستن رفتاری مؤلفه‌های شناختی**
+> پروژه مادر: **TEKA BRAIN** | نسل: **TEK01** | وضعیت فعلی: **TEK01.6 — تقویت معماری شناختی (فازهای ۰–۲ پیاده و راستی‌آزمایی‌شده)**
 > (TEK01.5 ممیزی عمیق پایه است؛ مستندات فارسی نسخهٔ ۵.۱: `docs/tek01.5.1/` · راهنمای بین‌المللی: `README.md`)
-> نقشهٔ راه نسل بعد: `docs/tek01.6/SPEC.md` (TEK01.6 — برنامه‌ریزی‌شده، هنوز پیاده‌سازی نشده)
-> فلسفه: **Learn, adapt, reason, evaluate, improve** — یادگیری، سازگاری، استدلال، ارزیابی، بهبود.
+> سند فاز ۶: تحقیق Soar / ACT-R / OpenCog / Nengo در `docs/tek01.6/research_comparison.md` — صفر کد کپی، لایسنس‌ها رعایت‌شده.
+> فلسفه: **Learn, adapt, reason, arbitrate, evaluate, improve** — یادگیری، سازگاری، استدلال، داوری، ارزیابی، بهبود.
 
-## تیزر سینمایی برند
+## تریلر سینمایی برند
+
+<p align="center">
+  <img src="media/brand/teka_trailer_rise.mp4" alt="تریلر برند TEKA — THE RISE OF A NEW INTELLIGENCE" width="600"/>
+</p>
+
+<p align="center">
+  <i>«TEKA — ظهور یک هوش نو.» — تریلر رسمی برند (MP4 بالا) · تیزر ۱۰ ثانیه‌ای: <a href="media/brand/teka_teaser_v2.mp4">teaser v2</a> · تیزر نخست: <a href="media/brand/teka_teaser_v1.mp4">teaser v1</a></i>
+</p>
 
 <p align="center">
   <a href="media/brand/teka_teaser_v2.mp4"><img src="media/brand/teka_teaser_v2.gif" alt="تیزر سینمایی TEKA BRAIN — برای ویدیوی کامل کلیک کنید" width="560"/></a>
 </p>
 
-<p align="center">
-  <i>«ظهور یک هوش نو.» — برای تماشای <a href="media/brand/teka_teaser_v2.mp4">تیزر کامل ۱۰ ثانیه‌ای (MP4)</a> روی تصویر کلیک کنید · تریلر نخست: <a href="media/brand/teka_teaser_v1.mp4">teaser v1</a></i>
-</p>
+## وضعیت TEK01.6 (فازهای ۰–۲ — پیاده‌سازی‌شده و راستی‌آزمایی‌شده)
+
+- **فاز ۱.۱ — مرز اعتماد معنایی**: فکت `unverified/external` هرگز مستقیماً
+  اکشن را عوض نمی‌کند (آزمون متخاصم جفت‌شده با seed برابر)؛ `contradicted`
+  هرگز؛ `superseded` خارج از استدلال فعال؛ منشأ در رد تصمیم حفظ می‌شود.
+- **فاز ۱.۲ — قرارداد ماسک اکشن**: مجموعهٔ مجاز تهی => استثنای نوع‌دار
+  `NoValidActionError` در همهٔ ۶ عامل؛ بازیابی فقط از مسیر صریحِ ثبت‌شده؛
+  جریان RNG legacy بیت-یکسان ماند.
+- **فاز ۱.۳ — نگهبان وزنی حافظهٔ کاری**: ممنوعیت سخت فقط تکرارِ فوری؛
+  بقیه سیگنال وزنی واپاشیده؛ تشخیص حلقه و بی‌پیشرفتی با فاصلهٔ BFS واقعی؛
+  بازبرنامه‌ریزی ثبت‌شده. پذیرش مارپیچ: پاریتی با recent (0.7812 vs 0.7863)،
+  +15.5pp نسبت به ممنوعیت اپیزود-کامل؛ شکاف ~7.8pp با legacy صادقانه باز.
+- **فاز ۲ — موتور داوری شناختی** (`teka_brain/core/arbitration/`):
+  زیرسیستم‌ها پیشنهاد ساختاریافته می‌دهند، موتور با جدول اعتماد صریح،
+  شواهد نوع‌دار، تعارض ترجیحی و امتناع نوع‌دار انتخاب می‌کند؛ رد تصمیم
+  کاملاً قطعی و بازتولیدپذیر.
+- مستندات: `docs/tek01.6/` (SPEC، گزارش baseline فاز ۰، وضعیت پذیرش،
+  تحقیق مقایسه‌ای) · نتایج خام: `results/tek01_6/`.
+
 
 ## وضعیت TEK01.4.1
 
