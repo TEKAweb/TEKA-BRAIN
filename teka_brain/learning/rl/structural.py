@@ -20,7 +20,7 @@
 
 from __future__ import annotations
 
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 import numpy as np
 
@@ -109,15 +109,33 @@ class FeatureQLearningAgent(BaseAgent):
     def greedy_action(self, state: int) -> int:
         return int(np.argmax(self.q_values(state)))
 
-    def act(self, state: int, greedy: bool = False) -> int:
+    def act(self, state: int, greedy: bool = False,
+            exclude: Optional[Any] = None) -> int:
+        """TEK01.6 فاز ۱.۲: قرارداد یکنواخت ماسک اکشن (هرگز اکشن ممنوعِ خاموش)."""
         if not (0 <= state < self.n_states):
             raise AgentError(f"حالت خارج از بازه: {state}")
+        allowed = self._mask_allowed(exclude)
+        banned = len(allowed) < self.n_actions
         if greedy:
+            if banned:
+                q = self.q_values(state)
+                best_a, best_v = None, None
+                for a in allowed:
+                    v = float(q[a])
+                    if best_v is None or v > best_v:
+                        best_a, best_v = a, v
+                return int(best_a)
             return self.greedy_action(state)
         if self.rng.random() < self.epsilon:
+            if banned:
+                return int(allowed[self.rng.integers(0, len(allowed))])
             return int(self.rng.integers(0, self.n_actions))
         q = self.q_values(state)
-        ties = np.flatnonzero(np.isclose(q, q.max()))
+        if banned:
+            best = float(max(q[a] for a in allowed))
+            ties = [a for a in allowed if np.isclose(q[a], best)]
+        else:
+            ties = np.flatnonzero(np.isclose(q, q.max()))
         return int(self.rng.choice(ties))
 
     def learn(self, s: int, a: int, r: float, s2: int, done: bool,
@@ -196,15 +214,25 @@ class SimilarityRetrievalAgent(BaseAgent):
         ties = [a for a, m in means.items() if m >= best - 1e-12]
         return int(self.rng.choice(ties))
 
-    def act(self, state: int, greedy: bool = False) -> int:
+    def act(self, state: int, greedy: bool = False,
+            exclude: Optional[Any] = None) -> int:
+        """TEK01.6 فاز ۱.۲: قرارداد یکنواخت ماسک اکشن (هرگز اکشن ممنوعِ خاموش)."""
         if not (0 <= state < self.n_states):
             raise AgentError(f"حالت خارج از بازه: {state}")
+        allowed = self._mask_allowed(exclude)
+        banned = len(allowed) < self.n_actions
         f = self._features(state)
         if not greedy and self.rng.random() < self.epsilon:
+            if banned:
+                return int(allowed[self.rng.integers(0, len(allowed))])
             return int(self.rng.integers(0, self.n_actions))
         sug = self._best_from_neighbors(f)
         if sug is None:
+            if banned:
+                return int(allowed[self.rng.integers(0, len(allowed))])
             return int(self.rng.integers(0, self.n_actions))
+        if banned and int(sug) not in allowed:
+            return int(allowed[self.rng.integers(0, len(allowed))])
         return sug
 
     def learn(self, s: int, a: int, r: float, s2: int, done: bool,

@@ -68,21 +68,39 @@ class EpisodicGuidedAgent(QLearningAgent):
         snap["class"] = type(self).__name__
         super().restore(snap)
 
-    def act(self, state: int, greedy: bool = False) -> int:
+    def act(self, state: int, greedy: bool = False,
+            exclude: Optional[Any] = None) -> int:
+        """TEK01.6 فاز ۱.۲: قرارداد یکنواخت ماسک اکشن (هرگز اکشن ممنوعِ خاموش)."""
         if not (0 <= state < self.n_states):
             raise AgentError(f"حالت خارج از بازه: {state}")
+        allowed = self._mask_allowed(exclude)
+        banned = len(allowed) < self.n_actions
         if greedy:
+            if banned:
+                q = self.Q[state]
+                best_a, best_v = None, None
+                for a in allowed:
+                    v = float(q[a])
+                    if best_v is None or v > best_v:
+                        best_a, best_v = a, v
+                return int(best_a)
             return self.greedy_action(state)
         if self.rng.random() < self.epsilon:
             # اکتشاف: با احتمال memory_guidance از حافظهٔ اپیزودیک راهنمایی بگیر
             if self.rng.random() < self.memory_guidance:
                 sug = self.suggest_action(state)
-                if sug is not None:
-                    return sug
+                if sug is not None and (not banned or int(sug) in allowed):
+                    return int(sug)
+            if banned:
+                return int(allowed[self.rng.integers(0, len(allowed))])
             return int(self.rng.integers(0, self.n_actions))
         q = self.Q[state]
-        best = float(np.max(q))
-        ties = np.flatnonzero(np.isclose(q, best))
+        if banned:
+            best = float(max(q[a] for a in allowed))
+            ties = [a for a in allowed if np.isclose(q[a], best)]
+        else:
+            best = float(np.max(q))
+            ties = np.flatnonzero(np.isclose(q, best))
         return int(self.rng.choice(ties))
 
 
@@ -180,21 +198,40 @@ class SemanticProceduralAgent(QLearningAgent):
         super().__init__(n_states, n_actions, seed, **kw)
         self.prior = prior or SemanticWallPrior(n_states, n_actions)
 
-    def act(self, state: int, greedy: bool = False) -> int:
+    def act(self, state: int, greedy: bool = False,
+            exclude: Optional[Any] = None) -> int:
+        """TEK01.6 فاز ۱.۲: قرارداد یکنواخت ماسک اکشن (هرگز اکشن ممنوعِ خاموش)."""
         if not (0 <= state < self.n_states):
             raise AgentError(f"حالت خارج از بازه: {state}")
+        allowed = self._mask_allowed(exclude)
+        banned = len(allowed) < self.n_actions
         if greedy:
+            if banned:
+                q = self.Q[state]
+                best_a, best_v = None, None
+                for a in allowed:
+                    v = float(q[a])
+                    if best_v is None or v > best_v:
+                        best_a, best_v = a, v
+                return int(best_a)
             return self.greedy_action(state)
         if self.rng.random() < self.epsilon:
             # اکتشاف: با احتمال prior_strength از میان اکشن‌های غیرماسک‌شده
             if self.rng.random() < self.prior.prior_strength:
-                allowed = [a for a in range(self.n_actions) if not self.prior.masked(state, a)]
-                if allowed:
-                    return int(self.rng.choice(allowed))
+                pref = [a for a in allowed
+                        if not self.prior.masked(state, a)]
+                if pref:
+                    return int(self.rng.choice(pref))
+            if banned:
+                return int(allowed[self.rng.integers(0, len(allowed))])
             return int(self.rng.integers(0, self.n_actions))
         q = self.Q[state]
-        best = float(np.max(q))
-        ties = np.flatnonzero(np.isclose(q, best))
+        if banned:
+            best = float(max(q[a] for a in allowed))
+            ties = [a for a in allowed if np.isclose(q[a], best)]
+        else:
+            best = float(np.max(q))
+            ties = np.flatnonzero(np.isclose(q, best))
         return int(self.rng.choice(ties))
 
     def learn(self, s: int, a: int, r: float, s2: int, done: bool, a2: int | None = None) -> None:

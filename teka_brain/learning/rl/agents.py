@@ -28,7 +28,8 @@ import json
 import math
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Any, Dict, Optional
+from collections import deque
+from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
@@ -40,8 +41,25 @@ class AgentError(ValueError):
     """انتقال تجربهٔ نامعتبر یا پیکربندی نادرست عامل."""
 
 
+class NoValidActionError(AgentError):
+    """TEK01.6 فاز ۱.۲ - هیچ اکشن مجازی برای انتخاب باقی نمانده است.
+
+    قرارداد ماسک اکشن: وقتی همهٔ اکشن‌های محیط برای گام جاری ممنوع/حذف
+    شده‌اند، عامل هرگز «بی‌صدا» اکشن ممنوع برنمی‌گزیند؛ به‌جای آن این
+    استثنای نوع‌دار پرتاب می‌شود تا لایهٔ بالاتر (سیاست تصمیم/داوری)
+    دربارهٔ بازیابی کنترل‌شده تصمیم بگیرد و آن را ثبت کند.
+    """
+
+
 class BaseAgent(ABC):
-    """رابط مشترک همه عامل‌ها؛ RNG مستقل برای بازتولیدپذیری."""
+    """رابط مشترک همه عامل‌ها؛ RNG مستقل برای بازتولیدپذیری.
+
+    TEK01.6 فاز ۱.۲ - قرارداد یکنواخت ماسک اکشن برای همهٔ عامل‌ها:
+    ``act(state, greedy, exclude)`` هرگز اکشن ممنوع را بی‌صدا برنمی‌گزیند؛
+    با مجموعهٔ خالیِ اکشن‌های مجاز استثنای نوع‌دار ``NoValidActionError``
+    پرتاب می‌شود. بازیابی کنترل‌شده فقط از مسیر صریح
+    ``act_with_recovery`` رخ می‌دهد و همیشه ثبت می‌شود.
+    """
 
     name = "base"
 
@@ -51,6 +69,50 @@ class BaseAgent(ABC):
         self.n_states = n_states
         self.n_actions = n_actions
         self.rng = np.random.default_rng(seed)
+        # TEK01.6: گزارش بازیابی‌های ثبت‌شده (سقف‌دار - تلمتری محدود)
+        self.recovery_log: Deque[Dict[str, Any]] = deque(maxlen=1000)
+
+    def _mask_allowed(self, exclude: Optional["Any"]) -> List[int]:
+        """محاسبهٔ اکشن‌های مجاز از ماسک (ورودی نامعتبر => خطای کنترل‌شده)."""
+        if exclude is None:
+            return list(range(self.n_actions))
+        try:
+            banned = {int(a) for a in exclude}
+        except (TypeError, ValueError) as exc:
+            raise AgentError(f"ماسک اکشن نامعتبر: {exclude!r}") from exc
+        allowed = [a for a in range(self.n_actions) if a not in banned]
+        if not allowed:
+            raise NoValidActionError(
+                f"همهٔ {self.n_actions} اکشن ممنوع‌اند؛ اکشن مجازی باقی نمانده "
+                f"(ممنوع: {sorted(banned)})")
+        return allowed
+
+    def act_with_recovery(self, state: int, greedy: bool = False,
+                          exclude: Optional["Any"] = None,
+                          *, reason: str = "unspecified") -> Tuple[int, Dict[str, Any]]:
+        """انتخاب اکشن با بازیابی کنترل‌شده و ثبت‌شده (TEK01.6 فاز ۱.۲).
+
+        - اگر اکشن مجاز موجود باشد: رفتار ``act`` عیناً اجرا می‌شود و
+          هیچ بازیابی‌ای ثبت نمی‌شود.
+        - اگر همهٔ اکشن‌ها ممنوع باشند: یک بازگشایی صریح رخ می‌دهد
+          (انتخاب انگار ماسکی وجود ندارد)، اما این تصمیم در
+          ``recovery_log`` با دلیل ثبت می‌شود - هیچ انتخابِ ممنوعِ خاموشی
+          وجود ندارد.
+        خروجی: (اکشن، گزارش‌فراشنویت بازیابی)
+        """
+        try:
+            a = self.act(state, greedy=greedy, exclude=exclude)
+            return int(a), {"recovery": False, "reason": reason,
+                            "state": int(state), "greedy": bool(greedy),
+                            "excluded": sorted(int(x) for x in exclude) if exclude else []}
+        except NoValidActionError as exc:
+            a = self.act(state, greedy=greedy, exclude=None)   # بازگشایی صریح
+            rec = {"recovery": True, "reason": str(reason),
+                   "state": int(state), "greedy": bool(greedy),
+                   "relaxed_bans": sorted(int(x) for x in exclude) if exclude else [],
+                   "error": str(exc)}
+            self.recovery_log.append(rec)
+            return int(a), rec
 
     @abstractmethod
     def act(self, state: int, greedy: bool = False) -> int:
@@ -90,12 +152,18 @@ class BaseAgent(ABC):
 
 
 class RandomAgent(BaseAgent):
-    """خط پایه: انتخاب یکنواخت تصادفی؛ هیچ یادگیری‌ای رخ نمی‌دهد."""
+    """خط پایه: انتخاب یکنواخت تصادفی؛ هیچ یادگیری‌ای رخ نمی‌دهد.
+
+    TEK01.6 فاز ۱.۲: ``exclude`` با قرارداد یکنواخت ماسک پشتیبانی می‌شود
+    (نمونه‌گیری یکنواخت فقط از اکشن‌های مجاز).
+    """
 
     name = "random"
 
-    def act(self, state: int, greedy: bool = False) -> int:
-        return int(self.rng.integers(0, self.n_actions))
+    def act(self, state: int, greedy: bool = False,
+            exclude: Optional["Any"] = None) -> int:
+        allowed = self._mask_allowed(exclude)
+        return int(allowed[self.rng.integers(0, len(allowed))])
 
     def learn(self, s: int, a: int, r: float, s2: int, done: bool, a2: int | None = None) -> None:
         self._validate_transition(s, a, r, s2, done, a2)
@@ -128,6 +196,9 @@ class QLearningAgent(BaseAgent):
         self.epsilon = epsilon_start
         self.epsilon_min, self.epsilon_decay = epsilon_min, epsilon_decay
         self.Q = np.zeros((n_states, n_actions), dtype=np.float64)
+        # TEK01.6 فاز ۲: شمار به‌روزرسانی واقعی هر (s,a) — ورودی عدم‌قطعیت
+        # صادقانه در داوری (uncertainty = 1/sqrt(1+n)) و فازهای بعدی.
+        self.n_backups = np.zeros((n_states, n_actions), dtype=np.int64)
 
     # ---------- تعریف واحد اکشن حریصانه ----------
     def greedy_action(self, state: int) -> int:
@@ -142,11 +213,19 @@ class QLearningAgent(BaseAgent):
         اکشن‌های ممنوع برای همین گام است (مثلاً برخوردی که همین اپیزود در همین
         وضعیت رخ داده). وقتی ``exclude`` تهی/None باشد، مسیر اجرا و جریان RNG
         دقیقاً همان رفتار legacy است (قرارداد بازتولیدپذیری حفظ می‌شود).
+
+        ترمیم TEK01.6 فاز ۱.۲ (قرارداد ماسک اکشن):
+        - اکشن ممنوع هرگز بی‌صدا انتخاب نمی‌شود؛ در هر سه مسیر
+          (حریصانه/اکتشافی/بهره‌برداری) فقط از ``allowed`` انتخاب می‌شود.
+        - اگر ``allowed`` تهی باشد، استثنای نوع‌دار ``NoValidActionError``
+          پرتاب می‌شود (نسخهٔ قبلی در این حالت بی‌صدا اکشن ممنوع می‌گزید).
+          بازیابی کنترل‌شده فقط از ``act_with_recovery`` و با ثبت.
         """
         if not (0 <= state < self.n_states):
             raise AgentError(f"حالت خارج از بازه: {state}")
-        banned = {int(a) for a in exclude} if exclude else set()
-        allowed = [a for a in range(self.n_actions) if a not in banned]
+        # TEK01.6: محاسبهٔ واحد اکشن‌های مجاز + خطای نوع‌دار روی مجموعهٔ تهی
+        allowed = self._mask_allowed(exclude)
+        banned = len(allowed) < self.n_actions
         if greedy:
             # ترمیم B2: در ارزیابی هیچ مصرفی از RNG عامل رخ نمی‌دهد.
             if banned:
@@ -160,11 +239,11 @@ class QLearningAgent(BaseAgent):
                     return best_a
             return self.greedy_action(state)
         if self.rng.random() < self.epsilon:
-            if banned and allowed:
+            if banned:
                 return int(allowed[self.rng.integers(0, len(allowed))])
             return int(self.rng.integers(0, self.n_actions))
         q = self.Q[state]
-        if banned and allowed:
+        if banned:
             best = float(max(q[a] for a in allowed))
             ties = [a for a in allowed if np.isclose(q[a], best)]
         else:
@@ -177,6 +256,7 @@ class QLearningAgent(BaseAgent):
         self._validate_transition(s, a, r, s2, done, a2)
         target = r if done else r + self.gamma * float(np.max(self.Q[s2]))
         self.Q[s, a] += self.alpha * (target - self.Q[s, a])
+        self.n_backups[s, a] += 1          # TEK01.6: آمار واقعی به‌روزرسانی
         # پایداری عددی: گیرهٔ بازه
         self.Q[s, a] = float(np.clip(self.Q[s, a], -_Q_CLIP, _Q_CLIP))
 
@@ -192,6 +272,7 @@ class QLearningAgent(BaseAgent):
             "epsilon": self.epsilon, "epsilon_min": self.epsilon_min,
             "epsilon_decay": self.epsilon_decay,
             "Q": self.Q.tolist(),
+            "n_backups": self.n_backups.tolist(),
         }
 
     def restore(self, snap: Dict[str, Any]) -> None:
@@ -201,6 +282,14 @@ class QLearningAgent(BaseAgent):
             raise AgentError(f"ناسازگاری ابعاد جدول Q: {Q.shape} در برابر {self.Q.shape}")
         self.Q = Q
         self.epsilon = float(snap.get("epsilon", self.epsilon_min))
+        # TEK01.6: اسنپ‌شات‌های قدیمی بدون n_backups پذیرفته می‌شوند
+        # (فیلد الحاقی — سازگاری رو به عقب)
+        nb = snap.get("n_backups")
+        if nb is not None:
+            nb_arr = np.asarray(nb, dtype=np.int64)
+            if nb_arr.shape != self.n_backups.shape:
+                raise AgentError(f"ناسازگاری ابعاد n_backups: {nb_arr.shape}")
+            self.n_backups = nb_arr
 
     def save_state(self, path: Path | str) -> None:
         Path(path).write_text(json.dumps(self.snapshot(), ensure_ascii=False), "utf-8")
@@ -248,6 +337,7 @@ class WatkinsQLambdaAgent(QLearningAgent):
         delta = r + self.gamma * max_q2 - self.Q[s, a]
         self.e[s, a] += 1.0
         self.Q += self.alpha * delta * self.e
+        self.n_backups[s, a] += 1          # TEK01.6: آمار واقعی به‌روزرسانی
         np.clip(self.Q, -_Q_CLIP, _Q_CLIP, out=self.Q)
 
         if greedy_next:
