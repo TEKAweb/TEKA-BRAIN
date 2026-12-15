@@ -93,6 +93,9 @@ class ActivationConfig:
     - ``o_weight``: outcome-quality weight (nats for a proven success).
     - ``noise_sigma``: logistic retrieval noise scale (0 = deterministic).
     - ``latency_factor`` F: predictive latency index scale.
+    - ``tiebreak``: deterministic result tie-break — "recency" (default:
+      newer created_at first) or "id" (ablations that must remove ALL
+      recency influence from an arm, including the tie-break).
     """
 
     decay: float = DEFAULT_DECAY
@@ -105,6 +108,7 @@ class ActivationConfig:
     o_weight: float = 1.0
     noise_sigma: float = 0.0
     latency_factor: float = 1.0
+    tiebreak: str = "recency"
 
     def to_dict(self) -> Dict[str, float]:
         return {k: getattr(self, k) for k in (
@@ -113,8 +117,11 @@ class ActivationConfig:
 
     def validate(self) -> None:
         """Fail fast on nonsensical configuration (explicit error handling)."""
-        if not (0.0 < self.decay < 2.0):
-            raise ValueError(f"decay must be in (0,2): {self.decay}")
+        # decay=0 is the documented "frequency-only" ablation case
+        # ((t - t_j)^0 = 1: base level collapses to ln(n)); d>0 required
+        # for real recency sensitivity.
+        if not (0.0 <= self.decay < 2.0):
+            raise ValueError(f"decay must be in [0,2): {self.decay}")
         if self.history_k < 1:
             raise ValueError(f"history_k must be >= 1: {self.history_k}")
         if not (0.0 <= self.ctx_transfer <= 1.0):
@@ -125,6 +132,9 @@ class ActivationConfig:
             raise ValueError(f"noise_sigma must be >= 0: {self.noise_sigma}")
         if self.tau is not None and not (-100.0 <= self.tau <= 100.0):
             raise ValueError(f"tau must be in [-100,100] or None: {self.tau}")
+        if self.tiebreak not in ("recency", "id"):
+            raise ValueError(f"tiebreak must be 'recency' or 'id': "
+                             f"{self.tiebreak}")
 
 
 def base_level_from_history(access_times: Sequence[float], now: float,

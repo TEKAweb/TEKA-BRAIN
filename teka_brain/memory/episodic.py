@@ -263,7 +263,13 @@ class EpisodicMemory:
             if not model.is_above_threshold(br["activation"]):
                 continue
             scored.append((br["activation"], exp.created_at, exp.id, exp, br))
-        scored.sort(key=lambda t: (-t[0], -t[1], t[2]))
+        # Deterministic tie-break (documented): "recency" = newer first
+        # (default), or pure id order for ablation arms that must remove
+        # every trace of recency influence.
+        if getattr(model.cfg, "tiebreak", "recency") == "recency":
+            scored.sort(key=lambda t: (-t[0], -t[1], t[2]))
+        else:
+            scored.sort(key=lambda t: (-t[0], t[2]))
         top = scored[:max(0, int(k))]
         out = [(e, a, br) for a, _c, _i, e, br in top]
         self.last_retrieval_breakdown = [
