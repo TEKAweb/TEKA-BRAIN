@@ -1,107 +1,110 @@
-# TEK01 — نخستین نسل آزمایشی TEKA BRAIN
+# TEKA BRAIN — TEK01 (experimental cognitive architecture)
 
-> پروژه مادر: **TEKA BRAIN** | نسل: **TEK01** | وضعیت: **TEK01.4.1 — تحول شناختی عملیاتی**
-> فلسفه: **Learn, adapt, reason, evaluate, improve** — یادگیری، سازگاری، استدلال، ارزیابی، بهبود.
+> Mother project: **TEKA BRAIN** · Generation: **TEK01** · Current status: **TEK01.5 — deep technical audit, reliability & generalization**
+> Philosophy: **Learn, adapt, reason, evaluate, improve.**
+> Language note: this README is the international (English) front page per project
+> policy; the Persian version lives in [README.fa.md](README.fa.md) and the release
+> history documentation remains bilingual.
 
-## وضعیت TEK01.4.1 (این نسخه)
+TEK01 is a lightweight, **offline-first** cognitive architecture inspired by
+biological brain principles. It is an **experimental research system**, not a
+product: every capability below is reported together with the experiment or test
+that verifies it, and negative results are documented rather than hidden. The
+project makes **no** claims of AGI, consciousness, genuine emotions, or
+human-level reasoning.
 
-توسعه روی شاخهٔ `tek01.4.1-dev` از ریلیز قفل‌شدهٔ TEK01.4 (تگ `tek01.4-release`)؛
-هیچ مؤلفهٔ کارکردی بازنویسی نشد و ۱۹۷ آزمون پیشین سبز ماند. قابلیت‌های تازه:
-رجیستری روتین پایدار/نسخه‌دار با اطمینانِ نتیجه‌محور (فراوانی هرگز اطمینان نمی‌سازد)،
-انتخاب زمینه‌آگاه با امتناع صادقانه، اجرای کنترل‌شده با بازگشت امن، مدیریت تطبیقی
-(کهنه‌شماری/تناقض/بازگشت)، چرخهٔ شناختی ۱۴ مرحله‌ای با مراحل جایگزین‌پذیر،
-برنامه‌ریز سبک با بازبه‌کارگیری دانش رویه‌ای، فراشنویت گسترش‌یافته با امتناعِ
-کالیبراسیون-آگاه، ارکستراتور هیبریدی اختیاری (آفلاین/قرنطینه/منشأ)، بازنمایی‌های
-ساختاری برای تعمیم، شش آزمایش تازه (E12..E16 + منابع)، ۲۶۹ آزمون و سه فرمان
-CLI تازه (`routines`/`metacog`/`plan`).
+## What is verified in TEK01.5 (all numbers from reproducible runs)
 
-- گزارش انتشار: `docs/22_release_tek01_4_1_fa.md` (+ `docs/en/tek01_4_1_release.md`) · ممیزی: `docs/21_audit_tek01_4_1_fa.md`
-- یافتهٔ کلیدی تازه: صفر-شاتِ بازنمایی شباهت‌محور روی shifted=۰٫۳۲ در برابر ۰٫۰۰ هر چهار بازوی جدولی؛ اتصال روتین امن است اما سرعت یادگیری خام را بهتر نکرد (E13)
+| Area | Verified status |
+| --- | --- |
+| Regression suite | **278 tests pass** (269 baseline preserved + 9 new TEK01.5 tests), twice from independent checkouts |
+| Experiments E1–E16 | all 16 registry experiments re-run in isolated subprocesses; all PASS; field-level fresh-vs-HEAD determinism diff recorded |
+| Cognitive loop | 14-stage loop with per-stage timing/errors; **end-of-episode defect found and fixed** (no more extra `env.step` per episode) |
+| Routine system | registry (versioned, provenance, Wilson-LB confidence), controlled execution with safe fallback, adaptive collapse — verified; E15's claimed success advantage shown to be a simulation artifact |
+| Memory | episodic/semantic/procedural/associative on SQLite v3 with migrations, corruption quarantine, backup/restore — recovery tests pass |
+| External AI boundary | no network-capable imports anywhere; external output always `unverified`, never consolidated into trusted knowledge (measured) |
+| Long-term stability | 1,200-episode session: success stable at 1.00, RSS plateaus (65 MB), DB growth sublinear (dedup), retrieval 20/20, Brier 0.127→0.001, interruption + backup/restore recovery clean |
+| Generalization | zero-shot transfer only where pretrained representations remain valid; masking goal-direction features collapses it to 0.00; from-scratch (150 eps) solves all 6 held-out variants; random baseline is non-trivial (0.15–0.48) |
+| Ablation | honest finding: on the current workload the action policy is driven by the RL agent — 7 cognitive components are behaviorally inert; consolidation is the main runtime cost when run per-episode |
+| Resources | cold import ≈14 ms, CLI status ≈88 ms, full test suite 26 s @ 103 MB peak RSS, repo 19 MB, single runtime dependency (NumPy) — comfortably inside the 4 GB / Windows-10 target |
+| Reproducibility | same-runtime runs are bit-identical; the E12 cross-runtime sensitivity (mirror zero-shot 0.875↔0.375) root-caused to **OpenBLAS `DYNAMIC_ARCH` CPU-kernel dispatch** changing `dgemv` float ordering — hash seeds and threading excluded by experiment |
 
-## وضعیت TEK01.4 (نسخهٔ پایه)
+## Architecture (one paragraph)
 
-ساخته‌شده بر پایهٔ ریلیز تأییدشده و قفل‌شدهٔ TEK01.3 (تگ `tek01.3-release`؛ همهٔ
-آزمایش‌های آن پیش از شروع بازتولید شد). قابلیت‌های تازه: زیرسیستم کشف روتین
-(دنباله/زمان/زمینه/اطمینان/تعمیم/بی‌اعتبارسازی با سه فیلتر علمی)، عامل Q(λ)
-فهرست-فعال با هم‌ارزی عددی دقیق (bit-exact) با مرجع، آزمایش کنترل‌شدهٔ انتقال
-یادگیری با چهار بازو و پنج واریانت محیط، ارزیابی شناختی هفت‌مؤلفه، قرارداد
-کانکتورهای زبان/بینایی/صوت (غیرفعال عمدی)، ۱۹۷ آزمون خودکار و نتایج خام
-چند-seed. پایهٔ TEK01.3 دست‌نخورده است؛ این نسخه روی شاخهٔ `tek01.4-dev` توسعه یافته.
+A Q-learning / Watkins Q(λ) core learns in a 9×9 GridWorld family. Around it: a
+**14-stage integrated cognitive loop** (perceive → context → working memory →
+associations → routine selection → knowledge → planning → act → execute → observe →
+store → learn/evaluate → consolidate → metacognition) with replaceable stages; four
+memory systems (episodic, semantic, procedural, associative) on a versioned SQLite
+store; a **routine registry** (discovery → validated versioned records →
+confidence-gated selection → controlled execution → adaptive collapse/rollback);
+a lightweight planner (subgoals, alternatives, evidence comparison); extended
+metacognition with calibration-aware abstention; and an **offline-first external
+AI boundary** (authorization tokens, validation gates, provenance, quarantine —
+real connectors intentionally not implemented). Details:
+[docs/tek01.5/ARCHITECTURE.md](docs/tek01.5/ARCHITECTURE.md).
 
-- گزارش انتشار: `doc/TEK01_4_release_fa.pdf` (+ `docs/17..20_*.md` و `docs/en/tek01_4_release.md`)
-- آزمایش‌های تازه: `tek01_4_routines` (E8)، `tek01_4_active_list` (E9)،
-  `tek01_4_transfer` (E10)، `tek01_4_evaluation` (E11)، `tek01_4_resources`
-- یافتهٔ کلیدی منفی (مستند): تعیم صفر-شات سیاست جدولی صفر است؛ انتقال مؤثر = بازآموزی سریع‌تر (۷۵→۳۰ اپیزود)
-
-## وضعیت TEK01.3 (نسخهٔ پایه)
-
-ممیزی کامل TEK01.2 (هفت اشکال بازتولید و ترمیم — B1..B7)، چهار حافظهٔ مستقل
-(کاری/اپیزودیک/معنایی/رویه‌ای)، موتور تداعی گراف سبک، تثبیت شواهد‌محور با بازگشت‌پذیری،
-فراموشی سازگار، بازپخش اولویت‌دار، الگویابی، فراشناخت اندازه‌گیری‌محور، لایهٔ AI بیرونی
-اختیاری با دروازهٔ اعتبارسنجی، CLI مشاهده‌پذیری، ۱۴۲ آزمون خودکار و هفت آزمایش
-مقایسه‌ای چند-seed (همگی PASS با معیار پیش‌ثبت). پایهٔ TEK01.2 روی شاخهٔ `main`
-دست‌نخورده است؛ این نسخه روی شاخهٔ `tek01.3-dev` توسعه یافته.
-
-- گزارش انتشار: `doc/TEK01_3_release_fa.pdf` (+ متن Markdown در `docs/`)
-- ممیزی کامل: `doc/audit/TEK01_3_audit_fa.md` | خلاصهٔ انگلیسی: `docs/en/`
-- آزمایش‌ها: `python -m teka_brain.cli experiments --name <نام>`
-
-## این مخزن چیست؟
-
-پیاده‌سازی معماری شناختی مدولار الهام‌گرفته از اصول مغز زیستی، به‌صورت گام‌به‌گام
-و آزمایش‌محور. این نسخه حاوی **اسکلت معماری + نخستین آزمایش کمّی یادگیری**
-(یادگیری تقویتی جدولی روی GridWorld) با جداسازی کامل train/eval، seed بازتولیدپذیر
-و معیارهای موفقیت صریح است.
-
-هیچ ادعایی بدون عدد تأیید نمی‌شود؛ «یادگیری» فقط وقتی پذیرفته می‌شود که
-معیارهای `success_criteria` در `config.json` پاس شوند.
-
-## اجرا (Windows 10 / 4GB RAM / بدون GPU / آفلاین)
+## Quick start
 
 ```bash
-# پیش‌نیاز: Python 3.9+ و numpy (فقط همین!)
-pip install -e .[dev,plots]
-
-# اجرای آزمایش TEK01.2
-python -m teka_brain.experiments.tek01_2_first_learning.run
-
-# اجرای آزمون‌ها
-pytest
+pip install -e ".[dev]"        # NumPy + pytest only
+python -m pytest tests/ -q     # 278 tests
+python -m teka_brain.cli status          # CLI (17 read-mostly subcommands)
+python -m teka_brain.experiments.registry  # experiment registry (E1–E16)
+python scripts/verify_results.py --no-run  # artifact validation vs git HEAD
+python benchmarks/long_term/run.py         # TEK01.5 benchmark example
 ```
 
-خروجی‌ها در `results/tek01_2/`: `results.json`، `fig_learning_curves.png`،
-`fig_policy_map.png`، `fig_final_comparison.png` و `run.log`.
+Offline by construction: the package performs no network I/O (grep-audited); the
+external-adapter layer defaults to disabled and its refusal path is tested.
 
-## ساختار مخزن
+## Experiments
 
-```
-teka_brain/
-├── config.py                 # پیکربندی متمرکز + مشتق‌سازی seed جریان‌ها
-├── logging_utils.py          # لاگ کنسول + فایل
-├── core/cognitive_loop.py    # حلقه OBSERVE→…→ADAPT (اسکلت TEK01.3+)
-├── memory/store.py           # حافظه اپیزودیک SQLite (لنگرگاه TEK01.3)
-├── learning/rl/
-│   ├── gridworld.py          # محیط آزمایشی مینیمال
-│   ├── agents.py             # Random / Q-learning / Watkins Q(λ)
-│   ├── runner.py             # حلقه آموزش و ارزیابی (کاملاً جداسازی‌شده)
-│   └── metrics.py            # Cohen's d، t ولش، میانگین متحرک
-└── experiments/tek01_2_first_learning/  # آزمایش + پیکربندی + شکل‌ها
-tests/                        # pytest: پویایی محیط، عامل‌ها، بازتولیدپذیری
-docs/                         # مستندات معماری و علمی (فارسی)
-```
+- **E1–E4** memory (stability, association, partial-cue, consolidation) · **E5**
+  prioritized replay · **E6** adaptive forgetting · **E7** offline core vs hybrid +
+  external-knowledge gate · **E8** routine discovery · **E9** active-list Q(λ)
+  bit-exact equivalence · **E10** transfer · **E11** 7-component cognitive
+  evaluation · **E12** structural transfer (zero-shot/few-shot/fine-tune reported
+  separately) · **E13** routine-free vs routine-enabled · **E14** frequency vs
+  confidence selection with a deceptive-routine trap · **E15** static vs adaptive
+  management under distribution shift · **E16** memory-assisted planning · plus
+  resource workloads and TEK01.2 first-learning.
+- TEK01.5 additions: `benchmarks/reproducibility` (E12 forensics + 12-config
+  runtime matrix), `benchmarks/adaptive_learning` (5 real-env arms × 2 scenarios),
+  `benchmarks/long_term`, `benchmarks/generalization` (6 held-out variants × 6
+  arms), `benchmarks/ablation` (9 ablations + replay pair), resource measurements.
+- Every result JSON carries pre-registered criteria, raw measurements, a PASS/FAIL
+  verdict, resources, and (since TEK01.5) a full environment fingerprint
+  (NumPy/BLAS/CPU/hash-seed).
 
-## نگاشت زیستی این نسخه
+## Honest limitations (selected — full list in docs/tek01.5/LIMITATIONS.md)
 
-| مکانیزم در TEK01.2 | متناظر زیستی | مرجع |
-|---|---|---|
-| خطای TD (delta) | پاسخ دوپامینی به پاداش پیش‌بینی‌نشده | Schultz, Dayan & Montague (1997) |
-| اثر واجدیت e(s,a) | برچسب سیناپسی موقت | Frey & Morris (1997) |
-| Q(λ) واتکینز | اتصال اعتبار تأخیری به تلاش اخیر | Izhikevich (2007) - قرینه جدولی |
-| epsilon-greedy | اکتشاف در برابر بهره‌برداری | Sutton & Barto (2018) |
+- Narrow benchmarks (9×9 GridWorld family); transfer findings do not generalize
+  beyond this family and no general-intelligence claim is made.
+- Cross-runtime numeric portability requires `OPENBLAS_CORETYPE` pinning or the
+  documented tolerance policy (per-seed zero-shot steps of 1/30).
+- In the current architecture, most cognitive components are **behaviorally inert**
+  on the standard workload (they shape memory state and observability, not action
+  selection); making them behaviorally effective is future research, not a patch.
+- Rollback in the routine registry currently resets validation evidence (version
+  granularity is coarse) — documented, not yet redesigned.
+- The Windows RAM-measurement unit bug was found and fixed; Windows remains
+  untested on real hardware.
 
-## قواعد توسعه (از متن پروژه)
+## Documentation
 
-- شبیه‌سازی قلابی مغز ممنوع؛ هر مکانیزم باید آزمایش و معیار داشته باشد.
-- چیتی‌بات با هوش عمومی اشتباه گرفته نمی‌شود.
-- ادعای آگاهی، احساس انسانی یا هوش عمومی بدون شواهد سخت ممنوع.
-- محدودیت‌های فنی پنهان نمی‌شوند؛ جایگزینی یادگیری واقعی با فراخوانی API ممنوع.
+- TEK01.5: `docs/tek01.5/` — Phase 0 baseline audit, code audit, capability
+  matrix, technical debt, baseline reproduction, E12 root cause, E15 root cause,
+  long-term stability, generalization report, ablation study, architecture,
+  experiments, reproducibility, limitations, research summary, changelog.
+- Persian project docs: `docs/*.md` (24 files) and `README.fa.md`; English
+  release/audit docs: `docs/en/`.
+- CI: `.github/workflows/ci.yml` — secret scan, architecture boundary check, full
+  test suite (Python 3.11/3.12), artifact validation.
+
+## Rules this project follows
+
+Preserve baselines (never rewrite history, never edit tracked result artifacts);
+never fabricate capabilities or results; treat every prior report as a claim until
+independently verified; document failures visibly; no secrets in the repository
+(scanned before every push).

@@ -7,6 +7,10 @@ cross-checked against test files and live probes. Classification codes:
 **C** experimental · **D** partially implemented · **E** not implemented ·
 **F** documentation claim without implementation
 
+**Fix status:** the defects below marked TD-xx were fixed during TEK01.5 Phase 8
+with regression tests (`tests/test_tek01_5_fixes.py`); see TECHNICAL_DEBT.md for
+the complete fix-status register. The findings text is preserved as audited.
+
 Findings marked **[LIVE-PROBE]** were reproduced by executing code during this audit,
 not merely read from source. Line numbers refer to `main` @ `9905c9b`.
 
@@ -140,6 +144,15 @@ No dedicated tests: `logging_utils.py`, `rl/runner.py`, `experiments/common.py` 
 only), `experiments/registry.py`. Partial: `goals.py`, `explain.py`, `temporal.py`,
 `metrics.py` (only `welch_t`). The v2 end-of-episode defect (§2.1) was **not covered**
 by any existing test — new regression test added with the Phase 8 fix.
+
+### 2.12 CONFIRMED dead pathway — associations are never populated inside the loop
+`cognitive_loop_v2.py:309–310` (`StoreStage._run`) calls
+`self.associations.associate_co_occurrence([exp_id])` with a **single-element list**;
+a co-occurrence of one item can never form a pair, so the `association` table stays
+empty whenever the system runs through the integrated loop (long-term benchmark:
+0 rows after 300+ episodes while every other table grows). Stage 4
+(`AssociativeStage`) consequently retrieves from a graph nothing in the loop feeds.
+**Fix scheduled in Phase 8** (TD-17): pair the previous and current experience ids.
 
 ## 3. What was deliberately NOT changed
 

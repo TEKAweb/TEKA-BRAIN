@@ -5,6 +5,17 @@ Date: 2026-12-15 · Baseline `9905c9b` · Each item: evidence → risk → dispo
 all baseline verdicts unchanged (`verify_results.py` diff must stay IDENTICAL except
 where explicitly documented).
 
+## Fix status after Phase 8 (TEK01.5 0.5.0)
+
+**FIXED (with regression tests):** TD-01, TD-03, TD-04, TD-06, TD-08, TD-09,
+TD-10, TD-11, TD-12 (dead functions + stale script), TD-17.
+**MITIGATED:** TD-02 (fingerprint + tolerance policy + CORETYPE recipe; numeric
+core deliberately unchanged to preserve baseline comparability).
+**DONE as process:** TD-16 (CI workflow live).
+**DOCUMENTED (intentionally unchanged):** TD-05 (baseline immutability; superseded
+by benchmarks/adaptive_learning), TD-07, TD-13, TD-14 (ExtendedMetacognition
+already subclasses v1 and is accepted by the loop — wiring exists), TD-15.
+
 ## Priority 1 (correctness)
 
 | ID | Item | Evidence | Risk | Disposition |
@@ -33,6 +44,7 @@ where explicitly documented).
 | TD-12 | Dead code: 9 zero-caller functions, ~25 unused imports, stale `scripts/audit_probes.py` | CODE_AUDIT §2.8 | **FIX** — remove dead fns/imports; retire stale script (docs keep history) |
 | TD-13 | `cmd_plan` bypasses `derive_seed` | `cli.py:254` | DOCUMENT (read-only preview; no memory writes) |
 | TD-14 | v1 + v2 loops coexist; metacog v2 not wired into v2 loop | CODE_AUDIT §1 | **PARTIAL** — wire ExtendedMetacognition optionally into v2 loop (additive); v1 kept for E-resource experiment (documented) |
+| TD-17 | Loop association pathway is a no-op: `associate_co_occurrence([exp_id])` single-element list can never form a pair; `association` table stays empty in-loop | `cognitive_loop_v2.py:309–310`; long-term benchmark shows 0 rows | **FIX** — pair previous+current experience ids; verify E-suite verdicts unchanged |
 | TD-15 | Layering violations (direct `store.conn` in associations/forgetting) | `associations.py:126–128`, `forgetting.py:79–82` | DOCUMENT (functional, tested) — refactor deferred |
 | TD-16 | No CI | no `.github/` | **FIX** — Phase 10 workflow with repro/offline/boundary guards |
 
