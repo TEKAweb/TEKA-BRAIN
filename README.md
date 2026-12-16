@@ -13,12 +13,12 @@
 
 <p align="center">
   <a href="#quick-start"><img alt="Python" src="https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white"></a>
-  <img alt="Tests" src="https://img.shields.io/badge/tests-375%20passing-2EA043">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-432%20passing-2EA043">
   <img alt="Runtime" src="https://img.shields.io/badge/runtime%20deps-NumPy%20only-F7B32B">
   <img alt="Network" src="https://img.shields.io/badge/network-I%2FO%20free-8250DF">
   <img alt="Target" src="https://img.shields.io/badge/hardware-4%20GB%20%2F%20Windows%2010-0D6EFD">
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-C62052"></a>
-  <img alt="Status" src="https://img.shields.io/badge/generation-TEK01.6--dev%20%7C%20Phase%203-FF8C42">
+  <img alt="Status" src="https://img.shields.io/badge/generation-TEK01.7--dev%20%7C%20Phase%204-FF8C42">
 </p>
 
 ---
@@ -74,6 +74,10 @@ cognitive stack runs as one auditable machine:
 - **memory intelligence** (TEK01.6 Phase 3): ACT-R-inspired activation, evidence-aware
   associative priors, an auditable knowledge lifecycle and a bounded memory lifecycle —
   detailed below;
+- **planning & decision quality** (TEK01.7 Phase 4): an explicit goal state machine, a
+  rule-based planning engine with six constraint classes, anti-fabrication outcome
+  prediction, a configurable 9-criterion decision policy with mandatory 8-part
+  explanations, and a full observation→calibration lifecycle — detailed below;
 - a **routine registry** — discovery → validated versioned records → confidence-gated
   selection → controlled execution → adaptive collapse/rollback;
 - a lightweight **planner** (subgoals, alternatives, evidence comparison);
@@ -156,6 +160,89 @@ Raw artifact: [`results/tek01_6/memory_intelligence.json`](results/tek01_6/memor
 paired per-seed statistics (bootstrap 95% CI, Wilcoxon signed-rank, Cohen's d), full
 environment fingerprint. Acceptance details including the measured design corrections
 made during the phase: [docs/tek01.6/ACCEPTANCE_STATUS.md](docs/tek01.6/ACCEPTANCE_STATUS.md).
+
+## 🎯 Planning & Decision Quality — TEK01.7 Phase 4
+
+Phase 4 added a complete planning stack (`teka_brain/planning/`) built **on top of** the
+memory-intelligence layer through its public APIs only. One architectural rule governs
+everything: **planning is never execution** — the package contains no execution path;
+selecting a plan produces a recommendation that requires explicit external invocation.
+
+**1 · Explicit goals.** Every goal is a first-class record with a six-state machine
+(`proposed → active → blocked → completed / failed / cancelled`), deadlines, resource
+constraints, preconditions, dependencies and provenance. Dependency cycles are rejected
+at insertion (the rejected edge is rolled back), nesting depth is bounded, and ambiguity
+must be declared explicitly — hiding it is impossible.
+
+**2 · Rule-based planning.** Decomposition runs through named, versioned rules recorded
+in goal provenance. The engine generates ≥ 2 candidate plans per goal with actions,
+dependencies, resources, expected-outcome metadata and uncertainty metadata, then
+validates six constraint classes — **resource · precondition · dependency · temporal ·
+safety · execution** — and every rejection comes with an explicit, human-readable reason.
+
+**3 · Predictions that refuse to lie.** The anti-fabrication granularity policy is the
+heart of the phase:
+
+| Evidence (verified observations) | What the system reports |
+| --- | --- |
+| n = 0 | **no number at all** — an explicit abstention, not a hidden estimate |
+| n < 5 | interval only (95% Wilson) — no point estimate |
+| n < 30 | point estimate on a documented **0.10 grid** — finer precision would be fabricated |
+| n ≥ 30 | 4-decimal estimate + interval — still labelled `uncalibrated` until 30 verified prediction–outcome pairs exist |
+
+Success probability, expected utility, expected cost, risk, epistemic vs aleatory
+uncertainty and evidence quality stay **separate end-to-end** — nothing is collapsed into
+one misleading "confidence" number.
+
+**4 · Decisions you can audit.** A configurable nine-criterion policy (goal relevance,
+utility, cost, resources, risk, uncertainty, constraint compliance, evidence reliability,
+reversibility) scores every candidate with a documented basis string. Constraint-invalid
+candidates are excluded *before* ranking regardless of raw score. Every decision carries a
+mandatory **8-part explanation** (selected, alternatives, evidence per candidate, criteria,
+rejection reasons, uncertainties, missing information, policy version) and the contractual
+phrase *“Best candidate under the current policy and available evidence.”* Abstention is a
+valid outcome, not a failure.
+
+**5 · Observed outcomes feed calibration.** A deterministic ledger protects against
+duplicate observations; delayed and missing outcomes are recorded as such and never
+assumed successful. Calibration is **versioned for audit**: Brier, log loss and ECE with
+documented fixed 10-bin binning; `calibrated` status requires ≥ 30 verified pairs, and the
+tracker literally refuses to claim improvement below documented minimums.
+
+### Measured results — benchmarks E1–E10 (pre-registered · deterministic seeds · all PASS)
+
+| Benchmark | What it proves |
+| --- | --- |
+| E1 decomposition | rule-based subgoal decomposition, exact ordered match, provenance recorded |
+| E2 dependencies | cycles rejected + edge rolled back; premature activation blocked; release on completion |
+| E3 constraints | over-budget plans rejected with explicit reasons; valid plans pass |
+| E4 prediction | n<5 withholds point estimates; 95% Wilson interval covers held-out frequency (train n=40 / eval n=60) |
+| E5 memory | memory supplies 40 real observations; ablation switch zeroes it; single histories never become patterns |
+| E6 calibration | proper scoring rules on held-out data (Brier 0.259→0.226 train→held-out); status gated by min-samples |
+| E7 revision | pure-function revision; original plan byte-identical; provenance linked |
+| E8 robustness | invalid candidate never selected under any policy tried |
+| E9 abstention | zero evidence ⇒ honest abstention with the contractual phrase and structured clarification requests |
+| E10 performance | full generation + validation **0.035 ms**; 1,000-sample calibration **2.99 ms** |
+
+### Ablations A–E (same fixed dataset, honest reading)
+
+| Variant | Prediction available | Calibration status | Best weighted score |
+| --- | --- | --- | --- |
+| A — TEK01.6 baseline | — (no planning stack existed) | — | — |
+| B — planning, no memory | none | no-prediction | 0.565 |
+| C — planning + memory | numeric (frequency) | uncalibrated | 0.8399 |
+| D — + calibration | numeric | calibrated | 0.8579 |
+| E — full Phase 4 | numeric | calibrated | 0.8579 |
+
+**Honest notes:** memory changes the *information available* to predictions (that is its
+measured role here); held-out ECE ≈ **0.148 means predictions are not yet well calibrated —
+reported, not hidden**; all E1–E10 data is synthetic and deterministic; no autonomous
+re-planning is claimed or implemented.
+
+Raw artifact: [`results/tek01_7/benchmarks.json`](results/tek01_7/benchmarks.json) ·
+Full documentation: [docs/tek01.7/](docs/tek01.7/) — BASELINE · ARCHITECTURE ·
+PLANNING_MODEL · DECISION_QUALITY · CALIBRATION · BENCHMARKS · ACCEPTANCE_STATUS ·
+PHASE_4_REPORT.
 
 ## ⚙️ TEK01.6 — architecture reinforcement (in progress on `tek01.6-dev`)
 
@@ -240,9 +327,10 @@ contract pinned:
 
 ```bash
 pip install -e ".[dev]"                      # NumPy + pytest only
-python -m pytest tests/ -q                   # 375 tests
+python -m pytest tests/ -q                   # 432 tests
 python -m teka_brain.cli status              # CLI (17 read-mostly subcommands)
 python -m teka_brain.experiments.registry    # experiment registry (E1–E16)
+python -m teka_brain.experiments.tek01_7_benchmarks   # TEK01.7 planning benchmarks E1–E10 + ablations (≈2 s)
 python scripts/verify_results.py --no-run    # artifact validation vs git HEAD
 python benchmarks/behavior/tek01_6_probe.py  # TEK01.6 before/after guard probe
 python benchmarks/memory_intelligence/run.py --skip e4,e5,e7   # fast memory benchmark (≈1 min)
@@ -269,6 +357,10 @@ external-adapter layer defaults to disabled and its refusal path is tested.
   `benchmarks/memory_intelligence/run.py` (Phase 3: retrieval quality with component
   ablations, context relevance, cold-start safety, recovery, decision quality,
   resources, interruption/restore).
+- TEK01.7: `teka_brain.experiments.tek01_7_benchmarks` (Phase 4: goal decomposition,
+  dependency reasoning, resource-constrained planning, prediction under uncertainty,
+  memory contribution, held-out calibration, plan revision, decision robustness,
+  abstention quality, performance — plus ablations A–E).
 - Every result JSON carries pre-registered criteria, raw measurements, a PASS/FAIL
   verdict, resources, and a full environment fingerprint (NumPy/BLAS/CPU/hash-seed).
 
@@ -282,7 +374,8 @@ external-adapter layer defaults to disabled and its refusal path is tested.
 | TEK01.4.1 | reliability: planning, extended metacognition, CLI observability (E13–E16) | released |
 | TEK01.5 | deep audit: reproducibility forensics (E12 root cause), generalization, honest ablation | released |
 | TEK01.5.1 | cognitive component behaviorization — seven inert components given measurable decision traffic | released |
-| TEK01.6 | architecture reinforcement — trust boundary, action-mask contract, weighted WM guard, central arbitration engine, **memory intelligence**; lessons from Soar, ACT-R, OpenCog, Nengo | **in progress — Phases 0–3 implemented & verified** · [docs/tek01.6/](docs/tek01.6/) |
+| TEK01.6 | architecture reinforcement — trust boundary, action-mask contract, weighted WM guard, central arbitration engine, **memory intelligence**; lessons from Soar, ACT-R, OpenCog, Nengo | Phases 0–3 implemented & verified · [docs/tek01.6/](docs/tek01.6/) |
+| TEK01.7 | planning & decision quality — explicit goals, rule-based planning with constraint validation, anti-fabrication prediction, auditable decisions, observation→calibration lifecycle, metacognitive abstention | **Phase 4 implemented & verified** · [docs/tek01.7/](docs/tek01.7/) |
 
 ## Honest limitations (selected — full list in docs/tek01.5/LIMITATIONS.md)
 
@@ -301,6 +394,10 @@ external-adapter layer defaults to disabled and its refusal path is tested.
 
 ## Documentation
 
+- **TEK01.7: `docs/tek01.7/`** — BASELINE (verified repository audit), ARCHITECTURE
+  (A–J module map + planning/execution separation), PLANNING_MODEL, DECISION_QUALITY,
+  CALIBRATION, BENCHMARKS (pre-registered E1–E10 + ablations), ACCEPTANCE_STATUS
+  (17 criteria), PHASE_4_REPORT.
 - **TEK01.6: `docs/tek01.6/`** — SPEC (the committed roadmap), Phase 0 baseline
   report (+ flaky-test re-investigation appendix), acceptance status (per-mechanism
   evidence and honest negatives), and the research comparison
@@ -335,7 +432,7 @@ every push); never rewrite Git history or release tags.
 
 The poster above is our style — the work is open science. TEKA BRAIN is MIT-licensed
 and welcomes **developers, AI researchers, system architects, and designers**: start
-with [CONTRIBUTING.md](CONTRIBUTING.md), run the 375-test suite, keep every claim
+with [CONTRIBUTING.md](CONTRIBUTING.md), run the 432-test suite, keep every claim
 reproducible, and document your negative results.
 
 > **TOGETHER WE ARE STRONGER.**
@@ -344,7 +441,7 @@ reproducible, and document your negative results.
 
 **TEKA — MADE FOR TECHNOLOGY** · *INNOVATE. BUILD. LEAD.*
 
-**Hashtags:** #CognitiveArchitecture #ArtificialIntelligence #MemoryIntelligence #ReinforcementLearning #QLearning #Metacognition #ACTR #Soar #OpenCog #Nengo #SpreadingActivation #ArbitrationEngine #OfflineFirst #Reproducibility #Python #OpenResearch
+**Hashtags:** #CognitiveArchitecture #ArtificialIntelligence #MemoryIntelligence #PlanningAndDecisionQuality #ReinforcementLearning #QLearning #Metacognition #Calibration #ACTR #Soar #OpenCog #Nengo #SpreadingActivation #ArbitrationEngine #OfflineFirst #Reproducibility #Python #OpenResearch
 
 <sub>MIT License — see [LICENSE](LICENSE) · Persian front page: [README.fa.md](README.fa.md)</sub>
 

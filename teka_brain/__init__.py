@@ -13,7 +13,7 @@
 هیچ ادعای آگاهی/معادل زیستی: همهٔ قابلیت‌ها سازه‌های محاسباتی اندازه‌پذیرند.
 """
 
-__version__ = "0.6.0.dev0"
+__version__ = "0.7.0.dev0"
 PROJECT = "TEKA BRAIN"
 GENERATION = "TEK01"
-RELEASE = "TEK01.6-dev"
+RELEASE = "TEK01.7-dev"
