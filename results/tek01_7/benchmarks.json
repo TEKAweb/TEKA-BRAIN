@@ -9,28 +9,28 @@
       "calibration_status": "no-prediction",
       "has_numeric_prediction": false,
       "score": 0.565,
-      "selected": "plan-d0677f4593"
+      "selected": "plan-80b1f2d224"
     },
     "C_with_memory": {
       "abstained": false,
       "calibration_status": "uncalibrated",
       "has_numeric_prediction": true,
       "score": 0.8399,
-      "selected": "plan-3f258c67bf"
+      "selected": "plan-a0fad942c4"
     },
     "D_with_calibration": {
       "abstained": false,
       "calibration_status": "calibrated",
       "has_numeric_prediction": true,
       "score": 0.8579,
-      "selected": "plan-70f8c6d8e5"
+      "selected": "plan-843f7f2aac"
     },
     "E_full": {
       "abstained": false,
       "calibration_status": "calibrated",
       "has_numeric_prediction": true,
       "score": 0.8579,
-      "selected": "plan-4d7e501845"
+      "selected": "plan-30b6c0926f"
     },
     "notes": "A has no planning pipeline by definition (TEK01.6 has none); B\u2192C isolates memory's contribution to evidence availability; C\u2192D isolates the calibration gate; honest differences are reported."
   },
@@ -127,7 +127,7 @@
       "id": "E8",
       "invalid_never_selected": true,
       "passes": true,
-      "selected": "plan-2425649bd4"
+      "selected": "plan-0109b6ca11"
     },
     {
       "abstained": true,
@@ -139,8 +139,8 @@
       "sufficiency": "insufficient"
     },
     {
-      "calibration_1000_ms": 2.99,
-      "candidate_gen_ms": 0.035,
+      "calibration_1000_ms": 3.009,
+      "candidate_gen_ms": 0.034,
       "hypothesis": "full candidate generation+validation < 10ms; calibration of 1000 samples < 100ms",
       "id": "E10",
       "passes": true
