@@ -1,0 +1,149 @@
+{
+  "ablations": {
+    "A_tek016_baseline": {
+      "note": "no planning stack \u2014 memory/arbiter only (nothing to score here)",
+      "pipeline_output": null
+    },
+    "B_no_memory": {
+      "abstained": false,
+      "calibration_status": "no-prediction",
+      "has_numeric_prediction": false,
+      "score": 0.565,
+      "selected": "plan-d0677f4593"
+    },
+    "C_with_memory": {
+      "abstained": false,
+      "calibration_status": "uncalibrated",
+      "has_numeric_prediction": true,
+      "score": 0.8399,
+      "selected": "plan-3f258c67bf"
+    },
+    "D_with_calibration": {
+      "abstained": false,
+      "calibration_status": "calibrated",
+      "has_numeric_prediction": true,
+      "score": 0.8579,
+      "selected": "plan-70f8c6d8e5"
+    },
+    "E_full": {
+      "abstained": false,
+      "calibration_status": "calibrated",
+      "has_numeric_prediction": true,
+      "score": 0.8579,
+      "selected": "plan-4d7e501845"
+    },
+    "notes": "A has no planning pipeline by definition (TEK01.6 has none); B\u2192C isolates memory's contribution to evidence availability; C\u2192D isolates the calibration gate; honest differences are reported."
+  },
+  "all_pass": true,
+  "generated_by": "teka_brain.experiments.tek01_7_benchmarks",
+  "suite": [
+    {
+      "hypothesis": "rule-based decomposition yields explicit ordered subgoals",
+      "id": "E1",
+      "metric": "exact_subgoal_match",
+      "n_subgoals": 3,
+      "passes": true,
+      "value": true
+    },
+    {
+      "cycle_rejected": true,
+      "hypothesis": "cycles and premature activation are rejected; release on completion",
+      "id": "E2",
+      "passes": true,
+      "premature_rejected": true,
+      "unblocked_after_completion": true
+    },
+    {
+      "hypothesis": "budget violations are rejected with explicit reasons",
+      "id": "E3",
+      "over_budget_rejected": true,
+      "passes": true,
+      "rejection_reason_given": true,
+      "within_budget_passes": true
+    },
+    {
+      "held_out_freq": 0.7167,
+      "hypothesis": "no point estimate when n<5; 95% Wilson interval covers held-out frequency",
+      "id": "E4",
+      "interval": [
+        0.545696893456796,
+        0.8192532908430471
+      ],
+      "interval_covers_holdout": true,
+      "passes": true,
+      "point_estimate": 0.6905,
+      "small_sample_withholds_point": true,
+      "train_counts": {
+        "failure": 12,
+        "success": 28
+      }
+    },
+    {
+      "counts_with_memory": {
+        "failure": 12,
+        "success": 28
+      },
+      "counts_without_memory": {
+        "failure": 0,
+        "success": 0
+      },
+      "evidence_report": {
+        "n_evidence": 20,
+        "n_pattern": 0
+      },
+      "hypothesis": "memory supplies real evidence; ablation switch zeroes it; single history never becomes a pattern",
+      "id": "E5",
+      "passes": true,
+      "single_history_pattern_grade": 0
+    },
+    {
+      "heldout": {
+        "brier": 0.226031,
+        "ece": 0.14804,
+        "n": 40
+      },
+      "hypothesis": "proper scoring rules on held-out data; status gated by min-samples",
+      "id": "E6",
+      "improvement_claim": "No improvement claim: fewer than two calibration snapshots exist.",
+      "passes": true,
+      "train": {
+        "brier": 0.259359,
+        "ece": 0.136267,
+        "n": 60,
+        "status": "calibrated"
+      }
+    },
+    {
+      "hypothesis": "revision is a pure function; original plan immutable; provenance recorded",
+      "id": "E7",
+      "original_unchanged": true,
+      "passes": true,
+      "provenance_links_original": true,
+      "revised_fewer_actions": true
+    },
+    {
+      "abstain_honored_under_threshold_policy": true,
+      "hypothesis": "invalid candidates are excluded regardless of raw score; policy changes are honored",
+      "id": "E8",
+      "invalid_never_selected": true,
+      "passes": true,
+      "selected": "plan-2425649bd4"
+    },
+    {
+      "abstained": true,
+      "clarification_requests": 2,
+      "hypothesis": "zero evidence leads to honest abstention with contractual phrase",
+      "id": "E9",
+      "passes": true,
+      "phrase_present": true,
+      "sufficiency": "insufficient"
+    },
+    {
+      "calibration_1000_ms": 2.99,
+      "candidate_gen_ms": 0.035,
+      "hypothesis": "full candidate generation+validation < 10ms; calibration of 1000 samples < 100ms",
+      "id": "E10",
+      "passes": true
+    }
+  ]
+}
