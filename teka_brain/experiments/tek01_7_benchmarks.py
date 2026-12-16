@@ -28,6 +28,29 @@ from teka_brain.planning import (CalibrationTracker, DecisionEvaluator, Decision
 RESULTS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))), "results", "tek01_7")
 
+# ---------- قطعی‌سازی کامل آرتیفکت ----------
+# کتابخانهٔ اصلی uuid4 را برای شناسه‌های runtime استفاده می‌کند؛ هارنسِ بنچمارک
+# برای آرتیفکتِ قابل‌بازتولید، uuid4 را با مولد قطعی seedدار جایگزین می‌کند
+# (فقط در این فرایند؛ مستند در سند BENCHMARKS.md).
+
+class _DeterministicUUID:
+    """شیء سازگار با uuid.uuid4(): فقط .hex لازم است."""
+
+    def __init__(self, seed: int = 20261216) -> None:
+        self._rng = LCG(seed)
+
+    @property
+    def hex(self) -> str:
+        return "%08x%08x%08x%08x" % tuple(
+            int(self._rng.next() * 0xFFFFFFFF) for _ in range(4))
+
+
+def _make_uuid_deterministic(seed: int = 20261216) -> None:
+    import uuid as _uuid_mod
+    det = _DeterministicUUID(seed)
+    _uuid_mod.uuid4 = lambda: det          # هارنسِ بنچمارک — نه کتابخانهٔ runtime
+
+
 # ---------- ابزار آماری قطعی ----------
 
 def wilson_ci(k: int, n: int, z: float = 1.96) -> Tuple[float, float]:
@@ -379,6 +402,7 @@ def run_ablations() -> Dict[str, Any]:
 
 
 def main() -> int:
+    _make_uuid_deterministic()                 # آرتیفکت قطعی — هر فیلد به‌جز E10 latency (زمان دیوار) بایت‌یکسان بازتولید می‌شود
     os.makedirs(RESULTS_DIR, exist_ok=True)
     suite = [fn() for _, fn in BENCH_SUITE]
     ablations = run_ablations()
