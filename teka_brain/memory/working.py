@@ -38,6 +38,35 @@ class WorkingItem:
         return s * (0.5 + 0.5 * recency)
 
 
+class LogicalStepClock:
+    """ساعت منطقی گامی (قطعی) — ترمیم قطعیت اجرا (TD-04 قرارداد).
+
+    زمان فقط با ``advance()`` یک تیک جلو می‌رود و هرگز از ساعت واقعی
+    نمی‌خواند. تیک پیش‌فرض ۰٫۱ ثانیهٔ مدل است — همان گرانولاریتی واپاشی
+    گسستهٔ برجستگی (``int(age * 10)``) — تا «سن» هر آیتم دقیقاً بر حسب
+    «گام شناختی» interpret شود، نه ثانیهٔ دیوار.
+
+    مصرف‌کنندهٔ اصلی: ``IntegratedCognitiveLoop`` — حلقه به‌ازای هر گام
+    چرخه یک بار ساعت را جلو می‌برد؛ در نتیجه ترتیب تخلیه/برجستگی حافظهٔ
+    کاری (و سیگنال نگهبان وزنی تصمیم که از آن تغذیه می‌شود) مستقل از
+    سرعت اجرا و کاملاً بازتولیدپذیر است. ساعت صریحی که مصرف‌کننده خود
+    داده باشد محترم شمرده می‌شود و بازنویسی نمی‌شود.
+    """
+
+    def __init__(self, tick: float = 0.1, start: float = 0.0) -> None:
+        if not (0.0 < tick):
+            raise ValueError("tick ساعت منطقی باید > 0 باشد")
+        self.tick = float(tick)
+        self._t = float(start)
+
+    def advance(self) -> None:
+        """یک تیک جلو (به‌ازای هر گام شناختی حلقه)."""
+        self._t += self.tick
+
+    def __call__(self) -> float:
+        return self._t
+
+
 class WorkingMemory:
     """حافظهٔ کاری با ظرفیت محدود و مدیریت برجستگی."""
 
@@ -53,8 +82,16 @@ class WorkingMemory:
         # قبلی (time.time) است، اما آزمون‌ها و حلقهٔ یکپارچه می‌توانند ساعت
         # قطعی تزریق کنند تا ترتیب تخلیه مستقل از سرعت اجرا شود.
         self._now = now_provider if now_provider is not None else time.time
+        # پرچم ساعت پیش‌فرض: حلقهٔ یکپارچه فقط وقتی ساعت پیش‌فرض جایگزین
+        # می‌کند که مصرف‌کننده ساعت صریحی نداده باشد (قرارداد ترمیم قطعیت).
+        self.uses_default_clock = now_provider is None
         self._items: Dict[str, WorkingItem] = {}
         self.stats = {"pushed": 0, "evicted": 0, "rejected": 0}
+
+    def set_now_provider(self, provider: Callable[[], float]) -> None:
+        """نصب صریح ساعت (قرارداد TD-04). نصب صریح، پرچم پیش‌فرض را خاموش می‌کند."""
+        self._now = provider
+        self.uses_default_clock = False
 
     def push(self, content: Any, salience: float = 0.5, item_id: Optional[str] = None) -> str:
         """درج آیتم؛ در سرریز، کم‌ارزش‌ترین آیتم تخلیه می‌شود."""

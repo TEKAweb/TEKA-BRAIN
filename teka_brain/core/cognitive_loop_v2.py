@@ -32,7 +32,7 @@ from teka_brain.memory.metacog import MetacognitiveMonitor
 from teka_brain.memory.routine_registry import RoutineRegistry, RoutineSelector
 from teka_brain.memory.semantic import SemanticMemory
 from teka_brain.memory.store import MemoryStore
-from teka_brain.memory.working import WorkingMemory
+from teka_brain.memory.working import LogicalStepClock, WorkingMemory
 
 ACTION_TO_SYMBOL = {0: "up", 1: "down", 2: "left", 3: "right"}
 
@@ -470,6 +470,18 @@ class IntegratedCognitiveLoop:
         self.agent = agent
         self.store = store
         self.decision = decision
+        self.working = working
+        # ترمیم قطعیت اجرا (root-cause: test_decision_mode_deterministic_same_seed):
+        # تخلیه/برجستگی حافظهٔ کاری با ساعت پیش‌فرض (زمان واقعی) به سرعت اجرا
+        # وابسته بود؛ چون سیگنال نگهبان وزنی تصمیم فقط از برخوردهای زنده‌ماندهٔ
+        # همین اپیزود تغذیه می‌شود، دو نمونهٔ مستقل با یک seed می‌توانستند واگرا
+        # شوند. حلقه وقتی مصرف‌کننده ساعت صریحی نداده باشد، ساعت منطقی گامی
+        # تزریق می‌کند (قرارداد TD-04) تا سنّ آیتم‌ها بر حسب گام شناختی باشد —
+        # قطعی و مستقل از سرعت اجرا. ساعت صریحِ داده‌شده محترم شمرده می‌شود.
+        self._wm_clock = None
+        if getattr(working, "uses_default_clock", False):
+            self._wm_clock = LogicalStepClock()
+            working.set_now_provider(self._wm_clock)
         # TEK01.6 فاز ۳.۴: چرخهٔ نگهداشت حافظه (opt-in) — هر
         # lifecycle_every اپیزود یک بار در پایان اپیزود اجرا می‌شود؛
         # None = رفتار legacy (هیچ چرخه‌ای درون حلقه اجرا نمی‌شود).
@@ -516,6 +528,10 @@ class IntegratedCognitiveLoop:
         تحمیل می‌کرد).
         """
         results: List[StageResult] = []
+        if not episode_end and self._wm_clock is not None:
+            # یک تیک زمان منطقی به‌ازای هر گام شناختی (نه پایان اپیزود):
+            # سنّ آیتم‌های حافظهٔ کاری = فاصلهٔ گامی، مستقل از زمان دیوار.
+            self._wm_clock.advance()
         for stage in self.stages:
             is_end_stage = stage.name in ("consolidate", "metacognition")
             if is_end_stage and not episode_end:
