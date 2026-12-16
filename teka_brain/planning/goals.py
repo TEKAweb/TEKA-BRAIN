@@ -167,13 +167,18 @@ class GoalGraph:
 
     # ---------- وابستگی‌ها ----------
     def add_dependency(self, goal_id: str, depends_on: str) -> None:
-        """افزودن وابستگی؛ حلقه بی‌درنگ رد می‌شود."""
+        """افزودن وابستگی؛ حلقه بی‌درنگ رد می‌شود و یال هم اضافه نمی‌شود."""
         if goal_id not in self._goals or depends_on not in self._goals:
             raise GoalError("هدف ناشناخته در افزودن وابستگی")
         if goal_id == depends_on:
             raise DependencyCycleError("خودوابستگی مجاز نیست")
+        # بررسی قبل از جهش: یال موقت فقط در بررسی استفاده می‌شود
         self._goals[goal_id].dependencies.append(depends_on)
-        self._assert_acyclic(goal_id)
+        try:
+            self._assert_acyclic(goal_id)
+        except DependencyCycleError:
+            self._goals[goal_id].dependencies.remove(depends_on)   # rollback صریح
+            raise
 
     def _assert_acyclic(self, start: str) -> None:
         """پیمایش DFS از start؛ اگر به start برگردیم حلقه است."""
